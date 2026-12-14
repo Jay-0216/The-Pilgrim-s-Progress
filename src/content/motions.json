@@ -1,0 +1,541 @@
+{
+ "cell": {
+  "w": 48,
+  "h": 48,
+  "footY": 46,
+  "rows": [
+   "down",
+   "left",
+   "right",
+   "up"
+  ]
+ },
+ "frames": [
+  "sword_wind",
+  "sword_slash",
+  "sword_through",
+  "axe_raise",
+  "axe_strike",
+  "pick_raise",
+  "pick_strike",
+  "hoe_raise",
+  "hoe_strike",
+  "water_hold",
+  "water_pour",
+  "sitg_idle",
+  "sitg_warm",
+  "sitg_poke",
+  "cook_a",
+  "cook_b",
+  "cook_taste",
+  "fish_back",
+  "fish_cast",
+  "fish_wait",
+  "fish_reel",
+  "trip1",
+  "seat",
+  "seat_warm",
+  "seat_poke",
+  "give1",
+  "give2",
+  "take1",
+  "take2",
+  "bend",
+  "eat1",
+  "eat2",
+  "work1",
+  "work2",
+  "cheer1",
+  "cheer2",
+  "startle",
+  "sow_a",
+  "sow_b",
+  "hurt",
+  "getup2",
+  "flat",
+  "wiggle",
+  "faint",
+  "sleep1",
+  "trip2",
+  "getup1",
+  "roll1",
+  "roll2",
+  "sleep2"
+ ],
+ "motions": {
+  "sword_swing": {
+   "frames": [
+    [
+     "sword_wind",
+     70
+    ],
+    [
+     "sword_slash",
+     80
+    ],
+    [
+     "sword_through",
+     120
+    ]
+   ]
+  },
+  "chop": {
+   "frames": [
+    [
+     "axe_raise",
+     110
+    ],
+    [
+     "axe_strike",
+     140
+    ]
+   ]
+  },
+  "mine": {
+   "frames": [
+    [
+     "pick_raise",
+     110
+    ],
+    [
+     "pick_strike",
+     140
+    ]
+   ]
+  },
+  "till": {
+   "frames": [
+    [
+     "hoe_raise",
+     100
+    ],
+    [
+     "hoe_strike",
+     150
+    ]
+   ]
+  },
+  "sow": {
+   "frames": [
+    [
+     "sow_a",
+     90
+    ],
+    [
+     "sow_b",
+     120
+    ]
+   ]
+  },
+  "hurt": {
+   "frames": [
+    [
+     "hurt",
+     220
+    ]
+   ]
+  },
+  "roll": {
+   "frames": [
+    [
+     "trip2",
+     80
+    ],
+    [
+     "roll1",
+     110
+    ],
+    [
+     "roll2",
+     120
+    ],
+    [
+     "getup2",
+     90
+    ]
+   ]
+  },
+  "water": {
+   "frames": [
+    [
+     "water_hold",
+     120
+    ],
+    [
+     "water_pour",
+     380
+    ]
+   ]
+  },
+  "sit_fire": {
+   "frames": [
+    [
+     "sitg_idle",
+     1400
+    ],
+    [
+     "sitg_warm",
+     900
+    ],
+    [
+     "sitg_idle",
+     1100
+    ],
+    [
+     "sitg_poke",
+     500
+    ]
+   ],
+   "loop": true
+  },
+  "cook": {
+   "frames": [
+    [
+     "cook_a",
+     280
+    ],
+    [
+     "cook_b",
+     280
+    ],
+    [
+     "cook_a",
+     280
+    ],
+    [
+     "cook_b",
+     280
+    ],
+    [
+     "cook_taste",
+     520
+    ]
+   ],
+   "loop": true
+  },
+  "fish_cast": {
+   "frames": [
+    [
+     "fish_back",
+     160
+    ],
+    [
+     "fish_cast",
+     260
+    ]
+   ]
+  },
+  "fish_wait": {
+   "frames": [
+    [
+     "fish_wait",
+     1
+    ]
+   ],
+   "loop": true
+  },
+  "fish_reel": {
+   "frames": [
+    [
+     "fish_reel",
+     120
+    ],
+    [
+     "fish_wait",
+     120
+    ]
+   ],
+   "loop": true
+  },
+  "fall": {
+   "frames": [
+    [
+     "trip1",
+     110
+    ],
+    [
+     "trip2",
+     120
+    ],
+    [
+     "flat",
+     1
+    ]
+   ]
+  },
+  "down": {
+   "frames": [
+    [
+     "flat",
+     900
+    ],
+    [
+     "wiggle",
+     140
+    ],
+    [
+     "flat",
+     120
+    ],
+    [
+     "wiggle",
+     140
+    ],
+    [
+     "flat",
+     300
+    ]
+   ],
+   "loop": true
+  },
+  "getup": {
+   "frames": [
+    [
+     "flat",
+     220
+    ],
+    [
+     "getup1",
+     220
+    ],
+    [
+     "getup2",
+     200
+    ]
+   ]
+  },
+  "sleep": {
+   "frames": [
+    [
+     "sleep1",
+     900
+    ],
+    [
+     "sleep2",
+     900
+    ]
+   ],
+   "loop": true
+  },
+  "faint": {
+   "frames": [
+    [
+     "faint",
+     1
+    ]
+   ]
+  },
+  "sit_seat": {
+   "frames": [
+    [
+     "seat",
+     1
+    ]
+   ],
+   "loop": true
+  },
+  "sit_log": {
+   "frames": [
+    [
+     "seat",
+     1500
+    ],
+    [
+     "seat_warm",
+     1100
+    ],
+    [
+     "seat",
+     1200
+    ],
+    [
+     "seat_poke",
+     600
+    ]
+   ],
+   "loop": true
+  },
+  "give": {
+   "frames": [
+    [
+     "give1",
+     140
+    ],
+    [
+     "give2",
+     560
+    ]
+   ]
+  },
+  "take": {
+   "frames": [
+    [
+     "take1",
+     420
+    ],
+    [
+     "take2",
+     500
+    ]
+   ]
+  },
+  "pickup": {
+   "frames": [
+    [
+     "bend",
+     300
+    ]
+   ]
+  },
+  "eat": {
+   "frames": [
+    [
+     "eat1",
+     180
+    ],
+    [
+     "eat2",
+     180
+    ],
+    [
+     "eat1",
+     160
+    ],
+    [
+     "eat2",
+     220
+    ]
+   ]
+  },
+  "work": {
+   "frames": [
+    [
+     "work1",
+     180
+    ],
+    [
+     "work2",
+     180
+    ],
+    [
+     "work1",
+     180
+    ],
+    [
+     "work2",
+     180
+    ],
+    [
+     "work1",
+     180
+    ],
+    [
+     "work2",
+     260
+    ]
+   ]
+  },
+  "cheer": {
+   "frames": [
+    [
+     "cheer1",
+     140
+    ],
+    [
+     "cheer2",
+     260
+    ],
+    [
+     "cheer1",
+     120
+    ],
+    [
+     "cheer2",
+     300
+    ]
+   ]
+  },
+  "startle": {
+   "frames": [
+    [
+     "startle",
+     450
+    ]
+   ]
+  }
+ },
+ "rodTips": {
+  "fish_back": {
+   "down": [
+    -8,
+    -41
+   ],
+   "left": [
+    14,
+    -36
+   ],
+   "right": [
+    -15,
+    -36
+   ],
+   "up": [
+    7,
+    -39
+   ]
+  },
+  "fish_cast": {
+   "down": [
+    -8,
+    -35
+   ],
+   "left": [
+    -26,
+    -28
+   ],
+   "right": [
+    25,
+    -28
+   ],
+   "up": [
+    7,
+    -41
+   ]
+  },
+  "fish_wait": {
+   "down": [
+    -8,
+    10
+   ],
+   "left": [
+    -27,
+    -20
+   ],
+   "right": [
+    26,
+    -20
+   ],
+   "up": [
+    7,
+    -36
+   ]
+  },
+  "fish_reel": {
+   "down": [
+    -8,
+    -37
+   ],
+   "left": [
+    -12,
+    -37
+   ],
+   "right": [
+    11,
+    -37
+   ],
+   "up": [
+    7,
+    -41
+   ]
+  }
+ }
+}

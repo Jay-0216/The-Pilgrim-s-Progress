@@ -1,0 +1,215 @@
+.cine {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: #000;
+  opacity: 1;
+  transition: opacity 0.3s ease;
+  outline: none;
+}
+.cine.cine-out {
+  opacity: 0;
+}
+.cine-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  /* 게임 캔버스의 pixelated 규칙을 덮는다: 연출은 부드럽게 스케일 */
+  image-rendering: auto !important;
+}
+.cine-gate {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  border: 0;
+  background: radial-gradient(ellipse at center, #120a10 0%, #000 70%);
+  color: #e8e2d6;
+  cursor: pointer;
+  font-family: 'Nanum Myeongjo', 'Noto Serif KR', 'Batang', serif;
+  animation: cine-gate-in 1.2s ease both;
+}
+.cine-gate:focus-visible {
+  outline: 1px solid rgba(232, 226, 214, 0.4);
+  outline-offset: -24px;
+}
+.cine-gate-main {
+  /* 시작 안내는 UI 글꼴(고딕)·작게: 명조로 뜨는 첫 자막 "그날은 이랬다."와 헷갈리지 않게 */
+  font-family: system-ui, 'Malgun Gothic', sans-serif;
+  font-size: clamp(13px, 1.3vw, 17px);
+  letter-spacing: 0.12em;
+  color: rgba(232, 226, 214, 0.85);
+  padding: 8px 18px;
+  border: 1px solid rgba(232, 226, 214, 0.25);
+  border-radius: 999px;
+  animation: cine-breathe 2.8s ease-in-out infinite;
+}
+.cine-gate-sub,
+.cine-gate-warn {
+  font-family: system-ui, sans-serif;
+  font-size: clamp(11px, 1.1vw, 13px);
+  letter-spacing: 0.08em;
+  color: rgba(232, 226, 214, 0.55);
+}
+.cine-gate-warn {
+  color: rgba(232, 200, 180, 0.6);
+}
+.cine-skip {
+  position: absolute;
+  right: 28px;
+  bottom: 22px;
+  font: 12px/1 system-ui, sans-serif;
+  letter-spacing: 0.15em;
+  color: rgba(232, 226, 214, 0.55);
+  animation: cine-gate-in 0.8s ease both;
+  pointer-events: none;
+}
+.cine-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+@keyframes cine-gate-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes cine-breathe {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cine-gate-main {
+    animation: none;
+  }
+}
+
+/* 꿈: 바랜 색·흐림·짙은 가장자리, 조각 사이 암전 */
+.cine-dream .cine-canvas {
+  filter: blur(1.6px) saturate(0.4) sepia(0.25) hue-rotate(-12deg) brightness(0.9);
+}
+.cine-dream::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 35%, rgba(4, 2, 10, 0.85) 100%);
+}
+.cine-veil {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  opacity: 1;
+  pointer-events: none;
+}
+
+.cine-gate-title {
+  font-family: 'Nanum Myeongjo', 'Noto Serif KR', 'Batang', serif;
+  font-size: clamp(28px, 5vw, 64px);
+  letter-spacing: 0.5em;
+  margin-right: -0.5em;
+  color: #f0ebe1;
+  margin-bottom: 18px;
+}
+
+/* 길게 눌러 건너뛰기: 오른쪽 아래 작은 원형 진행 표시 */
+.cine-hold {
+  position: absolute;
+  right: 24px;
+  bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px 6px 6px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.35);
+  color: rgba(232, 226, 214, 0.6);
+  font: 12px/1 system-ui, sans-serif;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+  animation: cine-gate-in 0.8s ease both;
+  transition: color 0.2s, background 0.2s;
+}
+.cine-hold svg {
+  width: 22px;
+  height: 22px;
+  transform: rotate(-90deg);
+}
+.cine-hold circle {
+  fill: none;
+  stroke-width: 3;
+}
+.cine-hold-bg {
+  stroke: rgba(232, 226, 214, 0.2);
+}
+.cine-hold-fg {
+  stroke: #e8e2d6;
+  stroke-linecap: round;
+}
+.cine-hold.cine-hold-active {
+  color: #f4efe6;
+  background: rgba(0, 0, 0, 0.55);
+}
+.cine-hold:focus-visible {
+  outline: 1px solid rgba(232, 226, 214, 0.5);
+}
+
+/* 미리 만든 오프닝 영상: 화면을 덮고(cover와 같은 비율 유지) 검은 바탕 */
+.cine-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #000;
+}
+.cine-canvas[hidden],
+.cine-video[hidden] {
+  display: none;
+}
+
+/* 자막(DOM): 화면 가운데, 글자마다 떠오른다 */
+.cine-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  text-align: center;
+  font-family: 'Nanum Myeongjo', 'Noto Serif KR', 'Batang', serif;
+  font-weight: 300;
+  font-size: clamp(20px, 2.4vw, 46px);
+  color: #e8e2d6;
+  pointer-events: none;
+  white-space: pre;
+}
+.cine-caption span {
+  display: inline-block;
+  opacity: 0;
+}
+
+/* 새 오프닝(Z9a): 저해상도 캔버스 그림 + 아래쪽 글 */
+.cine-drift { cursor: pointer; }
+.cine-drift .cine-drift-canvas { image-rendering: pixelated !important; object-fit: contain; background: #03050c; }
+.cine-drift-text {
+  position: absolute; left: 0; right: 0; bottom: 9%;
+  display: flex; flex-direction: column; align-items: center; gap: 0.5em;
+  padding: 0 6vw; text-align: center; pointer-events: none;
+  font-family: 'Nanum Myeongjo', 'Noto Serif KR', 'Batang', serif; font-size: clamp(16px, 2vw, 34px);
+  color: #f3eee2; text-shadow: 0 2px 10px #000c, 0 0 2px #000;
+}
+.cine-drift-text p { margin: 0; opacity: 0; }

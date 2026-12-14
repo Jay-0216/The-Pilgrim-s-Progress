@@ -1,0 +1,411 @@
+{
+  "id": "dusk",
+  "forced": true,
+  "name": "어스름",
+  "maxHp": 380,
+  "radius": 0.45,
+  "speed": 2.2,
+  "aggroRange": 14,
+  "leashRange": 40,
+  "movement": "walk",
+  "hurtTicks": 6,
+  "weight": 0.7,
+  "phases": [
+    {
+      "hpBelow": 1,
+      "patterns": [
+        {
+          "id": "lance",
+          "minRange": 1.6,
+          "maxRange": 8,
+          "cooldown": 50,
+          "weight": 2,
+          "steps": [
+            {
+              "kind": "telegraph",
+              "ticks": 16,
+              "reaim": true,
+              "area": {
+                "shape": "fan",
+                "count": 3,
+                "spread": 50,
+                "length": 6,
+                "width": 0.7
+              }
+            },
+            {
+              "kind": "attack",
+              "ticks": 6,
+              "hitbox": {
+                "shape": "fan",
+                "count": 3,
+                "spread": 50,
+                "length": 6,
+                "width": 0.7
+              },
+              "damage": 14,
+              "knockback": 0.6
+            },
+            {
+              "kind": "recover",
+              "ticks": 22
+            }
+          ]
+        },
+        {
+          "id": "dive",
+          "minRange": 0,
+          "maxRange": 10,
+          "cooldown": 110,
+          "steps": [
+            {
+              "kind": "recover",
+              "ticks": 12,
+              "vanish": true
+            },
+            {
+              "kind": "telegraph",
+              "ticks": 18,
+              "area": {
+                "shape": "circle",
+                "forward": 0,
+                "radius": 1.2
+              },
+              "vanish": true,
+              "warp": "target"
+            },
+            {
+              "kind": "attack",
+              "ticks": 4,
+              "hitbox": {
+                "shape": "circle",
+                "forward": 0,
+                "radius": 1.2
+              },
+              "damage": 18,
+              "knockback": 1
+            },
+            {
+              "kind": "recover",
+              "ticks": 24
+            }
+          ]
+        },
+        {
+          "id": "clones",
+          "minRange": 0,
+          "maxRange": 10,
+          "cooldown": 200,
+          "steps": [
+            {
+              "kind": "recover",
+              "ticks": 50,
+              "decoys": 2
+            },
+            {
+              "kind": "telegraph",
+              "ticks": 12,
+              "reaim": true,
+              "area": {
+                "shape": "fan",
+                "count": 3,
+                "spread": 40,
+                "length": 5,
+                "width": 0.7
+              }
+            },
+            {
+              "kind": "attack",
+              "ticks": 5,
+              "hitbox": {
+                "shape": "fan",
+                "count": 3,
+                "spread": 40,
+                "length": 5,
+                "width": 0.7
+              },
+              "damage": 12,
+              "knockback": 0.5
+            },
+            {
+              "kind": "recover",
+              "ticks": 20
+            }
+          ]
+        },
+        {
+          "id": "slash",
+          "minRange": 0,
+          "maxRange": 1.6,
+          "cooldown": 30,
+          "steps": [
+            {
+              "kind": "telegraph",
+              "ticks": 10,
+              "reaim": true,
+              "area": {
+                "shape": "cone",
+                "radius": 1.7,
+                "angle": 110
+              }
+            },
+            {
+              "kind": "attack",
+              "ticks": 3,
+              "hitbox": {
+                "shape": "cone",
+                "radius": 1.6,
+                "angle": 110
+              },
+              "damage": 10,
+              "knockback": 0.8
+            },
+            {
+              "kind": "recover",
+              "ticks": 18
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "hpBelow": 0.5,
+      "speedMul": 1.3,
+      "enter": {
+        "id": "serious",
+        "minRange": 0,
+        "maxRange": 99,
+        "cooldown": 0,
+        "steps": [
+          {
+            "kind": "recover",
+            "ticks": 24,
+            "vanish": true
+          },
+          {
+            "kind": "recover",
+            "ticks": 12
+          }
+        ]
+      },
+      "patterns": [
+        {
+          "id": "lance",
+          "minRange": 1.6,
+          "maxRange": 9,
+          "cooldown": 36,
+          "weight": 2,
+          "steps": [
+            {
+              "kind": "telegraph",
+              "ticks": 11,
+              "reaim": true,
+              "area": {
+                "shape": "fan",
+                "count": 5,
+                "spread": 80,
+                "length": 6.5,
+                "width": 0.7
+              }
+            },
+            {
+              "kind": "attack",
+              "ticks": 5,
+              "hitbox": {
+                "shape": "fan",
+                "count": 5,
+                "spread": 80,
+                "length": 6.5,
+                "width": 0.7
+              },
+              "damage": 14,
+              "knockback": 0.6
+            },
+            {
+              "kind": "recover",
+              "ticks": 14
+            }
+          ]
+        },
+        {
+          "id": "dive",
+          "minRange": 0,
+          "maxRange": 10,
+          "cooldown": 70,
+          "steps": [
+            {
+              "kind": "recover",
+              "ticks": 8,
+              "vanish": true
+            },
+            {
+              "kind": "telegraph",
+              "ticks": 13,
+              "area": {
+                "shape": "circle",
+                "forward": 0,
+                "radius": 1.3
+              },
+              "vanish": true,
+              "warp": "target"
+            },
+            {
+              "kind": "attack",
+              "ticks": 4,
+              "hitbox": {
+                "shape": "circle",
+                "forward": 0,
+                "radius": 1.3
+              },
+              "damage": 18,
+              "knockback": 1
+            },
+            {
+              "kind": "recover",
+              "ticks": 16
+            }
+          ]
+        },
+        {
+          "id": "dive_lance",
+          "minRange": 0,
+          "maxRange": 10,
+          "cooldown": 120,
+          "steps": [
+            {
+              "kind": "recover",
+              "ticks": 8,
+              "vanish": true
+            },
+            {
+              "kind": "telegraph",
+              "ticks": 13,
+              "area": {
+                "shape": "circle",
+                "forward": 0,
+                "radius": 1.3
+              },
+              "vanish": true,
+              "warp": "target"
+            },
+            {
+              "kind": "attack",
+              "ticks": 4,
+              "hitbox": {
+                "shape": "circle",
+                "forward": 0,
+                "radius": 1.3
+              },
+              "damage": 16,
+              "knockback": 1.2
+            },
+            {
+              "kind": "telegraph",
+              "ticks": 10,
+              "reaim": true,
+              "area": {
+                "shape": "fan",
+                "count": 3,
+                "spread": 50,
+                "length": 6,
+                "width": 0.7
+              }
+            },
+            {
+              "kind": "attack",
+              "ticks": 5,
+              "hitbox": {
+                "shape": "fan",
+                "count": 3,
+                "spread": 50,
+                "length": 6,
+                "width": 0.7
+              },
+              "damage": 12,
+              "knockback": 0.6
+            },
+            {
+              "kind": "recover",
+              "ticks": 22
+            }
+          ]
+        },
+        {
+          "id": "clones",
+          "minRange": 0,
+          "maxRange": 10,
+          "cooldown": 150,
+          "steps": [
+            {
+              "kind": "recover",
+              "ticks": 40,
+              "decoys": 2
+            },
+            {
+              "kind": "telegraph",
+              "ticks": 10,
+              "reaim": true,
+              "area": {
+                "shape": "fan",
+                "count": 3,
+                "spread": 50,
+                "length": 5.5,
+                "width": 0.7
+              }
+            },
+            {
+              "kind": "attack",
+              "ticks": 5,
+              "hitbox": {
+                "shape": "fan",
+                "count": 3,
+                "spread": 50,
+                "length": 5.5,
+                "width": 0.7
+              },
+              "damage": 12,
+              "knockback": 0.5
+            },
+            {
+              "kind": "recover",
+              "ticks": 16
+            }
+          ]
+        },
+        {
+          "id": "slash",
+          "minRange": 0,
+          "maxRange": 1.6,
+          "cooldown": 24,
+          "steps": [
+            {
+              "kind": "telegraph",
+              "ticks": 8,
+              "reaim": true,
+              "area": {
+                "shape": "cone",
+                "radius": 1.7,
+                "angle": 110
+              }
+            },
+            {
+              "kind": "attack",
+              "ticks": 3,
+              "hitbox": {
+                "shape": "cone",
+                "radius": 1.6,
+                "angle": 110
+              },
+              "damage": 12,
+              "knockback": 0.8
+            },
+            {
+              "kind": "recover",
+              "ticks": 14
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

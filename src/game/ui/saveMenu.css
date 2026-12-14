@@ -1,0 +1,32 @@
+/* 저장 메뉴. 대화창(dialogue.css)과 같은 톤. 임시 스타일 */
+.menu-veil { position: absolute; inset: 0; background: #0d0c1499; display: flex; align-items: center; justify-content: center; pointer-events: auto; animation: menu-fade 120ms ease-out; }
+.menu { width: 74%; max-height: 92%; overflow: auto; display: flex; flex-direction: column; gap: 0.35em; padding: 0.7em 1em; background: #2a2438f2; border: 0.18em solid #e8c87a; border-radius: 0.8em; box-shadow: 0 0.4em 1.2em #0008; animation: menu-in 140ms ease-out; }
+.menu-head { display: flex; justify-content: space-between; align-items: center; }
+.menu-title { font-weight: 700; color: #ffd98a; font-size: 1.15em; }
+.menu-section { font-size: 0.8em; opacity: 0.7; margin-top: 0.15em; }
+.menu-rows { display: flex; flex-direction: column; gap: 0.2em; }
+.menu-row { display: flex; align-items: center; gap: 0.4em; padding: 0.1em 0.2em 0.1em 0.5em; border-radius: 0.4em; background: #00000026; }
+.menu-slot { flex: 1; min-width: 0; display: flex; gap: 0.6em; align-items: baseline; white-space: nowrap; overflow: hidden; }
+.menu-slot-name { flex: none; width: 3.6em; font-weight: 700; }
+.menu-slot-info { overflow: hidden; text-overflow: ellipsis; }
+.menu-slot-info.is-empty { opacity: 0.5; }
+.menu-slot-info.is-bad { color: #ff9b8a; }
+.menu-slot-when { margin-left: auto; font-size: 0.85em; opacity: 0.6; }
+.menu-actions { display: flex; flex-wrap: wrap; gap: 0.4em; margin-top: 0.2em; }
+.menu button { font: inherit; color: inherit; cursor: pointer; padding: 0.15em 0.7em; border: 0.1em solid transparent; border-radius: 0.4em; background: #ffffff14; transition: background 100ms, transform 100ms; }
+.menu button:hover:not(:disabled) { background: #ffffff2e; }
+.menu button:active:not(:disabled) { transform: scale(0.97); }
+.menu button:focus { outline: none; border-color: #ffd98a; background: #ffd98a2e; }
+.menu button:disabled { cursor: default; opacity: 0.35; }
+.menu button.is-armed { border-color: #ff9b8a; background: #ff9b8a33; }
+.menu-close { font-size: 0.85em !important; }
+.menu-status { min-height: 1.3em; font-size: 0.9em; }
+.menu-status.is-ok { color: #a8e6a1; }
+.menu-status.is-error { color: #ff9b8a; }
+.menu-foot { display: flex; justify-content: space-between; gap: 1em; font-size: 0.8em; opacity: 0.6; }
+.save-badge { position: absolute; right: 1.5%; bottom: 2.5%; padding: 0.25em 0.7em; border-radius: 0.5em; background: #1b1a24dd; border: 1px solid #ffffff40; font-size: 0.85em; transition: opacity 300ms; }
+.save-badge.is-error { border-color: #ff9b8a; color: #ff9b8a; }
+.save-badge.is-hiding { opacity: 0; }
+@keyframes menu-in { from { opacity: 0; transform: translateY(0.6em) scale(0.98); } }
+@keyframes menu-fade { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .menu, .menu-veil { animation: none; } .menu button, .save-badge { transition: none; } }

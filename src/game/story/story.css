@@ -1,0 +1,114 @@
+/* 컷신 오버레이. 단위 --u = 캔버스 높이/360 (게임 화면 1px) */
+.story { position: fixed; pointer-events: none; z-index: 20; font-size: calc(var(--u, 1px) * 12 * var(--text-scale, 1)); font-family: system-ui, 'Malgun Gothic', sans-serif; color: #f4efe6; overflow: hidden; }
+.story [hidden] { display: none !important; }
+
+.story-fade { position: absolute; inset: 0; background: #000; opacity: 0; transition-property: opacity; transition-timing-function: ease-in-out; }
+.story-fade.story-fade-black { opacity: 1; }
+
+.story-bar { position: absolute; left: 0; right: 0; height: 0; background: #000; transition: height 700ms cubic-bezier(0.65, 0, 0.35, 1); }
+.story-bar-top { top: 0; }
+.story-bar-bottom { bottom: 0; }
+.story-on .story-bar { height: 9%; }
+
+.story-say { position: absolute; left: 50%; bottom: 4%; transform: translateX(-50%); width: min(86%, calc(var(--u) * 520)); padding: 0.9em 1.4em 0.8em; pointer-events: auto; cursor: pointer;
+  background: linear-gradient(180deg, #120e18e6, #0a080ef2); border-top: 0.08em solid color-mix(in srgb, var(--speaker, #e8e2d6) 70%, transparent); border-radius: 0.3em;
+  box-shadow: 0 0.6em 2em #000a; animation: story-in 260ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+.story-name { font-size: 0.85em; font-weight: 700; letter-spacing: 0.14em; color: var(--speaker, #e8e2d6); margin-bottom: 0.35em; }
+.story-name-hero { color: #cfe0ff; }
+.story-text { font-size: 1.12em; line-height: 1.55; min-height: 1.55em; word-break: keep-all; }
+.story-more { position: absolute; right: 1.1em; bottom: 0.45em; font-size: 0.72em; letter-spacing: 0.1em; opacity: 0.55; animation: story-blink 1.4s ease-in-out infinite; }
+
+/* 대답 고르기: 대화 선택지(.dlg-choice)와 같은 버튼 모양 */
+.story-choice { cursor: default; }
+.story-choices { display: flex; flex-direction: column; gap: 0.25em; margin-top: 0.6em; }
+.story-choice-btn { font: inherit; color: inherit; text-align: left; padding: 0.25em 0.6em; cursor: pointer; border: 0.1em solid transparent; border-radius: 0.4em; background: #ffffff14; transition: background 100ms, transform 100ms; word-break: keep-all; }
+.story-choice-btn:hover { background: #ffffff2e; }
+.story-choice-btn:active { transform: scale(0.98); }
+.story-choice-btn:focus { outline: none; border-color: #ffd98a; background: #ffd98a2e; }
+@media (prefers-reduced-motion: reduce) { .story-choice-btn { transition: none; } }
+
+/* 내레이션: 검은 화면뿐 아니라 밝은 방(분홍 벽지 등) 위에서도 읽히게 어두운 반투명 판 + 글자 그림자. 검은 화면에서는 판이 거의 안 보인다 */
+.story-narrate { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: max-content; max-width: 80%; box-sizing: border-box; padding: 0.7em 1.4em; border-radius: 0.8em;
+  background: #0d0b14c7; box-shadow: 0 0 2.4em 1.2em #0d0b1499; backdrop-filter: blur(3px);
+  text-align: center; pointer-events: auto; cursor: pointer;
+  font-family: 'Nanum Myeongjo', 'Noto Serif KR', 'Batang', serif; font-size: 1.2em; line-height: 1.8; letter-spacing: 0.06em; color: #f4efe4; text-shadow: 0 0.08em 0.25em #000c; word-break: keep-all; animation: story-fade-in 700ms ease both; }
+/* 맵이 보이는 장면(검은 화면이 아닐 때)의 내레이션은 아래로: 화면 가운데 행동(주인공·적)을 가리지 않게 */
+.story-narrate.story-narrate-low { top: auto; bottom: 5%; transform: translateX(-50%); }
+
+.story-ask { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: calc(var(--u) * 240); padding: 1.4em 1.6em 1.2em; display: grid; gap: 0.6em; pointer-events: auto;
+  background: #0d0a12f5; border: 0.08em solid #e8e2d63a; border-radius: 0.5em; box-shadow: 0 1em 3em #000c; animation: story-in 320ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+.story-ask-label { font-size: 0.8em; letter-spacing: 0.3em; color: #e8e2d6a0; }
+.story-ask-input { font: inherit; font-size: 1.3em; letter-spacing: 0.08em; padding: 0.35em 0.5em; color: #fff; background: transparent; border: 0; border-bottom: 0.08em solid #e8e2d680; outline: none; transition: border-color 150ms; }
+.story-ask-input:focus { border-color: #cfe0ff; }
+.story-ask-error { min-height: 1.2em; font-size: 0.78em; color: #ffb4a2; }
+.story-ask-ok { justify-self: end; font: inherit; font-size: 0.9em; padding: 0.35em 1.1em; color: #0d0a12; background: #e8e2d6; border: 0; border-radius: 0.3em; cursor: pointer; transition: opacity 150ms, transform 100ms; }
+.story-ask-ok:disabled { opacity: 0.35; cursor: default; }
+.story-ask-ok:not(:disabled):active { transform: scale(0.97); }
+.story-ask-ok:focus-visible { outline: 0.1em solid #cfe0ff; outline-offset: 0.15em; }
+/* 마을 이름: 한 번 정하면 못 바꾸므로 확인 문구 + 다시 쓰기 */
+.story-ask-confirm { margin: 0; font-size: 0.85em; line-height: 1.5; color: #ffe6a8; }
+.story-ask-back { justify-self: start; font: inherit; font-size: 0.8em; padding: 0.3em 0.9em; color: #e8e2d6; background: transparent; border: 0.08em solid #e8e2d660; border-radius: 0.3em; cursor: pointer; }
+.story-ask-back:focus-visible { outline: 0.1em solid #cfe0ff; outline-offset: 0.15em; }
+.story-ask-input:disabled { opacity: 0.6; }
+
+.story-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+@keyframes story-in { from { opacity: 0; transform: translate(-50%, 0.6em); } }
+.story-ask { animation-name: story-ask-in; }
+@keyframes story-ask-in { from { opacity: 0; transform: translate(-50%, calc(-50% + 0.6em)); } }
+@keyframes story-fade-in { from { opacity: 0; } }
+@keyframes story-blink { 0%, 100% { opacity: 0.25; } 50% { opacity: 0.7; } }
+@media (prefers-reduced-motion: reduce) {
+  .story-say, .story-narrate, .story-ask, .story-more { animation: none; }
+  .story-bar { transition: none; }
+}
+
+.story-hint { position: absolute; left: 50%; top: 14%; transform: translate(-50%, -0.6em); max-width: 80%; padding: 0.45em 1em; border-radius: 1em; white-space: nowrap;
+  font-size: 0.9em; color: #fdf6e3; background: #1b1a24d9; border: 0.08em solid #ffffff30; box-shadow: 0 0.3em 1em #0006; opacity: 0; transition: opacity 400ms ease, transform 400ms ease; }
+.story-hint::after { content: ''; position: absolute; left: 50%; bottom: -0.35em; width: 0.6em; height: 0.6em; transform: translateX(-50%) rotate(45deg); background: inherit; border-right: inherit; border-bottom: inherit; }
+.story-hint.story-hint-on { opacity: 1; transform: translate(-50%, 0); }
+@media (prefers-reduced-motion: reduce) { .story-hint { transition: none; } }
+
+/* ---- 프롤로그 연출: 등장 이름 카드 */
+.story-card { position: absolute; left: 0; right: 0; top: 40%; display: grid; justify-items: center; gap: 0.2em; pointer-events: none; }
+.story-card[hidden] { display: none; }
+.story-card-title { font-size: 0.85em; letter-spacing: 0.5em; color: #b89ae8; animation: story-card-in 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.story-card-name { font-family: 'Nanum Myeongjo', 'Noto Serif KR', 'Batang', serif; font-size: 2.6em; font-weight: 700; letter-spacing: 0.35em; color: #f0e0ff;
+  text-shadow: 0 0 0.4em #7a5ab0, 0 0.08em 0 #140c1e; animation: story-card-in 900ms 120ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.story-card::before { content: ''; position: absolute; left: 15%; right: 15%; top: 50%; height: 0.08em; background: linear-gradient(90deg, transparent, #b89ae8, transparent); animation: story-card-line 900ms ease both; }
+@keyframes story-card-in { from { opacity: 0; transform: translateX(-1.2em); letter-spacing: 0.8em; } to { opacity: 1; transform: none; } }
+@keyframes story-card-line { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* ---- 화면 연출(fx): 먼 번개·불길·쾅. 맵 위 연출(핀 돌진·별 등)은 storyStage.ts가 Phaser로 그린다 */
+.story-fx { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.story-fx-far_lightning::before { content: ''; position: absolute; left: 72%; top: 4%; width: 0.25em; height: 34%; background: linear-gradient(#ffffff, #fff6c0 60%, transparent);
+  clip-path: polygon(40% 0, 100% 0, 60% 38%, 100% 38%, 10% 100%, 35% 52%, 0 52%); filter: drop-shadow(0 0 0.5em #fff6c0); animation: story-bolt 1400ms ease-out both; }
+.story-fx-far_lightning::after { content: ''; position: absolute; inset: 0; background: #fff6c0; animation: story-flash 1400ms ease-out both; }
+@keyframes story-bolt { 0% { opacity: 0; } 8% { opacity: 1; } 18% { opacity: 0.2; } 26% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes story-flash { 0%, 100% { opacity: 0; } 8% { opacity: 0.25; } 26% { opacity: 0.12; } }
+.story-fx-fire { background: radial-gradient(ellipse at 30% 100%, #ff7a3a66, transparent 60%); animation: story-fire 700ms ease-in-out infinite alternate; }
+@keyframes story-fire { from { opacity: 0.6; } to { opacity: 1; } }
+.story-fx-hammer::after { content: '쾅!'; position: absolute; left: 50%; top: 38%; transform: translate(-50%, -50%); font-size: 2.4em; font-weight: 900; color: #ffe27a;
+  -webkit-text-stroke: 0.06em #3a2a20; animation: story-bang 500ms cubic-bezier(0.2, 1.6, 0.4, 1) both; }
+@keyframes story-bang { from { transform: translate(-50%, -50%) scale(0.2); opacity: 0; } to { transform: translate(-50%, -50%) scale(1); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .story-card-title, .story-card-name, .story-card::before, .story-fx-hammer::after { animation-duration: 1ms; }
+  .story-fx-far_lightning::after { animation: none; opacity: 0; }
+  .story-fx-fire { animation: none; }
+}
+
+/* ---- 목표 칩(밭일·수업·방어전·달리기): 왼쪽 위에 계속 보인다 */
+.story-goal { position: absolute; left: 0.8em; top: 3em; max-width: 46%; padding: 0.4em 0.8em; border-radius: 0.5em; font-size: 0.78em; line-height: 1.45;
+  color: #fdf6e3; background: #1b1a24d0; border: 0.08em solid #ffffff26; box-shadow: 0 0.2em 0.8em #0005; pointer-events: none; transition: opacity 250ms ease; }
+.story-goal[hidden] { display: none; }
+.story-goal b { color: #ffe27a; font-weight: 700; margin-right: 0.4em; }
+.story-goal .done { color: #8ff0a0; }
+
+/* 맵 위에서 읽히게: 내레이션·이름 카드 뒤 어두운 띠 */
+.story-narrate { padding: 0.6em 1.2em; border-radius: 1em; background: radial-gradient(ellipse at center, #0d0a12c0 0%, #0d0a1288 55%, transparent 80%); }
+.story-card { padding: 1.2em 0; background: linear-gradient(90deg, transparent, #0d0a12d0 20%, #0d0a12d0 80%, transparent); }
+
+/* 컷신 건너뛰기(Esc 길게): 오른쪽 위(위 레터박스 안) 작은 안내 + 차오르는 막대. 아래는 대사창 넘기기 안내 자리 */
+.story-skip { position: absolute; right: 1.2em; top: 0.9em; padding: 0.3em 0.7em 0.45em; border-radius: 0.6em; background: #0d0a12a0; color: #e8e2d6cc; font-size: 0.82em; letter-spacing: 0.02em; opacity: 0.75; }
+.story-skip[hidden] { display: none; }
+.story-skip i { position: absolute; left: 0.7em; right: 0.7em; bottom: 0.2em; height: 2px; border-radius: 1px; background: #ffe27a; transform: scaleX(0); transform-origin: left center; }

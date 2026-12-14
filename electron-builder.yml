@@ -1,0 +1,50 @@
+# 「천로역정」 데스크탑 패키징(electron-builder). npm run desktop:build 에서 쓴다.
+# 게임은 vite build 결과(dist/)만 들어간다. Phaser 등은 이미 번들돼 node_modules를 넣지 않는다.
+appId: com.pilgrimsprogress.game
+productName: PilgrimsProgress   # 설치 폴더·exe 이름(ASCII). 보이는 이름은 아래 shortcutName·창 제목
+copyright: Copyright © 2026 정재윤
+directories:
+  output: release
+  buildResources: electron/build
+files:
+  - dist/**/*
+  - electron/main.mjs
+  - electron/preload.cjs
+  - electron/windowBounds.mjs
+  - electron/localAi/**/*
+  - "!electron/localAi/**/*.d.mts"
+  - "!electron/localAi/mock.mjs"
+  - package.json
+  - "!**/node_modules/**"
+asar: true
+npmRebuild: false   # 네이티브 모듈 없음 → 빌드 도구(node-gyp) 실행 안 함
+# 보안 퓨즈: Node로 실행·디버그 인자 끄기, asar 무결성 검사
+electronFuses:
+  runAsNode: false
+  enableCookieEncryption: true
+  enableNodeOptionsEnvironmentVariable: false
+  enableNodeCliInspectArguments: false
+  enableEmbeddedAsarIntegrityValidation: true
+  onlyLoadAppFromAsar: true
+win:
+  target:
+    - nsis      # 설치 파일
+    - portable  # 설치 없이 실행하는 단일 exe
+  icon: electron/build/icon.ico   # 아이콘은 아직 우리의 마을 것(천로역정 아이콘은 나중에 교체)
+  # 코드 서명 없음(인증서 없음). 배포 전 서명 필요 → DECISIONS.md
+nsis:
+  # 설치 마법사(설치 폴더 선택). 설치하면 시작 메뉴·바탕 화면 바로가기와 "설치된 앱"(제거) 항목이 생긴다.
+  # portable exe는 설치하지 않으므로 시작 메뉴에 나타나지 않는다.
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  deleteAppDataOnUninstall: false   # 지워도 저장 데이터는 남긴다
+  createStartMenuShortcut: true
+  createDesktopShortcut: true   # 첫 설치 때만(사용자가 지우면 업데이트로 다시 만들지 않음)
+  shortcutName: 천로역정
+  uninstallDisplayName: 천로역정
+  installerIcon: electron/build/icon.ico
+  uninstallerIcon: electron/build/icon.ico
+  artifactName: PilgrimsProgress-Setup-${version}.${ext}
+portable:
+  artifactName: PilgrimsProgress-Portable-${version}.${ext}

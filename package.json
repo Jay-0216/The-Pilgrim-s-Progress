@@ -1,0 +1,33 @@
+{
+  "name": "the-pilgrims-progress",
+  "private": true,
+  "version": "0.0.1",
+  "description": "천로역정 — 존 번연 『천로역정』 1부를 따라가는 2D 픽셀 실시간 액션 RPG",
+  "author": "정재윤",
+  "type": "module",
+  "main": "electron/main.mjs",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "desktop:dev": "node electron/dev.mjs",
+    "desktop:preview": "npm run build && electron .",
+    "desktop:build": "npm run build && electron-builder --win",
+    "assets": "node tools/assetManifest.mjs",
+    "map:placeholder": "node tools/placeholder-map.mjs"
+  },
+  "dependencies": {
+    "phaser": "^4.2.1"
+  },
+  "devDependencies": {
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0",
+    "typescript": "^7.0.2",
+    "vite": "^7.3.8",
+    "vitest": "^3.2.7"
+  },
+  "overrides": {
+    "rollup": "npm:@rollup/wasm-node@4.69.0"
+  }
+}

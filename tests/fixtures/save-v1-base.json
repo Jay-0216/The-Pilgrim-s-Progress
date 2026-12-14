@@ -1,0 +1,733 @@
+{
+ "format": "our-village-save",
+ "savedAt": "2026-12-10T00:00:00.000Z",
+ "world": {
+  "id": "w-fixture",
+  "name": "월드 1"
+ },
+ "state": {
+  "schemaVersion": 1,
+  "seed": 7,
+  "rngState": 7,
+  "tick": 0,
+  "paused": false,
+  "clock": {
+   "wallMs": 1773640800000,
+   "interpMs": 0,
+   "tzOffsetMin": 0,
+   "offsetMs": 0,
+   "progressMs": 0,
+   "dayMark": 20528
+  },
+  "time": {
+   "tickOfDay": 432000,
+   "day": 20528,
+   "displayDay": 20528
+  },
+  "players": {
+   "p1": {
+    "id": "p1",
+    "map": "molly_home",
+    "x": 6.5,
+    "y": 4.5,
+    "dir": "down",
+    "moving": false
+   }
+  },
+  "npcs": {
+   "molly": {
+    "id": "molly",
+    "map": "molly_home",
+    "x": 7.5,
+    "y": 4.5,
+    "dir": "left",
+    "moving": false,
+    "place": "molly_room",
+    "path": []
+   },
+   "dubu": {
+    "id": "dubu",
+    "map": "village",
+    "x": 12.5,
+    "y": 22.5,
+    "dir": "down",
+    "moving": false,
+    "place": "farm",
+    "path": []
+   },
+   "fin": {
+    "id": "fin",
+    "map": "inn",
+    "x": 9.5,
+    "y": 3.5,
+    "dir": "down",
+    "moving": false,
+    "place": "inn_fin",
+    "path": []
+   },
+   "dandan": {
+    "id": "dandan",
+    "map": "smithy",
+    "x": 5.5,
+    "y": 4.5,
+    "dir": "down",
+    "moving": false,
+    "place": "smith_forge",
+    "path": []
+   }
+  },
+  "relations": {
+   "molly": {
+    "p1": {
+     "affinity": 2,
+     "gainedToday": 2,
+     "gainDay": 0,
+     "lastTalkDay": 0,
+     "memories": [],
+     "lastChatDay": 0
+    }
+   }
+  },
+  "dialogues": {
+   "p1": {
+    "npcId": "molly",
+    "nodeId": "first",
+    "lineIndex": 0
+   }
+  },
+  "story": {
+   "stage": "start",
+   "flags": {},
+   "done": [],
+   "heroName": null,
+   "cutscene": null,
+   "holds": {}
+  },
+  "combat": {
+   "players": {
+    "p1": {
+     "hp": 120,
+     "maxHp": 120,
+     "action": {
+      "kind": "idle",
+      "t": 0,
+      "combo": 0,
+      "ax": 0,
+      "ay": 1,
+      "hits": [],
+      "buffered": false,
+      "flag": false
+     },
+     "invuln": 0,
+     "cooldowns": {
+      "roll": 0,
+      "dash": 0,
+      "counter": 0
+     },
+     "comboWindow": 0,
+     "nextCombo": 1,
+     "knock": {
+      "vx": 0,
+      "vy": 0,
+      "ticks": 0
+     },
+     "unlocked": {
+      "dash": false,
+      "counter": false
+     },
+     "lastMap": "molly_home"
+    }
+   },
+   "monsters": {
+    "forest_edge#0": {
+     "id": "forest_edge#0",
+     "kind": "slime_green",
+     "map": "forest_edge",
+     "x": 12.5,
+     "y": 13.5,
+     "spawnX": 12.5,
+     "spawnY": 13.5,
+     "hp": 24,
+     "mode": "idle",
+     "t": 0,
+     "phase": 0,
+     "pattern": null,
+     "stepIndex": 0,
+     "ax": 0,
+     "ay": 1,
+     "hits": [],
+     "cooldowns": {},
+     "knock": {
+      "vx": 0,
+      "vy": 0,
+      "ticks": 0
+     },
+     "orbit": 0,
+     "orbitDir": 1,
+     "target": null
+    },
+    "forest_edge#1": {
+     "id": "forest_edge#1",
+     "kind": "slime_green",
+     "map": "forest_edge",
+     "x": 21.5,
+     "y": 7.5,
+     "spawnX": 21.5,
+     "spawnY": 7.5,
+     "hp": 24,
+     "mode": "idle",
+     "t": 0,
+     "phase": 0,
+     "pattern": null,
+     "stepIndex": 0,
+     "ax": 0,
+     "ay": 1,
+     "hits": [],
+     "cooldowns": {},
+     "knock": {
+      "vx": 0,
+      "vy": 0,
+      "ticks": 0
+     },
+     "orbit": 0,
+     "orbitDir": 1,
+     "target": null
+    },
+    "forest_edge#2": {
+     "id": "forest_edge#2",
+     "kind": "slime_blue",
+     "map": "forest_edge",
+     "x": 6.5,
+     "y": 12.5,
+     "spawnX": 6.5,
+     "spawnY": 12.5,
+     "hp": 14,
+     "mode": "idle",
+     "t": 0,
+     "phase": 0,
+     "pattern": null,
+     "stepIndex": 0,
+     "ax": 0,
+     "ay": 1,
+     "hits": [],
+     "cooldowns": {},
+     "knock": {
+      "vx": 0,
+      "vy": 0,
+      "ticks": 0
+     },
+     "orbit": 0,
+     "orbitDir": 1,
+     "target": null
+    },
+    "forest_edge#3": {
+     "id": "forest_edge#3",
+     "kind": "slime_blue",
+     "map": "forest_edge",
+     "x": 24.5,
+     "y": 11.5,
+     "spawnX": 24.5,
+     "spawnY": 11.5,
+     "hp": 14,
+     "mode": "idle",
+     "t": 0,
+     "phase": 0,
+     "pattern": null,
+     "stepIndex": 0,
+     "ax": 0,
+     "ay": 1,
+     "hits": [],
+     "cooldowns": {},
+     "knock": {
+      "vx": 0,
+      "vy": 0,
+      "ticks": 0
+     },
+     "orbit": 0,
+     "orbitDir": 1,
+     "target": null
+    },
+    "forest_edge#4": {
+     "id": "forest_edge#4",
+     "kind": "slime_big",
+     "map": "forest_edge",
+     "x": 18.5,
+     "y": 20.5,
+     "spawnX": 18.5,
+     "spawnY": 20.5,
+     "hp": 56,
+     "mode": "idle",
+     "t": 0,
+     "phase": 0,
+     "pattern": null,
+     "stepIndex": 0,
+     "ax": 0,
+     "ay": 1,
+     "hits": [],
+     "cooldowns": {},
+     "knock": {
+      "vx": 0,
+      "vy": 0,
+      "ticks": 0
+     },
+     "orbit": 0,
+     "orbitDir": 1,
+     "target": null
+    },
+    "forest_edge#5": {
+     "id": "forest_edge#5",
+     "kind": "scarecrow",
+     "map": "forest_edge",
+     "x": 8.5,
+     "y": 3.5,
+     "spawnX": 8.5,
+     "spawnY": 3.5,
+     "hp": 999,
+     "mode": "idle",
+     "t": 0,
+     "phase": 0,
+     "pattern": null,
+     "stepIndex": 0,
+     "ax": 0,
+     "ay": 1,
+     "hits": [],
+     "cooldowns": {},
+     "knock": {
+      "vx": 0,
+      "vy": 0,
+      "ticks": 0
+     },
+     "orbit": 0,
+     "orbitDir": 1,
+     "target": null
+    },
+    "forest_edge#6": {
+     "id": "forest_edge#6",
+     "kind": "scarecrow",
+     "map": "forest_edge",
+     "x": 10.5,
+     "y": 4.5,
+     "spawnX": 10.5,
+     "spawnY": 4.5,
+     "hp": 999,
+     "mode": "idle",
+     "t": 0,
+     "phase": 0,
+     "pattern": null,
+     "stepIndex": 0,
+     "ax": 0,
+     "ay": 1,
+     "hits": [],
+     "cooldowns": {},
+     "knock": {
+      "vx": 0,
+      "vy": 0,
+      "ticks": 0
+     },
+     "orbit": 0,
+     "orbitDir": 1,
+     "target": null
+    },
+    "forest_edge#7": {
+     "id": "forest_edge#7",
+     "kind": "scarecrow_swing",
+     "map": "forest_edge",
+     "x": 4.5,
+     "y": 6.5,
+     "spawnX": 4.5,
+     "spawnY": 6.5,
+     "hp": 999,
+     "mode": "idle",
+     "t": 0,
+     "phase": 0,
+     "pattern": null,
+     "stepIndex": 0,
+     "ax": 0,
+     "ay": 1,
+     "hits": [],
+     "cooldowns": {},
+     "knock": {
+      "vx": 0,
+      "vy": 0,
+      "ticks": 0
+     },
+     "orbit": 0,
+     "orbitDir": 1,
+     "target": null
+    }
+   },
+   "events": []
+  },
+  "inventories": {
+   "p1": {
+    "money": 0,
+    "debt": 0,
+    "items": [
+     {
+      "id": "potato",
+      "count": 5
+     },
+     {
+      "id": "rice_ball",
+      "count": 3
+     }
+    ]
+   }
+  },
+  "interact": {
+   "seated": {},
+   "bubbles": {},
+   "pushes": {},
+   "stomps": {},
+   "chases": {},
+   "cooldowns": {},
+   "foraged": {}
+  },
+  "shop": {
+   "day": 0,
+   "stock": [
+    {
+     "item": "bread",
+     "qty": 10,
+     "display": null,
+     "limited": false
+    },
+    {
+     "item": "apple",
+     "qty": 10,
+     "display": null,
+     "limited": false
+    },
+    {
+     "item": "seed_turnip",
+     "qty": 20,
+     "display": null,
+     "limited": false
+    },
+    {
+     "item": "seed_carrot",
+     "qty": 20,
+     "display": null,
+     "limited": false
+    },
+    {
+     "item": "seed_tomato",
+     "qty": 10,
+     "display": null,
+     "limited": false
+    },
+    {
+     "item": "watering_can",
+     "qty": 1,
+     "display": null,
+     "limited": false
+    },
+    {
+     "item": "fishing_rod",
+     "qty": 1,
+     "display": null,
+     "limited": false
+    },
+    {
+     "item": "camera",
+     "qty": 1,
+     "display": null,
+     "limited": false
+    },
+    {
+     "item": "photo_frame",
+     "qty": 3,
+     "display": null,
+     "limited": false
+    },
+    {
+     "item": "wardrobe",
+     "qty": 1,
+     "display": null,
+     "limited": false
+    },
+    {
+     "item": "mirror",
+     "qty": 1,
+     "display": null,
+     "limited": false
+    },
+    {
+     "item": "wallpaper_mint",
+     "qty": 2,
+     "display": 0,
+     "limited": false
+    },
+    {
+     "item": "potted_plant",
+     "qty": 2,
+     "display": 1,
+     "limited": false
+    },
+    {
+     "item": "bed_single",
+     "qty": 1,
+     "display": 2,
+     "limited": false
+    },
+    {
+     "item": "floor_lamp",
+     "qty": 1,
+     "display": 3,
+     "limited": false
+    },
+    {
+     "item": "wood_table",
+     "qty": 2,
+     "display": 4,
+     "limited": false
+    },
+    {
+     "item": "legend_spoon",
+     "qty": 1,
+     "display": 5,
+     "limited": true
+    },
+    {
+     "item": "shoes_rain",
+     "qty": 1,
+     "display": 6,
+     "limited": false
+    },
+    {
+     "item": "top_knit",
+     "qty": 1,
+     "display": 7,
+     "limited": false
+    },
+    {
+     "item": "bottom_plaid",
+     "qty": 1,
+     "display": 8,
+     "limited": false
+    }
+   ],
+   "recentSold": {}
+  },
+  "decor": {
+   "p1": {
+    "floor": null,
+    "wall": null,
+    "placed": [
+     {
+      "uid": 1,
+      "item": "bed_single",
+      "map": "player_home",
+      "x": 1,
+      "y": 3,
+      "rot": 0
+     },
+     {
+      "uid": 2,
+      "item": "wood_table",
+      "map": "player_home",
+      "x": 4,
+      "y": 3,
+      "rot": 0
+     },
+     {
+      "uid": 3,
+      "item": "wood_chair",
+      "map": "player_home",
+      "x": 6,
+      "y": 3,
+      "rot": 0
+     },
+     {
+      "uid": 4,
+      "item": "rug_stripe",
+      "map": "player_home",
+      "x": 3,
+      "y": 5,
+      "rot": 0
+     },
+     {
+      "uid": 5,
+      "item": "potted_plant",
+      "map": "player_home",
+      "x": 8,
+      "y": 6,
+      "rot": 0
+     },
+     {
+      "uid": 6,
+      "item": "wall_clock",
+      "map": "player_home",
+      "x": 1,
+      "y": 1,
+      "rot": 0
+     },
+     {
+      "uid": 7,
+      "item": "wardrobe",
+      "map": "player_home",
+      "x": 2,
+      "y": 3,
+      "rot": 0
+     },
+     {
+      "uid": 8,
+      "item": "mirror",
+      "map": "player_home",
+      "x": 3,
+      "y": 3,
+      "rot": 0
+     },
+     {
+      "uid": 9,
+      "item": "workbench",
+      "map": "player_home",
+      "x": 7,
+      "y": 5,
+      "rot": 0
+     }
+    ],
+    "nextUid": 10
+   }
+  },
+  "farm": {
+   "day": 0,
+   "cells": {},
+   "held": {},
+   "acts": {}
+  },
+  "avatars": {
+   "p1": {
+    "gender": "m",
+    "skin": "peach",
+    "hairStyle": "tousled",
+    "hairColor": "brown",
+    "outfit": {
+     "top": "top_traveler",
+     "bottom": "bottom_jeans",
+     "hat": null,
+     "shoes": "shoes_leather"
+    },
+    "wardrobe": [
+     "top_traveler",
+     "bottom_jeans",
+     "shoes_leather"
+    ]
+   }
+  },
+  "weather": {
+   "day": 0,
+   "rolled": "clear",
+   "today": "clear",
+   "forced": null,
+   "musedDay": -1
+  },
+  "rest": {},
+  "bonds": {
+   "day": 0,
+   "gifted": {},
+   "mail": {},
+   "nextLetter": 1,
+   "sent": [],
+   "deeds": [],
+   "nextDeed": 1,
+   "incident": null,
+   "settled": null
+  },
+  "guide": {
+   "active": [],
+   "done": [],
+   "fresh": [],
+   "tutorial": null,
+   "tutorialsDone": []
+  },
+  "hunger": {
+   "p1": {
+    "fullness": 80,
+    "musedDay": -1
+   }
+  },
+  "ground": {
+   "items": [],
+   "nextUid": 1
+  },
+  "gather": {
+   "day": 0,
+   "hits": {},
+   "shaken": [],
+   "bottles": [],
+   "wear": {},
+   "acts": {}
+  },
+  "crafting": {
+   "known": {
+    "p1": [
+     "cheap_axe",
+     "cheap_pickaxe",
+     "workbench",
+     "log_stool"
+    ]
+   },
+   "made": {},
+   "last": {}
+  },
+  "fishing": {
+   "sessions": {},
+   "last": {},
+   "dex": {}
+  },
+  "camera": {
+   "p1": {
+    "shooting": null,
+    "photos": []
+   }
+  },
+  "camp": {
+   "tent": null,
+   "talks": {}
+  },
+  "territory": {
+   "claimed": [],
+   "founded": false,
+   "cleared": [],
+   "explored": [],
+   "beaten": [],
+   "settlement": null
+  },
+  "town": {
+   "name": null,
+   "granary": {},
+   "buildings": {},
+   "nextUid": 1,
+   "report": null
+  },
+  "army": {
+   "count": 0,
+   "joined": false,
+   "map": "",
+   "x": [],
+   "y": [],
+   "hp": [],
+   "down": [],
+   "cd": [],
+   "order": null,
+   "seed": [],
+   "downDay": [],
+   "fedDay": -1,
+   "weak": false
+  },
+  "growth": {
+   "xp": 0,
+   "cap": 10,
+   "learned": [],
+   "hpApplied": 0
+  },
+  "stems": {
+   "accepted": {},
+   "done": [],
+   "blueprints": []
+  },
+  "residents": { "list": [], "arrived": 0, "lastArrivalDay": -1, "shelf": {}, "sales": 0 },
+  "sinks": { "sellDay": -1, "sold": {}, "orders": [], "orderDay": -1, "ordersDone": 0, "eventDay": -1, "eventsToday": [], "eventCount": {}, "projects": {}, "projectsDone": [] }
+ }
+}

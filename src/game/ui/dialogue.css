@@ -1,0 +1,33 @@
+/* 대화창 스타일. 초상화는 tools/build-assets.mjs가 만든 40x40 픽셀 PNG를 확대해 쓴다 */
+.ui-root { position: fixed; pointer-events: none; font-size: calc(var(--u, 1px) * 12 * var(--text-scale, 1)); font-family: system-ui, 'Malgun Gothic', sans-serif; color: #fdf6e3; }
+.ui-root [hidden] { display: none !important; }
+.ui-prompt, .ui-toast { position: absolute; left: 50%; transform: translateX(-50%); background: #1b1a24dd; border: 1px solid #ffffff40; border-radius: 0.5em; padding: 0.35em 0.8em; white-space: nowrap; }
+.ui-prompt { bottom: 8%; }
+.ui-toast { bottom: 18%; }
+/* 대화 중 안내(입력 차단 등)는 대화창에 가리지 않게 위로 */
+.ui-root:has(.dlg:not([hidden])) .ui-toast { bottom: auto; top: 14%; z-index: 1; }
+.dlg { position: absolute; left: 2%; right: 2%; bottom: 3%; display: flex; gap: 0.9em; padding: 0.8em; background: #2a2438f2; border: 0.18em solid #e8c87a; border-radius: 0.8em; box-shadow: 0 0.4em 1.2em #0008; pointer-events: auto; cursor: pointer; animation: dlg-in 140ms ease-out; }
+.dlg-portrait { flex: none; align-self: flex-start; width: 6em; height: 6em; border-radius: 0.6em; box-shadow: 0 0 0 0.12em var(--npc, #888); overflow: hidden; }
+.dlg-face { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
+.dlg-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 0.45em; }
+.dlg-head { display: flex; justify-content: space-between; align-items: center; }
+.dlg-name { font-weight: 700; color: #ffd98a; }
+.dlg-text { min-height: 2.8em; line-height: 1.4; word-break: keep-all; }
+.dlg-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.dlg button { font: inherit; color: inherit; cursor: pointer; border: 0.1em solid transparent; border-radius: 0.4em; background: #ffffff14; transition: background 100ms, transform 100ms; }
+.dlg button:hover { background: #ffffff2e; }
+.dlg button:active { transform: scale(0.98); }
+.dlg button:focus { outline: none; border-color: #ffd98a; background: #ffd98a2e; }
+.dlg-close { font-size: 0.85em !important; padding: 0.1em 0.6em; }
+.dlg-choices { display: flex; flex-direction: column; gap: 0.25em; }
+.dlg-choice { text-align: left; padding: 0.25em 0.6em; }
+.dlg-more { align-self: flex-end; font-size: 0.85em; opacity: 0.7; }
+.dlg-input { font: inherit; padding: 0.3em 0.6em; border-radius: 0.4em; border: 0.1em solid #ffffff26; background: #00000040; color: inherit; cursor: text; transition: border-color 120ms, background 120ms; }
+.dlg-input::placeholder { color: #fdf6e399; }
+.dlg-input:disabled { cursor: not-allowed; }
+.dlg-input-on { border-color: #e8c87a80; }
+.dlg-input:focus { outline: none; border-color: #ffd98a; background: #0000006b; }
+.dlg-thinking { animation: dlg-think 900ms ease-in-out infinite; letter-spacing: 0.15em; }
+@keyframes dlg-think { 50% { opacity: 0.35; } }
+@keyframes dlg-in { from { opacity: 0; transform: translateY(0.6em); } }
+@media (prefers-reduced-motion: reduce) { .dlg, .dlg-thinking { animation: none; } .dlg button, .dlg-input { transition: none; } }

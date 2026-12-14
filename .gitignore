@@ -1,0 +1,7 @@
+node_modules/
+dist/
+assets_raw/
+*.log
+.env
+*.local
+release/

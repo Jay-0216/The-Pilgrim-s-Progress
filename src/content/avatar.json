@@ -1,0 +1,209 @@
+{
+  "skins": [
+    {
+      "id": "fair",
+      "name": "뽀얀",
+      "colors": [
+        "#fbe3cf",
+        "#e6bfa2",
+        "#f4b0aa"
+      ]
+    },
+    {
+      "id": "peach",
+      "name": "복숭아",
+      "colors": [
+        "#f7d3b0",
+        "#dba985",
+        "#f2a5a0"
+      ]
+    },
+    {
+      "id": "tan",
+      "name": "볕에 그을린",
+      "colors": [
+        "#e6b48a",
+        "#c28d66",
+        "#e8957e"
+      ]
+    },
+    {
+      "id": "honey",
+      "name": "꿀빛",
+      "colors": [
+        "#d49a6a",
+        "#ab7448",
+        "#d8826a"
+      ]
+    },
+    {
+      "id": "brown",
+      "name": "갈색",
+      "colors": [
+        "#a86e48",
+        "#84522f",
+        "#c0705a"
+      ]
+    },
+    {
+      "id": "deep",
+      "name": "짙은",
+      "colors": [
+        "#6e4630",
+        "#50301e",
+        "#94524a"
+      ]
+    }
+  ],
+  "hairStyles": [
+    {
+      "id": "tousled",
+      "name": "부스스"
+    },
+    {
+      "id": "buzz",
+      "name": "짧게 친"
+    },
+    {
+      "id": "neat",
+      "name": "옆 가르마"
+    },
+    {
+      "id": "spiky",
+      "name": "삐죽"
+    },
+    {
+      "id": "bob",
+      "name": "단발"
+    },
+    {
+      "id": "long",
+      "name": "긴 머리"
+    },
+    {
+      "id": "ponytail",
+      "name": "말총머리"
+    },
+    {
+      "id": "bun",
+      "name": "올림 머리"
+    },
+    {
+      "id": "curly",
+      "name": "곱슬"
+    }
+  ],
+  "hairColors": [
+    {
+      "id": "brown",
+      "name": "밤색",
+      "colors": [
+        "#7a4b2c",
+        "#58321d",
+        "#a8714a"
+      ]
+    },
+    {
+      "id": "black",
+      "name": "검정",
+      "colors": [
+        "#2f2a36",
+        "#1c1822",
+        "#4e4858"
+      ]
+    },
+    {
+      "id": "blonde",
+      "name": "금색",
+      "colors": [
+        "#e8c25a",
+        "#b8913a",
+        "#fbe6a0"
+      ]
+    },
+    {
+      "id": "ginger",
+      "name": "당근색",
+      "colors": [
+        "#c8643c",
+        "#94432a",
+        "#ee9a68"
+      ]
+    },
+    {
+      "id": "silver",
+      "name": "은색",
+      "colors": [
+        "#c9c5bd",
+        "#9a958c",
+        "#e6e2da"
+      ]
+    },
+    {
+      "id": "navy",
+      "name": "남색",
+      "colors": [
+        "#3c5a9a",
+        "#2a3f70",
+        "#6a8ad0"
+      ]
+    },
+    {
+      "id": "pink",
+      "name": "분홍",
+      "colors": [
+        "#e88aa8",
+        "#b85e7c",
+        "#fbbccc"
+      ]
+    },
+    {
+      "id": "green",
+      "name": "풀색",
+      "colors": [
+        "#5a9a5a",
+        "#3e7040",
+        "#8ac47e"
+      ]
+    }
+  ],
+  "outfits": [
+    "bottom_jeans",
+    "bottom_plaid",
+    "bottom_shorts",
+    "bottom_skirt",
+    "bottom_white",
+    "bottom_work",
+    "hat_bandana",
+    "hat_beanie",
+    "hat_beret",
+    "hat_cap",
+    "hat_flower",
+    "hat_lantern",
+    "hat_straw",
+    "shoes_boots",
+    "shoes_leather",
+    "shoes_rain",
+    "shoes_red",
+    "shoes_sneakers",
+    "top_hoodie",
+    "top_knit",
+    "top_sailor",
+    "top_stripe",
+    "top_tee",
+    "top_traveler",
+    "top_vest"
+  ],
+  "default": {
+    "gender": "m",
+    "skin": "peach",
+    "hairStyle": "tousled",
+    "hairColor": "brown",
+    "outfit": {
+      "top": "top_traveler",
+      "bottom": "bottom_jeans",
+      "hat": null,
+      "shoes": "shoes_leather"
+    }
+  }
+}

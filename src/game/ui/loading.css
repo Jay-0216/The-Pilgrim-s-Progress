@@ -1,0 +1,58 @@
+/* 불러오는 중 막. 캐릭터 시트: 32x48 프레임, 5열(서기·걷기1~4) x 4행(아래·왼쪽·오른쪽·위)을 픽셀 그대로 키움 */
+.ld {
+  /* 프레임 폭 72~144px(2.25~4.5배). 단위 없는 수와 길이를 섞으면 calc가 무효라 폭을 바로 정한다 */
+  --fw: clamp(72px, 5vw + 48px, 144px);
+  --fh: calc(var(--fw) * 1.5);
+  --px: calc(var(--fw) / 32);
+  position: fixed; inset: 0; z-index: 55; background: #03050c; opacity: 0; pointer-events: none;
+  transition: opacity var(--ld-fade, 500ms) ease; font-family: var(--bo-font, system-ui, 'Malgun Gothic', sans-serif); color: #f2ede1;
+}
+.ld.is-on { opacity: 1; pointer-events: auto; }
+.ld-stage { position: absolute; left: 0; right: 0; top: 50%; height: calc(var(--fh) + 4em); transform: translateY(-62%); overflow: hidden; }
+.ld-walker { position: absolute; bottom: 0; left: 0; width: var(--fw); height: var(--fh); opacity: 0; transform: translateX(6vw); transition: opacity 250ms ease; }
+.ld.is-revealed .ld-walker { opacity: 1; }
+.ld-body {
+  position: absolute; inset: 0; image-rendering: pixelated; background-repeat: no-repeat;
+  background-size: calc(var(--fw) * 5) calc(var(--fh) * 4);
+  background-position: calc(var(--fw) * -1) calc(var(--fh) * -2); /* 오른쪽 보고 걷기 1 */
+}
+.ld-shadow { position: absolute; left: 22%; right: 22%; bottom: 2%; height: 6%; border-radius: 50%; background: #0008; }
+/* 두부 영감은 천천히, 핀은 바쁘게 */
+.ld-walker.is-walking { animation: ld-cross var(--cross, 5.2s) linear infinite; }
+.ld-walker[data-npc='fin'] { --cross: 4.2s; --step: 420ms; }
+.ld-walker[data-npc='dubu'] { --cross: 6s; --step: 600ms; }
+.ld-walker.is-walking .ld-body { animation: ld-steps var(--step, 520ms) steps(4) infinite, ld-bob calc(var(--step, 520ms) / 2) ease-in-out infinite alternate; }
+.ld-bubble {
+  position: absolute; left: 50%; bottom: calc(100% + 0.6em); transform: translateX(-50%) scale(0.9); white-space: nowrap;
+  padding: 0.5em 0.9em; border-radius: 1em; background: #f2ede1; color: #141a2e; font-size: calc(0.95rem * var(--text-scale, 1));
+  box-shadow: 0 0.3em 1em #0008; opacity: 0;
+}
+.ld-bubble::after { content: ''; position: absolute; left: 50%; top: 100%; margin-left: -0.4em; border: 0.4em solid transparent; border-top-color: #f2ede1; }
+.ld-bubble b { margin-right: 0.5em; color: #b98309; font-weight: 800; }
+.ld-walker.is-walking .ld-bubble { animation: ld-say var(--cross, 5.2s) ease infinite; }
+.ld-text { position: absolute; left: 50%; bottom: 16vh; transform: translateX(-50%); display: flex; font-size: calc(1.05rem * var(--text-scale, 1)); letter-spacing: 0.12em; opacity: 0; transition: opacity 300ms; }
+.ld.is-revealed .ld-text { opacity: 0.85; }
+.ld-text span { display: inline-block; animation: ld-wave 1.2s ease-in-out calc(var(--i) * 90ms) infinite; }
+
+/* 흔들림 줄이기: 통통·물결 없음 */
+.ld.is-still .ld-text span, .ld.is-still .ld-walker.is-walking .ld-body { animation-name: none; }
+.ld.is-still .ld-walker.is-walking .ld-body { animation: ld-steps var(--step, 520ms) steps(4) infinite; }
+/* 동작 줄이기: 걷지 않고 가운데에 서서 말한다 */
+.ld.is-standing .ld-walker { left: 50%; transform: translateX(-50%); animation: none !important; }
+.ld.is-standing .ld-body { animation: none !important; background-position: 0 calc(var(--fh) * -0); }
+.ld.is-standing .ld-bubble { animation: none !important; opacity: 1; transform: translateX(-50%); }
+
+/* 화면 왼쪽 안쪽에서 나타나(투명 → 보임) 오른쪽 밖으로. 짧은 로딩에도 바로 보이게 */
+@keyframes ld-cross { from { transform: translateX(6vw); } to { transform: translateX(104vw); } }
+@keyframes ld-steps { from { background-position-x: calc(var(--fw) * -1); } to { background-position-x: calc(var(--fw) * -5); } }
+@keyframes ld-bob { from { translate: 0 0; } to { translate: 0 calc(var(--px) * -1); } }
+@keyframes ld-say {
+  0% { opacity: 0; transform: translateX(-50%) translateY(0.4em) scale(0.85); }
+  5%, 75% { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+  85%, 100% { opacity: 0; transform: translateX(-50%) translateY(-0.2em) scale(0.95); }
+}
+@keyframes ld-wave { 0%, 60%, 100% { transform: translateY(0); } 30% { transform: translateY(-0.4em); } }
+
+/* 가는 곳(고향 마을 이름) */
+.ld-place { position: absolute; left: 0; right: 0; bottom: calc(16vh - 2.4em); text-align: center; font-size: calc(0.9rem * var(--text-scale, 1)); letter-spacing: 0.2em; color: #e8e2d6; opacity: 0; transition: opacity 300ms; }
+.ld.is-revealed .ld-place { opacity: 0.7; }

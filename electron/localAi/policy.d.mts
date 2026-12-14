@@ -1,0 +1,15 @@
+export declare const OLLAMA_INSTALLER: Readonly<{ version: string; url: string; sha256: string; size: number; signerCN: string; installedBytes: number }>;
+export declare const DEFAULT_MODEL: Readonly<{ name: string; label: string; bytes: number; license: string; licenseUrl: string; cardUrl: string }>;
+export declare const OLLAMA_LICENSE_URL: string;
+export declare const MANUAL_INSTALL_URL: string;
+export declare const OLLAMA_ORIGIN: string;
+export declare function isAllowedDownloadUrl(url: string): boolean;
+export declare function isAllowedOllamaUrl(url: string): boolean;
+export declare function isValidModelName(name: unknown): boolean;
+export declare function sanitizeChatRequest(req: unknown, model: string): { ok: true; body: Record<string, unknown> } | { ok: false; reason: string };
+export declare const APP_ORIGIN: string;
+export declare function isGameUrl(url: string, devUrl?: string): boolean;
+export declare const FALLBACK_MODELS: readonly { test(name: string): boolean }[];
+export declare function shortModelName(name: string): string;
+export declare function chatModels(installed: readonly string[] | null | undefined): string[];
+export declare function pickModel(installed: readonly string[] | null | undefined, o?: { forced?: string; chosen?: string }): { model: string; source: 'forced' | 'chosen' | 'default' | 'auto' | 'missing'; present: boolean };

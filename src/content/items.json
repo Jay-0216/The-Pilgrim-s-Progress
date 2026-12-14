@@ -1,0 +1,35 @@
+[
+  {
+    "id": "rice_ball",
+    "name": "주먹밥",
+    "description": "소금 간을 한 밥을 김으로 감싼 주먹밥. 먼 길을 떠날 때 챙기면 든든하다.",
+    "category": "food",
+    "heal": 35
+  },
+  {
+    "id": "branch",
+    "name": "나뭇가지",
+    "description": "곧게 뻗은 마른 가지. 불쏘시개나 손잡이로 쓸 수 있다.",
+    "category": "material"
+  },
+  {
+    "id": "stone",
+    "name": "돌멩이",
+    "description": "손에 쥐기 좋은 단단한 돌. 무언가를 고칠 때 쓰인다.",
+    "category": "material"
+  },
+  {
+    "id": "bread",
+    "name": "빵",
+    "description": "동그란 빵. 겉은 바삭, 속은 폭신하다.",
+    "category": "food",
+    "heal": 30
+  },
+  {
+    "id": "apple",
+    "name": "사과",
+    "description": "빨갛고 단단한 사과. 한 입 베어 물면 아삭한 소리가 난다.",
+    "category": "food",
+    "heal": 15
+  }
+]

@@ -1,0 +1,56 @@
+/* 가방 "상태" 탭: 가방·할 일 탭과 같은 톤(보라 남색 판 + 금색). 숫자보다 단계·막대로 */
+.st { display: flex; flex-direction: column; gap: 0.8em; max-height: min(28em, 62vh); overflow: auto; padding-right: 0.2em; outline: none; }
+.st:focus-visible { box-shadow: 0 0 0 0.12em #ffd98a66; border-radius: 0.6em; }
+
+.st-vitals { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8em; }
+.st-vital { display: flex; flex-direction: column; gap: 0.4em; padding: 0.65em 0.85em 0.75em; border-radius: 0.7em; background: #00000026; }
+.st-vital-head { display: flex; justify-content: space-between; align-items: baseline; }
+.st-vital-name { font-size: 0.8em; font-weight: 800; letter-spacing: 0.08em; opacity: 0.7; }
+.st-vital-num { font-weight: 800; font-variant-numeric: tabular-nums; }
+.st-bar { height: 0.7em; border-radius: 999px; background: #ffffff1c; overflow: hidden; }
+.st-bar-fill { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #ff9b8a, #ffd98a); transform-origin: left; transition: transform 320ms cubic-bezier(0.2, 0.9, 0.3, 1); }
+.st-hp .st-bar-fill { background: linear-gradient(90deg, #e86a6a, #ff9b8a); }
+.st-hp.is-low .st-vital-num { color: #ff9b8a; }
+.st-hp.is-low .st-bar-fill { animation: st-pulse 1.1s ease-in-out infinite; }
+.st-segs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.25em; height: 0.7em; }
+.st-seg { border-radius: 999px; background: #ffffff1c; transition: background 240ms; }
+.st-seg.is-on { background: #f2c94c; }
+.st-hunger.is-full .st-seg.is-on { background: #a8e6a1; }
+.st-hunger.is-ok .st-seg.is-on { background: #d4e68a; }
+.st-hunger.is-peckish .st-seg.is-on { background: #ffd98a; }
+.st-hunger.is-hungry .st-seg.is-on { background: #ff9b8a; animation: st-pulse 1.1s ease-in-out infinite; }
+.st-hunger.is-hungry .st-vital-num, .st-hunger.is-peckish .st-vital-num { color: #ffd98a; }
+.st-hunger.is-hungry .st-vital-num { color: #ff9b8a; }
+
+.st-goal { display: flex; flex-direction: column; gap: 0.15em; padding: 0.6em 0.9em; border-radius: 0.6em; background: #ffd98a17; border: 0.1em solid #ffd98a66; border-left-width: 0.3em; }
+.st-goal.is-none { background: #ffffff0d; border-color: #ffffff1f; }
+.st-goal-kicker { font-size: 0.75em; font-weight: 800; letter-spacing: 0.08em; color: #ffd98a; }
+.st-goal-text { font-weight: 700; word-break: keep-all; }
+
+.st-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8em; }
+.st-card { display: flex; flex-direction: column; gap: 0.35em; padding: 0.7em 0.9em 0.8em; border-radius: 0.7em; background: #ffffff0f; border: 0.1em solid #ffffff12; min-width: 0; }
+.st-card-title { margin: 0 0 0.1em; font-size: 0.8em; font-weight: 800; letter-spacing: 0.08em; opacity: 0.65; }
+.st-big { font-size: 1.1em; font-weight: 800; color: #ffe7b0; }
+.st-gold { font-variant-numeric: tabular-nums; }
+.st-row { display: flex; justify-content: space-between; gap: 0.8em; font-size: 0.92em; }
+.st-k { opacity: 0.72; }
+.st-v { font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+.st-v.is-ready { color: #a8e6a1; }
+.st-row.is-debt .st-v { color: #ff9b8a; }
+.st-row.is-good .st-v { color: #a8e6a1; }
+.st-sub { font-size: 0.8em; opacity: 0.65; word-break: keep-all; }
+.st-debt-bar { height: 0.45em; margin-top: 0.15em; }
+.st-debt-bar .st-bar-fill { background: linear-gradient(90deg, #ffd98a, #a8e6a1); }
+
+.st-skill { display: flex; flex-direction: column; gap: 0.2em; font-size: 0.92em; }
+.st-skill-head { display: flex; justify-content: space-between; gap: 0.8em; }
+.st-skill.is-locked { opacity: 0.5; }
+.st-skill-cd { height: 0.28em; border-radius: 999px; background: #a8e6a1; transform-origin: left; transform: scaleX(calc(1 - var(--cd, 0))); transition: transform 200ms; }
+
+.st-chips { display: flex; flex-wrap: wrap; gap: 0.35em; }
+.st-chip { padding: 0.1em 0.65em; border-radius: 999px; background: #ffd98a22; border: 0.08em solid #ffd98a55; font-size: 0.88em; font-weight: 700; }
+.st-empty { font-size: 0.85em; line-height: 1.5; opacity: 0.6; word-break: keep-all; }
+
+@keyframes st-pulse { 50% { opacity: 0.55; } }
+@media (max-width: 34em) { .st-vitals, .st-grid { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .st-bar-fill, .st-seg, .st-skill-cd { transition: none; } .st-hp.is-low .st-bar-fill, .st-hunger.is-hungry .st-seg.is-on { animation: none; } }

@@ -1,0 +1,44 @@
+/* 머리 위 짧은 말풍선. 대화창(dialogue.css)과 별개. 좌표는 worldFx.ts가 캔버스 기준으로 넣는다 */
+/* 머리 위 말풍선은 튜토리얼·부탁 카드보다 위(카드가 말을 가리지 않게), 가방·창(5 이상)보다는 아래 */
+.fx-root { z-index: 4; }
+.fx-bubble {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  max-width: calc(var(--u, 1px) * 170);
+  width: max-content;
+  padding: 0.28em 0.6em;
+  font-size: 0.82em;
+  line-height: 1.35;
+  word-break: keep-all;
+  text-align: center;
+  color: #2e2130;
+  background: #fffaf0;
+  border: 0.14em solid #2e2130;
+  border-radius: 0.7em;
+  box-shadow: 0 0.18em 0 #2e213055;
+  animation: fx-pop 180ms cubic-bezier(0.3, 1.6, 0.6, 1) both;
+}
+/* 꼬리 */
+.fx-bubble::after {
+  content: '';
+  position: absolute;
+  left: var(--tail, 50%);
+  bottom: -0.5em;
+  width: 0.55em;
+  height: 0.55em;
+  background: inherit;
+  border-right: inherit;
+  border-bottom: inherit;
+  transform: translateX(-50%) rotate(45deg);
+}
+/* 화면 밖에서 외치는 말: 꼬리 없이 테두리 강조 */
+.fx-bubble[data-who]::before { content: attr(data-who); display: block; font-size: 0.8em; font-weight: 700; color: #8a5a20; }
+.fx-bubble-far[data-who]::before { content: none; }
+.fx-bubble-far { background: #fff1c9; border-style: dashed; }
+.fx-bubble-far::after { display: none; }
+.fx-prompt { pointer-events: none; }
+@keyframes fx-pop {
+  from { opacity: 0; transform: translate(-50%, -80%) scale(0.6); }
+  to { opacity: 1; transform: translate(-50%, -100%) scale(1); }
+}
+@media (prefers-reduced-motion: reduce) { .fx-bubble { animation: none; } }

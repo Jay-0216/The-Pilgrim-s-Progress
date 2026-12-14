@@ -1,0 +1,11 @@
+{
+ "cutsHair": {
+  "hat_straw": true,
+  "hat_cap": true,
+  "hat_beanie": true,
+  "hat_bandana": true,
+  "hat_beret": true,
+  "hat_lantern": false,
+  "hat_flower": false
+ }
+}

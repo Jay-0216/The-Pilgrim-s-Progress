@@ -1,0 +1,19 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "types": ["vite/client"]
+  },
+  "include": ["src", "tests", "vite.config.ts"],
+  // 보관(옛 저장 체인·옛 테스트)은 옛 WorldState 모양을 참조하므로 타입체크에서 제외한다(git mv로 보존, 삭제 아님)
+  "exclude": ["**/_archive/**", "tests/fixtures/legacy/**"]
+}
