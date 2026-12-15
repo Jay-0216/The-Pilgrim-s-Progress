@@ -159,8 +159,10 @@ export interface EventTrigger extends StoryCondition {
 
 export interface StoryEventDef {
   id: string;
-  /** 여러 이벤트가 동시에 맞으면 큰 것부터. 기본 0. 모든 이벤트는 한 번만 실행된다 */
+  /** 여러 이벤트가 동시에 맞으면 큰 것부터. 기본 0. 이벤트는 한 번만 실행된다(repeat 빼고) */
   priority?: number;
+  /** 되풀이 이벤트(실행 기록에 남지 않는다). 무한 반복을 막으려고 use·talk 트리거만 */
+  repeat?: boolean;
   trigger: EventTrigger;
   actions: CutsceneAction[];
   /** 이 장면에 어울리는 음악 키(지금은 기록만, 오디오 엔진이 나중에 쓴다) */

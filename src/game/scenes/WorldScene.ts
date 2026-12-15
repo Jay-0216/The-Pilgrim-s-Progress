@@ -37,6 +37,7 @@ import { CharacterPoses } from '../characterPose';
 import { ACT_CELL } from '../motion';
 import { ActionMotions, motionsOf } from '../actionMotion';
 import { bodyPoseOf } from '../../sim/systems/bodyPose';
+import { Darkness } from '../darkness';
 
 export const PLAYER_ID = 'p1';
 const DIR_ROW: Record<Direction, number> = { down: 0, left: 1, right: 2, up: 3 };
@@ -47,7 +48,7 @@ const FRAME = { w: 32, h: 48, foot: 46 };
 /** 시뮬 좌표(타일 중심)보다 발을 조금 아래에 그려 충돌 박스와 맞춘다 */
 const FOOT_OFFSET = 6;
 /** 지붕·나무 윗부분은 모든 캐릭터(깊이 = 타일 y) 위에 그린다 */
-const DEPTH = { ground: -20, deco: -10, overhead: 5_000, hud: 10_000 };
+const DEPTH = { ground: -20, deco: -10, overhead: 5_000, dark: 9_000, hud: 10_000 };
 /** 주인공(char_player·char_player_sit)은 종이 인형 레이어를 합성해 만든다(src/game/avatar/) */
 /** NPC 그림 시트(여러 인물이 같은 그림을 나눠 쓴다: NpcDef.look) */
 const CHARACTER_KEYS = [...new Set(Object.values(CONTENT.npcs).map((n) => n.look ?? n.id))];
@@ -64,6 +65,7 @@ export class WorldScene extends Phaser.Scene {
   private queued: Command[] = [];
   private player!: Phaser.GameObjects.Sprite;
   private stage!: StoryStage;
+  private darkness?: Darkness;
   private npcs: Record<string, { sprite: Phaser.GameObjects.Sprite; label: Phaser.GameObjects.Text }> = {};
   private bag!: BagController;
   private avatarTex!: PlayerAvatar;
@@ -154,6 +156,7 @@ export class WorldScene extends Phaser.Scene {
 
     this.cameras.main.startFollow(this.player, true, 0.15, 0.15);
     this.fx = new WorldFx(this, CONTENT, PLAYER_ID);
+    this.darkness = new Darkness(this, DEPTH.dark);
     this.showMap(p.map);
 
     // 설정의 AI 모드를 따른다(게임 중 바꾸면 바로 반영)
@@ -323,6 +326,7 @@ export class WorldScene extends Phaser.Scene {
     this.tilemap = map;
     this.shownMap = id;
     this.fx.setMap(id, map);
+    this.darkness?.snap(this.world, id);
 
     const cam = this.cameras.main;
     const w = map.width * TILE;
@@ -432,6 +436,7 @@ export class WorldScene extends Phaser.Scene {
     }
     // 컷신 연출이 그림을 덮어쓴다(sim 위치 그리기 뒤)
     this.stage.update(this.world, this.shownMap, delta);
+    this.darkness?.update(this.world, this.shownMap, this.player.x, this.player.y, delta);
 
     const rect = this.game.canvas.getBoundingClientRect();
     this.ui.layout(rect);

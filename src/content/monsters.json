@@ -1380,5 +1380,645 @@
    "sheet": "scarecrow",
    "tint": 10135232
   }
+ },
+ {
+  "id": "boulder",
+  "name": "굴러오는 돌",
+  "forced": true,
+  "look": {
+   "sheet": "slime_big",
+   "tint": 9076848,
+   "scale": 0.9
+  },
+  "maxHp": 999,
+  "radius": 0.4,
+  "speed": 0,
+  "aggroRange": 9,
+  "leashRange": 99,
+  "movement": "walk",
+  "flying": true,
+  "hurtTicks": 0,
+  "weight": 1,
+  "phases": [
+   {
+    "hpBelow": 1,
+    "patterns": [
+     {
+      "id": "roll",
+      "minRange": 0,
+      "maxRange": 9,
+      "cooldown": 46,
+      "steps": [
+       {
+        "kind": "telegraph",
+        "ticks": 24,
+        "area": {
+         "shape": "line",
+         "length": 9,
+         "width": 1
+        },
+        "reaim": true
+       },
+       {
+        "kind": "attack",
+        "ticks": 5,
+        "hitbox": {
+         "shape": "line",
+         "length": 9,
+         "width": 1
+        },
+        "damage": 9,
+        "knockback": 0.8
+       },
+       {
+        "kind": "recover",
+        "ticks": 22
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "lion",
+  "name": "사슬에 묶인 사자",
+  "forced": true,
+  "look": {
+   "sheet": "shadow_wolf",
+   "tint": 14196808,
+   "scale": 1.4
+  },
+  "maxHp": 999,
+  "radius": 0.5,
+  "speed": 0,
+  "aggroRange": 2.9,
+  "leashRange": 99,
+  "movement": "walk",
+  "hurtTicks": 0,
+  "weight": 1,
+  "phases": [
+   {
+    "hpBelow": 1,
+    "patterns": [
+     {
+      "id": "lunge",
+      "minRange": 0,
+      "maxRange": 2.8,
+      "cooldown": 44,
+      "steps": [
+       {
+        "kind": "telegraph",
+        "ticks": 18,
+        "area": {
+         "shape": "circle",
+         "forward": 0,
+         "radius": 2.3
+        }
+       },
+       {
+        "kind": "attack",
+        "ticks": 4,
+        "hitbox": {
+         "shape": "circle",
+         "forward": 0,
+         "radius": 2.3
+        },
+        "damage": 12,
+        "knockback": 1.2
+       },
+       {
+        "kind": "recover",
+        "ticks": 26
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "apollyon",
+  "name": "아볼루온",
+  "boss": true,
+  "forced": true,
+  "look": {
+   "sheet": "shadow_wolf",
+   "tint": 9054762,
+   "scale": 2
+  },
+  "maxHp": 320,
+  "radius": 0.7,
+  "speed": 2,
+  "aggroRange": 10,
+  "leashRange": 20,
+  "movement": "walk",
+  "hurtTicks": 3,
+  "weight": 0.9,
+  "phases": [
+   {
+    "hpBelow": 1,
+    "patterns": [
+     {
+      "id": "claw",
+      "minRange": 0,
+      "maxRange": 1.9,
+      "cooldown": 38,
+      "weight": 2,
+      "steps": [
+       {
+        "kind": "telegraph",
+        "ticks": 12,
+        "area": {
+         "shape": "cone",
+         "radius": 1.8,
+         "angle": 100
+        },
+        "reaim": true
+       },
+       {
+        "kind": "attack",
+        "ticks": 4,
+        "move": 3,
+        "hitbox": {
+         "shape": "cone",
+         "radius": 1.7,
+         "angle": 100
+        },
+        "damage": 12,
+        "knockback": 0.6
+       },
+       {
+        "kind": "recover",
+        "ticks": 22
+       }
+      ]
+     },
+     {
+      "id": "darts",
+      "minRange": 2.5,
+      "maxRange": 9,
+      "cooldown": 70,
+      "steps": [
+       {
+        "kind": "telegraph",
+        "ticks": 18,
+        "area": {
+         "shape": "line",
+         "length": 9,
+         "width": 0.8
+        },
+        "reaim": true
+       },
+       {
+        "kind": "attack",
+        "ticks": 4,
+        "hitbox": {
+         "shape": "line",
+         "length": 9,
+         "width": 0.8
+        },
+        "damage": 10,
+        "knockback": 0.5
+       },
+       {
+        "kind": "telegraph",
+        "ticks": 10,
+        "area": {
+         "shape": "line",
+         "length": 9,
+         "width": 0.8
+        },
+        "reaim": true
+       },
+       {
+        "kind": "attack",
+        "ticks": 4,
+        "hitbox": {
+         "shape": "line",
+         "length": 9,
+         "width": 0.8
+        },
+        "damage": 10,
+        "knockback": 0.5
+       },
+       {
+        "kind": "recover",
+        "ticks": 24
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "hpBelow": 0.66,
+    "speedMul": 1.1,
+    "patterns": [
+     {
+      "id": "claw",
+      "minRange": 0,
+      "maxRange": 1.9,
+      "cooldown": 38,
+      "weight": 2,
+      "steps": [
+       {
+        "kind": "telegraph",
+        "ticks": 12,
+        "area": {
+         "shape": "cone",
+         "radius": 1.8,
+         "angle": 100
+        },
+        "reaim": true
+       },
+       {
+        "kind": "attack",
+        "ticks": 4,
+        "move": 3,
+        "hitbox": {
+         "shape": "cone",
+         "radius": 1.7,
+         "angle": 100
+        },
+        "damage": 12,
+        "knockback": 0.6
+       },
+       {
+        "kind": "recover",
+        "ticks": 22
+       }
+      ]
+     },
+     {
+      "id": "darts",
+      "minRange": 2.5,
+      "maxRange": 9,
+      "cooldown": 70,
+      "steps": [
+       {
+        "kind": "telegraph",
+        "ticks": 18,
+        "area": {
+         "shape": "line",
+         "length": 9,
+         "width": 0.8
+        },
+        "reaim": true
+       },
+       {
+        "kind": "attack",
+        "ticks": 4,
+        "hitbox": {
+         "shape": "line",
+         "length": 9,
+         "width": 0.8
+        },
+        "damage": 10,
+        "knockback": 0.5
+       },
+       {
+        "kind": "telegraph",
+        "ticks": 10,
+        "area": {
+         "shape": "line",
+         "length": 9,
+         "width": 0.8
+        },
+        "reaim": true
+       },
+       {
+        "kind": "attack",
+        "ticks": 4,
+        "hitbox": {
+         "shape": "line",
+         "length": 9,
+         "width": 0.8
+        },
+        "damage": 10,
+        "knockback": 0.5
+       },
+       {
+        "kind": "recover",
+        "ticks": 24
+       }
+      ]
+     },
+     {
+      "id": "charge",
+      "minRange": 3,
+      "maxRange": 8,
+      "cooldown": 64,
+      "steps": [
+       {
+        "kind": "telegraph",
+        "ticks": 14,
+        "area": {
+         "shape": "line",
+         "length": 6,
+         "width": 1.1
+        },
+        "reaim": true
+       },
+       {
+        "kind": "attack",
+        "ticks": 9,
+        "move": 12,
+        "hitbox": {
+         "shape": "circle",
+         "forward": 0,
+         "radius": 0.6
+        },
+        "damage": 16,
+        "knockback": 1.1
+       },
+       {
+        "kind": "recover",
+        "ticks": 24
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "hpBelow": 0.33,
+    "speedMul": 1.2,
+    "patterns": [
+     {
+      "id": "claw",
+      "minRange": 0,
+      "maxRange": 1.9,
+      "cooldown": 38,
+      "weight": 2,
+      "steps": [
+       {
+        "kind": "telegraph",
+        "ticks": 12,
+        "area": {
+         "shape": "cone",
+         "radius": 1.8,
+         "angle": 100
+        },
+        "reaim": true
+       },
+       {
+        "kind": "attack",
+        "ticks": 4,
+        "move": 3,
+        "hitbox": {
+         "shape": "cone",
+         "radius": 1.7,
+         "angle": 100
+        },
+        "damage": 12,
+        "knockback": 0.6
+       },
+       {
+        "kind": "recover",
+        "ticks": 22
+       }
+      ]
+     },
+     {
+      "id": "darts",
+      "minRange": 2.5,
+      "maxRange": 9,
+      "cooldown": 70,
+      "steps": [
+       {
+        "kind": "telegraph",
+        "ticks": 18,
+        "area": {
+         "shape": "line",
+         "length": 9,
+         "width": 0.8
+        },
+        "reaim": true
+       },
+       {
+        "kind": "attack",
+        "ticks": 4,
+        "hitbox": {
+         "shape": "line",
+         "length": 9,
+         "width": 0.8
+        },
+        "damage": 10,
+        "knockback": 0.5
+       },
+       {
+        "kind": "telegraph",
+        "ticks": 10,
+        "area": {
+         "shape": "line",
+         "length": 9,
+         "width": 0.8
+        },
+        "reaim": true
+       },
+       {
+        "kind": "attack",
+        "ticks": 4,
+        "hitbox": {
+         "shape": "line",
+         "length": 9,
+         "width": 0.8
+        },
+        "damage": 10,
+        "knockback": 0.5
+       },
+       {
+        "kind": "recover",
+        "ticks": 24
+       }
+      ]
+     },
+     {
+      "id": "charge",
+      "minRange": 3,
+      "maxRange": 8,
+      "cooldown": 64,
+      "steps": [
+       {
+        "kind": "telegraph",
+        "ticks": 14,
+        "area": {
+         "shape": "line",
+         "length": 6,
+         "width": 1.1
+        },
+        "reaim": true
+       },
+       {
+        "kind": "attack",
+        "ticks": 9,
+        "move": 12,
+        "hitbox": {
+         "shape": "circle",
+         "forward": 0,
+         "radius": 0.6
+        },
+        "damage": 16,
+        "knockback": 1.1
+       },
+       {
+        "kind": "recover",
+        "ticks": 24
+       }
+      ]
+     },
+     {
+      "id": "straddle",
+      "minRange": 0,
+      "maxRange": 3.5,
+      "cooldown": 110,
+      "steps": [
+       {
+        "kind": "telegraph",
+        "ticks": 24,
+        "area": {
+         "shape": "circle",
+         "forward": 0,
+         "radius": 3.2
+        }
+       },
+       {
+        "kind": "attack",
+        "ticks": 5,
+        "hitbox": {
+         "shape": "circle",
+         "forward": 0,
+         "radius": 3.2
+        },
+        "damage": 18,
+        "knockback": 1.4
+       },
+       {
+        "kind": "recover",
+        "ticks": 34
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "fiend",
+  "name": "골짜기의 악한 것",
+  "forced": true,
+  "look": {
+   "sheet": "shadow_bat",
+   "tint": 3813456,
+   "scale": 1.1
+  },
+  "maxHp": 999,
+  "radius": 0.35,
+  "speed": 1.8,
+  "aggroRange": 7,
+  "leashRange": 14,
+  "movement": "orbit",
+  "orbitRadius": 2.4,
+  "flying": true,
+  "hurtTicks": 4,
+  "weight": 0,
+  "phases": [
+   {
+    "hpBelow": 1,
+    "patterns": [
+     {
+      "id": "swoop",
+      "minRange": 0.5,
+      "maxRange": 3.8,
+      "cooldown": 50,
+      "steps": [
+       {
+        "kind": "telegraph",
+        "ticks": 14,
+        "area": {
+         "shape": "line",
+         "length": 3.8,
+         "width": 0.8
+        },
+        "reaim": true
+       },
+       {
+        "kind": "attack",
+        "ticks": 8,
+        "move": 9,
+        "hitbox": {
+         "shape": "circle",
+         "forward": 0,
+         "radius": 0.4
+        },
+        "damage": 7,
+        "knockback": 0.5
+       },
+       {
+        "kind": "recover",
+        "ticks": 22
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "fair_guard",
+  "name": "시장의 경비병",
+  "forced": true,
+  "look": {
+   "sheet": "scarecrow",
+   "tint": 11565144
+  },
+  "maxHp": 36,
+  "radius": 0.42,
+  "speed": 1.4,
+  "aggroRange": 5,
+  "leashRange": 12,
+  "movement": "walk",
+  "hurtTicks": 7,
+  "weight": 0.5,
+  "phases": [
+   {
+    "hpBelow": 1,
+    "patterns": [
+     {
+      "id": "club",
+      "minRange": 0,
+      "maxRange": 1.9,
+      "cooldown": 40,
+      "steps": [
+       {
+        "kind": "telegraph",
+        "ticks": 18,
+        "area": {
+         "shape": "cone",
+         "radius": 1.8,
+         "angle": 100
+        },
+        "reaim": true
+       },
+       {
+        "kind": "attack",
+        "ticks": 4,
+        "move": 2,
+        "hitbox": {
+         "shape": "cone",
+         "radius": 1.7,
+         "angle": 100
+        },
+        "damage": 8,
+        "knockback": 0.7
+       },
+       {
+        "kind": "recover",
+        "ticks": 24
+       }
+      ]
+     }
+    ]
+   }
+  ]
  }
 ]

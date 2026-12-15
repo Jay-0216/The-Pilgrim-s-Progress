@@ -47,7 +47,7 @@ const ACTION_FIELDS: Record<CutsceneActionType, Record<string, FieldKind>> = {
 
 const WHEN_FIELDS = ['stage', 'stageAtLeast', 'stageBefore', 'flag', 'noFlag', 'flags', 'codexAll'];
 const TRIGGER_FIELDS = ['on', 'place', 'radius', 'npc', 'item', 'lacksItem', 'hasItem', 'stage', 'stageAtLeast', 'stageBefore', 'flag', 'noFlag', 'flags', 'codexAll'];
-const EVENT_FIELDS = ['id', 'priority', 'trigger', 'actions', 'music'];
+const EVENT_FIELDS = ['id', 'priority', 'repeat', 'trigger', 'actions', 'music'];
 
 /**
  * 스토리 콘텐츠 검증. JSON에서 오므로 형태·참조를 모두 본다. 빈 배열이면 통과.
@@ -108,6 +108,7 @@ export function validateStory(content: GameContent): string[] {
       if (t.radius !== undefined && !(t.radius > 0 && t.radius <= 10)) errors.push(`${at}: radius는 0~10`);
       if (t.lacksItem !== undefined && !content.items[t.lacksItem]) errors.push(`${at}: 없는 아이템 ${t.lacksItem}`);
       if (t.hasItem !== undefined && !content.items[t.hasItem]) errors.push(`${at}: 없는 아이템 ${t.hasItem}`);
+      if (e.repeat && t.on !== 'use' && t.on !== 'talk') errors.push(`${at}: repeat는 use·talk 트리거만`);
       if (t.on === 'use' && (!t.item || !content.items[t.item]?.usable)) errors.push(`${at}: use 트리거의 물건이 없거나 쓰는 물건(usable)이 아님`);
       if (t.on === 'use' && t.place !== undefined && !content.places[t.place]) errors.push(`${at}: use 트리거 장소가 없음`);
       checkCondition(at, t);

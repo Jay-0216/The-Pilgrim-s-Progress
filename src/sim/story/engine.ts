@@ -41,6 +41,26 @@ function setNpc(state: WorldState, id: string, patch: Partial<Npc>): WorldState 
   return { ...state, npcs: { ...state.npcs, [id]: { ...state.npcs[id]!, ...patch } } };
 }
 
+/**
+ * 컷신이 NPC를 옮기면 그 NPC의 싸움 돕기를 끝낸다. 돕기가 끝날 때 자기가 기억한 자리로 되돌려 놓기 때문에
+ * (companionAssist), 그대로 두면 싸움 직후 컷신이 옮긴 자리(감옥 등)를 덮어쓴다.
+ */
+function endAssist(state: WorldState, id: string): WorldState {
+  const a = state.combat.assist?.[id];
+  if (!a?.active) return state;
+  const monsters = Object.fromEntries(
+    Object.entries(state.combat.monsters).map(([mid, m]) => {
+      if (m.lure !== undefined && a.lure === mid) {
+        const { lure: _l, ...rest } = m;
+        return [mid, rest];
+      }
+      return [mid, m];
+    }),
+  );
+  const done = { ...a, active: false, lure: null, toss: null, flee: 0 };
+  return { ...state, combat: { ...state.combat, monsters, assist: { ...state.combat.assist, [id]: done } } };
+}
+
 function triggerMatches(t: EventTrigger, state: WorldState, content: GameContent): boolean {
   return (
     storyMatches(t, state.story, content) &&
@@ -65,7 +85,7 @@ function candidates(state: WorldState, content: GameContent, on: EventTrigger['o
 
 function startEvent(state: WorldState, event: StoryEventDef, playerId: string): WorldState {
   const cutscene: Cutscene = { eventId: event.id, index: 0, timer: -1, playerId, screen: 'clear' };
-  return setStory(state, { cutscene, done: [...state.story.done, event.id] });
+  return setStory(state, { cutscene, done: event.repeat ? state.story.done : [...state.story.done, event.id] });
 }
 
 function heroId(state: WorldState): string | undefined {
@@ -127,7 +147,7 @@ function applyInstant(state: WorldState, a: CutsceneAction, content: GameContent
     case 'npc_face':
       return setNpc(state, a.npc, { dir: a.dir, moving: false });
     case 'npc_warp':
-      return setNpc(state, a.npc, { ...center(content, a.to), path: [], moving: false, place: CUTSCENE_PLACE, ...(a.dir ? { dir: a.dir } : {}) });
+      return setNpc(endAssist(state, a.npc), a.npc, { ...center(content, a.to), path: [], moving: false, place: CUTSCENE_PLACE, ...(a.dir ? { dir: a.dir } : {}) });
     case 'player_warp': {
       const p = state.players[cs.playerId]!;
       return { ...state, players: { ...state.players, [p.id]: { ...p, ...center(content, a.to), moving: false, ...(a.dir ? { dir: a.dir } : {}) } } };

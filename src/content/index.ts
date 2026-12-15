@@ -16,10 +16,17 @@ import sinaiMap from './maps/sinai.json';
 import gateMap from './maps/gate.json';
 import interpreterMap from './maps/interpreter.json';
 import crossMap from './maps/cross.json';
+import hillMap from './maps/hill.json';
+import palaceMap from './maps/palace.json';
+import humiliationMap from './maps/humiliation.json';
+import shadowMap from './maps/shadow.json';
+import fairMap from './maps/fair.json';
 import npcsCh1 from './npcs/ch1.json';
 import eventsCh1 from './events/ch1.json';
 import npcsCh2 from './npcs/ch2.json';
 import eventsCh2 from './events/ch2.json';
+import npcsCh3 from './npcs/ch3.json';
+import eventsCh3 from './events/ch3.json';
 import monsterDefs from './monsters.json';
 import items from './items.json';
 import avatar from './avatar.json';
@@ -51,10 +58,15 @@ export const GAME_MAPS: Record<string, TiledMap> = {
   gate: gateMap as unknown as TiledMap,
   interpreter: interpreterMap as unknown as TiledMap,
   cross: crossMap as unknown as TiledMap,
+  hill: hillMap as unknown as TiledMap,
+  palace: palaceMap as unknown as TiledMap,
+  humiliation: humiliationMap as unknown as TiledMap,
+  shadow: shadowMap as unknown as TiledMap,
+  fair: fairMap as unknown as TiledMap,
 };
 
 /** 지역 인물. 형태·참조는 tests/pilgrim.ch1.test.ts가 검증한다 */
-const gameNpcs = [...npcsCh1, ...npcsCh2] as unknown as NpcDef[];
+const gameNpcs = [...npcsCh1, ...npcsCh2, ...npcsCh3] as unknown as NpcDef[];
 
 /** 여러 Tiled 맵 → 시뮬 콘텐츠. 장소 이름은 전체에서 유일, 문 도착지는 장소 이름으로 찾는다 */
 export function buildContent(tiled: Record<string, TiledMap>, npcDefs: NpcDef[], monsterList: MonsterDef[] = [], itemList: ItemDef[] = [], texts?: InteractTexts): GameContent {
@@ -99,7 +111,7 @@ export const CONTENT: GameContent = {
 };
 
 /** 스토리 이벤트(지역별 파일). 형태·참조는 validateStory가 검증한다(tests/pilgrim.ch1.test.ts) */
-const events = [...eventsCh1, ...eventsCh2] as unknown as StoryEventDef[];
+const events = [...eventsCh1, ...eventsCh2, ...eventsCh3] as unknown as StoryEventDef[];
 export const STORY: StoryContent = {
   stages: story.stages,
   events: Object.fromEntries(events.map((e) => [e.id, e])),

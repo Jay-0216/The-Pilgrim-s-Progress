@@ -1,0 +1,385 @@
+[
+ {
+  "id": "timorous",
+  "name": "겁쟁이",
+  "persona": "고난의 언덕 꼭대기에서 사자를 보고 되돌아 뛰어 내려가는 사람. 늘 최악을 먼저 떠올린다.",
+  "color": "#b0a0c0",
+  "look": "dandan",
+  "home": "timorous_home",
+  "entries": [
+   {
+    "node": "idle",
+    "priority": 0
+   }
+  ],
+  "nodes": {
+   "idle": {
+    "lines": [
+     "사자요, 사자! 가면 갈수록 위험만 커진다오."
+    ]
+   }
+  },
+  "tint": "#c8b8e0"
+ },
+ {
+  "id": "mistrust",
+  "name": "불신",
+  "persona": "겁쟁이와 함께 되돌아가는 사람. 무엇도 믿지 않는다.",
+  "color": "#90a0b0",
+  "look": "dubu",
+  "home": "mistrust_home",
+  "entries": [
+   {
+    "node": "idle",
+    "priority": 0
+   }
+  ],
+  "nodes": {
+   "idle": {
+    "lines": [
+     "앞에 뭐가 있는지 누가 알겠소. 돌아가는 게 안전하지."
+    ]
+   }
+  },
+  "tint": "#a8b8c8"
+ },
+ {
+  "id": "watchful",
+  "name": "경계",
+  "persona": "아름다운 궁전의 문지기. 밤늦게 오는 순례자를 살피고, 사자가 사슬에 묶여 있음을 일러 준다.",
+  "color": "#d0b070",
+  "look": "bau",
+  "home": "watchful_spot",
+  "entries": [
+   {
+    "node": "in",
+    "priority": 1,
+    "when": {
+     "flag": "palace_admitted"
+    }
+   },
+   {
+    "node": "idle",
+    "priority": 0
+   }
+  ],
+  "nodes": {
+   "idle": {
+    "lines": [
+     "길 한가운데로 오시오. 사자는 사슬에 묶여 있소."
+    ]
+   },
+   "in": {
+    "lines": [
+     "푹 쉬시오. 이 궁전은 순례자를 쉬게 하려고 지은 곳이오."
+    ]
+   }
+  },
+  "tint": "#e8d098"
+ },
+ {
+  "id": "discretion",
+  "name": "분별",
+  "persona": "아름다운 궁전의 맏이. 문지기의 부름을 받고 나와 순례자에게 어디서 왔는지 묻는다.",
+  "color": "#c090d0",
+  "look": "molly",
+  "home": "discretion_spot",
+  "entries": [
+   {
+    "node": "armed",
+    "priority": 1,
+    "when": {
+     "flag": "palace_armed"
+    }
+   },
+   {
+    "node": "idle",
+    "priority": 0
+   }
+  ],
+  "nodes": {
+   "idle": {
+    "lines": [
+     "이 궁전의 주인은 순례자를 위해 이 집을 지으셨어요."
+    ]
+   },
+   "armed": {
+    "lines": [
+     "갑옷은 앞만 막아 줘요. 등을 보이지 마세요."
+    ]
+   }
+  },
+  "tint": "#e0c0f0"
+ },
+ {
+  "id": "prudence",
+  "name": "사려",
+  "persona": "궁전의 둘째. 지나온 길과 마음속 생각을 차근차근 묻는다.",
+  "color": "#90b0d0",
+  "look": "fin",
+  "home": "prudence_spot",
+  "entries": [
+   {
+    "node": "rest",
+    "priority": 1,
+    "when": {
+     "stage": "palace",
+     "noFlag": "palace_rested"
+    }
+   },
+   {
+    "node": "idle",
+    "priority": 0
+   }
+  ],
+  "nodes": {
+   "idle": {
+    "lines": [
+     "두고 온 고향이 그리울 때는 없나요? 그럴 때 무엇이 당신을 붙들어 주나요?"
+    ]
+   },
+   "rest": {
+    "lines": [
+     "동쪽 위 방에서 쉬세요. 이름은 '평안'이에요."
+    ]
+   }
+  },
+  "tint": "#c0d8f0"
+ },
+ {
+  "id": "piety",
+  "name": "경건",
+  "persona": "궁전의 셋째. 순례자가 길에서 본 것을 듣기 좋아한다.",
+  "color": "#a0c090",
+  "look": "dandan",
+  "home": "piety_spot",
+  "entries": [
+   {
+    "node": "study",
+    "priority": 1,
+    "when": {
+     "stage": "palace",
+     "noFlag": "palace_study"
+    }
+   },
+   {
+    "node": "idle",
+    "priority": 0
+   }
+  ],
+  "nodes": {
+   "idle": {
+    "lines": [
+     "해석자의 집에서 무엇을 보셨어요? 저도 듣고 싶어요."
+    ]
+   },
+   "study": {
+    "lines": [
+     "서쪽 책장에 이 집의 기록이 있어요. 주인의 옛일이 적혀 있지요."
+    ]
+   }
+  },
+  "tint": "#c8e8b0"
+ },
+ {
+  "id": "charity",
+  "name": "자비",
+  "persona": "궁전의 넷째. 집에 두고 온 아내와 아이들 이야기를 다정하게 묻는다.",
+  "color": "#e0a0a0",
+  "look": "molly",
+  "home": "charity_spot",
+  "entries": [
+   {
+    "node": "armory",
+    "priority": 1,
+    "when": {
+     "flag": "palace_rested",
+     "noFlag": "palace_armed"
+    }
+   },
+   {
+    "node": "idle",
+    "priority": 0
+   }
+  ],
+  "nodes": {
+   "idle": {
+    "lines": [
+     "가족에게 함께 가자고 해 보셨어요? 당신이 애쓴 걸 저는 알아요."
+    ]
+   },
+   "armory": {
+    "lines": [
+     "쉬고 나면 동쪽 아래 무기고로 가세요. 빈손으로 내보내지 않아요."
+    ]
+   }
+  },
+  "tint": "#f8c8c8"
+ },
+ {
+  "id": "faithful",
+  "name": "신실",
+  "persona": "크리스천과 같은 멸망의 도시에서 먼저 떠나온 순례자. 정직하고 곧다.",
+  "color": "#70a0e0",
+  "look": "fin",
+  "home": "faithful_home",
+  "entries": [
+   {
+    "node": "idle",
+    "priority": 0
+   }
+  ],
+  "nodes": {
+   "idle": {
+    "lines": [
+     "함께 가세, 형제여."
+    ]
+   }
+  },
+  "tint": "#a8c8ff"
+ },
+ {
+  "id": "talkative",
+  "name": "수다쟁이",
+  "persona": "말 잘하는 마을에서 온 사람. 신앙에 대해 무엇이든 술술 말하지만 그대로 살지는 않는다.",
+  "color": "#d0a060",
+  "look": "ondol",
+  "home": "talkative_spot",
+  "entries": [
+   {
+    "node": "after",
+    "priority": 1,
+    "when": {
+     "flag": "talkative_done"
+    }
+   },
+   {
+    "node": "idle",
+    "priority": 0
+   }
+  ],
+  "nodes": {
+   "idle": {
+    "lines": [
+     "무엇에 대해 이야기할까요? 하늘의 일이든 땅의 일이든, 나는 다 말할 수 있소."
+    ]
+   },
+   "after": {
+    "lines": [
+     "(헛기침) 당신과는 말이 안 통하는구려."
+    ]
+   }
+  },
+  "tint": "#f0c890"
+ },
+ {
+  "id": "merchant_1",
+  "name": "옷 장수",
+  "persona": "허영의 시장 상인. 화려한 옷과 명예를 판다.",
+  "color": "#e0b050",
+  "look": "bau",
+  "home": "merchant_1",
+  "entries": [
+   {
+    "node": "idle",
+    "priority": 0
+   }
+  ],
+  "nodes": {
+   "idle": {
+    "lines": [
+     "명예 있어요, 칭호 있어요! 입기만 하면 다들 우러러봐요!"
+    ]
+   }
+  },
+  "tint": "#ffd890"
+ },
+ {
+  "id": "merchant_2",
+  "name": "보석 장수",
+  "persona": "허영의 시장 상인. 진주와 보석, 기쁨을 판다.",
+  "color": "#c070c0",
+  "look": "molly",
+  "home": "merchant_2",
+  "entries": [
+   {
+    "node": "idle",
+    "priority": 0
+   }
+  ],
+  "nodes": {
+   "idle": {
+    "lines": [
+     "진주 보시고 가요. 기쁨은 오늘만 반값!"
+    ]
+   }
+  },
+  "tint": "#f0b0f0"
+ },
+ {
+  "id": "merchant_3",
+  "name": "땅 장수",
+  "persona": "허영의 시장 상인. 집과 땅과 자리를 판다.",
+  "color": "#a08060",
+  "look": "dubu",
+  "home": "merchant_3",
+  "entries": [
+   {
+    "node": "idle",
+    "priority": 0
+   }
+  ],
+  "nodes": {
+   "idle": {
+    "lines": [
+     "땅을 사 두면 평생 걱정 없어요. 나라 하나도 살 수 있다오."
+    ]
+   }
+  },
+  "tint": "#c8a888"
+ },
+ {
+  "id": "hategood",
+  "name": "선을 미워하는 재판장",
+  "persona": "허영의 시장 법정의 재판장. 순례자를 미워해 처음부터 판결을 정해 두었다.",
+  "color": "#a04040",
+  "look": "ondol",
+  "home": "hategood_spot",
+  "entries": [
+   {
+    "node": "idle",
+    "priority": 0
+   }
+  ],
+  "nodes": {
+   "idle": {
+    "lines": [
+     "(차갑게 내려다본다)"
+    ]
+   }
+  },
+  "tint": "#c86060"
+ },
+ {
+  "id": "hopeful",
+  "name": "소망",
+  "persona": "허영의 시장 사람. 크리스천과 신실의 말과 행실을 보고 순례를 결심했다.",
+  "color": "#80c080",
+  "look": "dandan",
+  "home": "hopeful_home",
+  "entries": [
+   {
+    "node": "idle",
+    "priority": 0
+   }
+  ],
+  "nodes": {
+   "idle": {
+    "lines": [
+     "함께 가요, 형제여."
+    ]
+   }
+  },
+  "tint": "#b8f0b0"
+ }
+]

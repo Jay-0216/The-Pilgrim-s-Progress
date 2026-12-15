@@ -1,0 +1,1862 @@
+[
+ {
+  "id": "hill_foot",
+  "trigger": {
+   "on": "enter",
+   "place": "hill_junction",
+   "radius": 2.5,
+   "stage": "hill"
+  },
+  "actions": [
+   {
+    "type": "npc_warp",
+    "npc": "formalist",
+    "to": "formalist_hill",
+    "dir": "right"
+   },
+   {
+    "type": "npc_warp",
+    "npc": "hypocrisy",
+    "to": "hypocrisy_hill",
+    "dir": "right"
+   },
+   {
+    "type": "hold",
+    "npc": "formalist",
+    "place": "formalist_hill"
+   },
+   {
+    "type": "hold",
+    "npc": "hypocrisy",
+    "place": "hypocrisy_hill"
+   },
+   {
+    "type": "name_card",
+    "name": "고난의 언덕",
+    "title": "샘과 세 갈래 길",
+    "ms": 1600
+   },
+   {
+    "type": "codex",
+    "id": "hill_difficulty"
+   },
+   {
+    "type": "narrate",
+    "text": "언덕 아래 샘이 있었다. 크리스천은 물을 마시고 기운을 차렸다. 길은 셋으로 갈라졌다. 곧장 위로 오르는 가파른 길, 왼쪽 숲으로 도는 길, 오른쪽 아래로 도는 길."
+   },
+   {
+    "type": "say",
+    "speaker": "formalist",
+    "text": "저 가파른 길로 오르겠다고? 미쳤소. 나는 왼쪽 길로 돌아가겠소. 저 너머에서 다시 만나겠지."
+   },
+   {
+    "type": "say",
+    "speaker": "hypocrisy",
+    "text": "나는 오른쪽이 편해 보이오. 오르막은 질색이라."
+   },
+   {
+    "type": "say",
+    "speaker": "hero",
+    "text": "그 길들은 '위험'과 '멸망'이라고 적혀 있습니다! 언덕은 높아도 나는 바른 길로 가겠습니다."
+   },
+   {
+    "type": "npc_move",
+    "npc": "formalist",
+    "to": "danger_end"
+   },
+   {
+    "type": "npc_move",
+    "npc": "hypocrisy",
+    "to": "destruction_end",
+    "wait": true
+   },
+   {
+    "type": "fade",
+    "to": "black",
+    "ms": 400
+   },
+   {
+    "type": "npc_warp",
+    "npc": "formalist",
+    "to": "formalist_home",
+    "dir": "down"
+   },
+   {
+    "type": "npc_warp",
+    "npc": "hypocrisy",
+    "to": "hypocrisy_home",
+    "dir": "down"
+   },
+   {
+    "type": "release",
+    "npc": "formalist"
+   },
+   {
+    "type": "release",
+    "npc": "hypocrisy"
+   },
+   {
+    "type": "fade",
+    "to": "clear",
+    "ms": 500
+   },
+   {
+    "type": "narrate",
+    "text": "두 사람은 다시 보이지 않았다. 하나는 큰 숲에서 길을 잃었고, 하나는 어두운 산에서 넘어졌다고 한다."
+   },
+   {
+    "type": "spawn",
+    "monster": "boulder",
+    "place": "boulder_1",
+    "tag": "boulders"
+   },
+   {
+    "type": "spawn",
+    "monster": "boulder",
+    "place": "boulder_2",
+    "tag": "boulders"
+   },
+   {
+    "type": "spawn",
+    "monster": "boulder",
+    "place": "boulder_3",
+    "tag": "boulders"
+   },
+   {
+    "type": "say",
+    "speaker": "hero",
+    "text": "언덕이 높아도 나는 오르리라. 생명의 길이 여기 있으니. 돌이 굴러와도 피해 가며 오르자."
+   }
+  ]
+ },
+ {
+  "id": "danger_end",
+  "trigger": {
+   "on": "enter",
+   "place": "danger_end",
+   "radius": 1.5,
+   "stageAtLeast": "hill"
+  },
+  "actions": [
+   {
+    "type": "narrate",
+    "text": "숲은 점점 깊어지고 길은 흔적도 없이 사라졌다. 덤불에 형식주의의 모자가 걸려 있었다."
+   },
+   {
+    "type": "narrate",
+    "text": "그 옆에서 누가 떨어뜨린 빵 한 덩이를 주웠다."
+   },
+   {
+    "type": "give_item",
+    "item": "bread",
+    "count": 1
+   },
+   {
+    "type": "say",
+    "speaker": "hero",
+    "text": "여기는 '위험'이었구나. 돌아가자."
+   }
+  ]
+ },
+ {
+  "id": "destruction_end",
+  "trigger": {
+   "on": "enter",
+   "place": "destruction_end",
+   "radius": 1.5,
+   "stageAtLeast": "hill"
+  },
+  "actions": [
+   {
+    "type": "narrate",
+    "text": "바위투성이 비탈 끝은 낭떠러지였다. 아래는 어두운 산뿐이다. 바위틈에 사과 하나가 끼어 있었다."
+   },
+   {
+    "type": "give_item",
+    "item": "apple",
+    "count": 1
+   },
+   {
+    "type": "say",
+    "speaker": "hero",
+    "text": "이 길 끝은 '멸망'이다. 위선은 이리로 갔구나…"
+   }
+  ]
+ },
+ {
+  "id": "arbor",
+  "trigger": {
+   "on": "enter",
+   "place": "arbor_spot",
+   "radius": 1.5,
+   "stage": "hill"
+  },
+  "actions": [
+   {
+    "type": "name_card",
+    "name": "언덕 중턱의 정자",
+    "title": "지친 이가 쉬어 가는 곳",
+    "ms": 1600
+   },
+   {
+    "type": "narrate",
+    "text": "언덕 중턱에 이 길의 주인이 지친 순례자를 위해 지어 둔 정자가 있었다. 크리스천은 숨을 몰아쉬며 앉았다."
+   },
+   {
+    "type": "heal"
+   },
+   {
+    "type": "choice",
+    "question": "정자에서 어떻게 쉴까?",
+    "options": [
+     {
+      "text": "조금만 눈을 붙이자",
+      "flag": "slept_arbor",
+      "reply": [
+       {
+        "speaker": "hero",
+        "text": "(하품) 아주 잠깐만…"
+       }
+      ]
+     },
+     {
+      "text": "두루마리를 펴서 읽으며 쉬자",
+      "flag": "read_arbor",
+      "reply": [
+       {
+        "speaker": "hero",
+        "text": "두루마리를 읽으니 힘이 난다. 이제 일어나자."
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "arbor_sleep",
+  "trigger": {
+   "on": "auto",
+   "stage": "hill",
+   "flag": "slept_arbor"
+  },
+  "actions": [
+   {
+    "type": "pose",
+    "who": "hero",
+    "pose": "sleep"
+   },
+   {
+    "type": "fade",
+    "to": "black",
+    "ms": 600
+   },
+   {
+    "type": "narrate",
+    "text": "크리스천은 두루마리를 손에 쥔 채 깊이 잠들었다. 잠든 사이 두루마리가 손에서 미끄러져 떨어졌다."
+   },
+   {
+    "type": "take_item",
+    "item": "scroll",
+    "count": 1
+   },
+   {
+    "type": "say",
+    "speaker": "voice",
+    "text": "게으른 자여, 개미에게 가서 그 하는 것을 보고 지혜를 얻으라."
+   },
+   {
+    "type": "codex",
+    "id": "word_arbor"
+   },
+   {
+    "type": "fade",
+    "to": "clear",
+    "ms": 500
+   },
+   {
+    "type": "pose",
+    "who": "hero",
+    "pose": "getup"
+   },
+   {
+    "type": "say",
+    "speaker": "hero",
+    "text": "(벌떡 일어나며) 해가 저렇게 기울었다니! 어서 가자."
+   },
+   {
+    "type": "pose",
+    "who": "hero",
+    "pose": "stand"
+   }
+  ]
+ },
+ {
+  "id": "arbor_read",
+  "trigger": {
+   "on": "auto",
+   "stage": "hill",
+   "flag": "read_arbor"
+  },
+  "actions": [
+   {
+    "type": "codex",
+    "id": "word_arbor"
+   },
+   {
+    "type": "narrate",
+    "text": "두루마리 첫머리에 이렇게 적혀 있었다. '게으른 자여, 개미에게 가서 지혜를 얻으라.' 크리스천은 곧 일어섰다."
+   }
+  ]
+ },
+ {
+  "id": "hill_top",
+  "trigger": {
+   "on": "enter",
+   "place": "hill_top",
+   "radius": 2.5,
+   "stage": "hill"
+  },
+  "actions": [
+   {
+    "type": "despawn",
+    "tag": "boulders"
+   },
+   {
+    "type": "npc_warp",
+    "npc": "timorous",
+    "to": "timorous_spot",
+    "dir": "left"
+   },
+   {
+    "type": "npc_warp",
+    "npc": "mistrust",
+    "to": "mistrust_spot",
+    "dir": "left"
+   },
+   {
+    "type": "hold",
+    "npc": "timorous",
+    "place": "timorous_spot"
+   },
+   {
+    "type": "hold",
+    "npc": "mistrust",
+    "place": "mistrust_spot"
+   },
+   {
+    "type": "narrate",
+    "text": "언덕 꼭대기에 이르자 두 사람이 허둥지둥 뛰어 내려왔다."
+   },
+   {
+    "type": "name_card",
+    "name": "겁쟁이와 불신",
+    "title": "되돌아가는 사람들",
+    "ms": 1600
+   },
+   {
+    "type": "codex",
+    "id": "timorous"
+   },
+   {
+    "type": "say",
+    "speaker": "hero",
+    "text": "왜 거꾸로 달려오십니까?"
+   },
+   {
+    "type": "say",
+    "speaker": "timorous",
+    "text": "시온 성으로 가던 길이었소. 그런데 갈수록 위험만 더 커지니 돌아가는 거요."
+   },
+   {
+    "type": "say",
+    "speaker": "mistrust",
+    "text": "바로 앞에 사자 두 마리가 길에 누워 있소. 자는지 깨어 있는지도 모르오. 가까이 가면 우릴 갈기갈기 찢을 거요."
+   },
+   {
+    "type": "say",
+    "speaker": "hero",
+    "text": "돌아가면 멸망의 도시가 불에 탈 때 나도 탈 것이오. 앞으로 가면 죽음이 두렵지만, 그 너머에 영원한 생명이 있소. 나는 가겠습니다."
+   },
+   {
+    "type": "fade",
+    "to": "black",
+    "ms": 400
+   },
+   {
+    "type": "npc_warp",
+    "npc": "timorous",
+    "to": "timorous_home",
+    "dir": "down"
+   },
+   {
+    "type": "npc_warp",
+    "npc": "mistrust",
+    "to": "mistrust_home",
+    "dir": "down"
+   },
+   {
+    "type": "release",
+    "npc": "timorous"
+   },
+   {
+    "type": "release",
+    "npc": "mistrust"
+   },
+   {
+    "type": "fade",
+    "to": "clear",
+    "ms": 400
+   },
+   {
+    "type": "set_flag",
+    "flag": "hilltop_met"
+   }
+  ]
+ },
+ {
+  "id": "scroll_missing",
+  "trigger": {
+   "on": "auto",
+   "stage": "hill",
+   "flags": [
+    "hilltop_met",
+    "slept_arbor"
+   ]
+  },
+  "actions": [
+   {
+    "type": "say",
+    "speaker": "hero",
+    "text": "(품을 더듬으며) 두루마리를 꺼내 읽고 마음을 다잡자… 어? 없다! 두루마리가 없어!"
+   },
+   {
+    "type": "narrate",
+    "text": "크리스천은 몹시 괴로웠다. 천성 문에서 내보일 통행증을 잃어버린 것이다."
+   },
+   {
+    "type": "say",
+    "speaker": "hero",
+    "text": "정자에서 잠든 탓이다. 낮에 자려고 만든 곳이 아니었는데… 왔던 길을 되짚어 내려가자."
+   },
+   {
+    "type": "set_stage",
+    "stage": "scroll_lost"
+   }
+  ]
+ },
+ {
+  "id": "lions_ahead",
+  "trigger": {
+   "on": "auto",
+   "stage": "hill",
+   "flag": "hilltop_met",
+   "noFlag": "slept_arbor"
+  },
+  "actions": [
+   {
+    "type": "say",
+    "speaker": "hero",
+    "text": "(두루마리를 꺼내 읽으며) 그래, 이걸 붙들자. 동쪽으로 가자."
+   },
+   {
+    "type": "set_flag",
+    "flag": "scroll_safe"
+   },
+   {
+    "type": "set_stage",
+    "stage": "lions"
+   }
+  ]
+ },
+ {
+  "id": "scroll_found",
+  "trigger": {
+   "on": "enter",
+   "place": "arbor_spot",
+   "radius": 1.5,
+   "stage": "scroll_lost"
+  },
+  "actions": [
+   {
+    "type": "narrate",
+    "text": "크리스천은 울며 정자 둘레를 찾았다. 마침내 의자 밑에서 두루마리를 발견했다!"
+   },
+   {
+    "type": "give_item",
+    "item": "scroll",
+    "count": 1
+   },
+   {
+    "type": "say",
+    "speaker": "hero",
+    "text": "(두루마리를 가슴에 꼭 안고) 찾았다! 다시는 놓치지 않으리라."
+   },
+   {
+    "type": "narrate",
+    "text": "하지만 해는 이미 지고 있었다. 사자가 어둠 속을 돌아다닐 시간이었다."
+   },
+   {
+    "type": "set_flag",
+    "flag": "scroll_safe"
+   },
+   {
+    "type": "set_stage",
+    "stage": "lions"
+   }
+  ]
+ },
+ {
+  "id": "lions",
+  "trigger": {
+   "on": "enter",
+   "place": "lions_meet",
+   "radius": 2,
+   "stage": "lions"
+  },
+  "actions": [
+   {
+    "type": "spawn",
+    "monster": "lion",
+    "place": "lion_1",
+    "tag": "lions"
+   },
+   {
+    "type": "spawn",
+    "monster": "lion",
+    "place": "lion_2",
+    "tag": "lions"
+   },
+   {
+    "type": "narrate",
+    "text": "좁은 길 양옆에서 으르렁 소리가 났다. 사자 두 마리였다. 크리스천은 걸음을 멈췄다."
+   },
+   {
+    "type": "name_card",
+    "name": "사자 두 마리",
+    "title": "아름다운 궁전 앞",
+    "ms": 1600
+   },
+   {
+    "type": "say",
+    "speaker": "watchful",
+    "text": "(문 쪽에서 소리쳐) 힘이 그리 약하오? 겁내지 마시오. 사자는 사슬에 묶여 있소. 믿음을 시험하려고 둔 것이오."
+   },
+   {
+    "type": "say",
+    "speaker": "watchful",
+    "text": "길 한가운데로만 오시오. 그러면 해를 입지 않소!"
+   }
+  ]
+ },
+ {
+  "id": "watchful",
+  "trigger": {
+   "on": "enter",
+   "place": "palace_gate",
+   "radius": 1.5,
+   "stage": "lions"
+  },
+  "actions": [
+   {
+    "type": "despawn",
+    "tag": "lions"
+   },
+   {
+    "type": "name_card",
+    "name": "경계",
+    "title": "아름다운 궁전의 문지기",
+    "ms": 1600
+   },
+   {
+    "type": "codex",
+    "id": "watchful"
+   },
+   {
+    "type": "codex",
+    "id": "palace"
+   },
+   {
+    "type": "say",
+    "speaker": "watchful",
+    "text": "어디서 오는 길이오? 이렇게 늦게 왜 왔소?"
+   },
+   {
+    "type": "say",
+    "speaker": "hero",
+    "text": "멸망의 도시에서 시온 산으로 가는 길입니다. 언덕 정자에서 잠들어 늦었습니다. 오늘 밤 여기 묵을 수 있겠습니까?"
+   },
+   {
+    "type": "say",
+    "speaker": "watchful",
+    "text": "이 집의 처녀 하나를 부르겠소. 이야기가 맞으면 식구들에게 데려갈 거요."
+   },
+   {
+    "type": "set_flag",
+    "flag": "palace_admitted"
+   },
+   {
+    "type": "fade",
+    "to": "black",
+    "ms": 500
+   },
+   {
+    "type": "player_warp",
+    "to": "hall_in",
+    "dir": "right"
+   },
+   {
+    "type": "fade",
+    "to": "clear",
+    "ms": 600
+   },
+   {
+    "type": "name_card",
+    "name": "궁전의 네 자매",
+    "title": "분별·사려·경건·자비",
+    "ms": 1600
+   },
+   {
+    "type": "codex",
+    "id": "sisters"
+   },
+   {
+    "type": "say",
+    "speaker": "discretion",
+    "text": "어서 오세요. 이 집은 이 언덕의 주인께서 순례자를 위해 지으셨어요."
+   },
+   {
+    "type": "say",
+    "speaker": "prudence",
+    "text": "어떻게 이 길에 들어서게 되었나요? 오면서 무엇을 보았나요?"
+   },
+   {
+    "type": "say",
+    "speaker": "hero",
+    "text": "등의 짐을 견딜 수 없어 도시를 떠났고, 십자가 앞에서 그 짐이 떨어졌습니다."
+   },
+   {
+    "type": "say",
+    "speaker": "piety",
+    "text": "그럼 오늘 밤은 여기서 쉬세요. 내일 이 집의 기록과 무기고를 보여 드릴게요."
+   },
+   {
+    "type": "say",
+    "speaker": "charity",
+    "text": "식탁이 차려졌어요. 같이 먹어요."
+   },
+   {
+    "type": "heal"
+   },
+   {
+    "type": "set_stage",
+    "stage": "palace"
+   }
+  ]
+ },
+ {
+  "id": "palace_study",
+  "trigger": {
+   "on": "enter",
+   "place": "study_spot",
+   "radius": 1.5,
+   "stageAtLeast": "palace"
+  },
+  "actions": [
+   {
+    "type": "narrate",
+    "text": "서쪽 책장에는 이 집 주인의 옛 기록이 있었다. 주인은 먼 옛날의 분이며, 원수였던 자들을 자기 백성으로 삼았다고 적혀 있었다."
+   },
+   {
+    "type": "set_flag",
+    "flag": "palace_study"
+   }
+  ]
+ },
+ {
+  "id": "palace_rest",
+  "trigger": {
+   "on": "enter",
+   "place": "chamber_bed",
+   "radius": 1.2,
+   "stage": "palace"
+  },
+  "actions": [
+   {
+    "type": "narrate",
+    "text": "동쪽 위층 방의 이름은 '평안'이었다. 창은 해 뜨는 쪽으로 나 있었다."
+   },
+   {
+    "type": "pose",
+    "who": "hero",
+    "pose": "sleep"
+   },
+   {
+    "type": "fade",
+    "to": "black",
+    "ms": 700
+   },
+   {
+    "type": "narrate",
+    "text": "크리스천은 해가 뜰 때까지 깊이 잤다."
+   },
+   {
+    "type": "heal"
+   },
+   {
+    "type": "fade",
+    "to": "clear",
+    "ms": 700
+   },
+   {
+    "type": "pose",
+    "who": "hero",
+    "pose": "getup"
+   },
+   {
+    "type": "say",
+    "speaker": "hero",
+    "text": "(노래하며) 내가 어디에 있는가? 순례자를 이렇게 돌보시는 분의 사랑이여!"
+   },
+   {
+    "type": "pose",
+    "who": "hero",
+    "pose": "stand"
+   },
+   {
+    "type": "set_flag",
+    "flag": "palace_rested"
+   }
+  ]
+ },
+ {
+  "id": "palace_armory",
+  "trigger": {
+   "on": "enter",
+   "place": "armory_spot",
+   "radius": 1.5,
+   "stage": "palace",
+   "flag": "palace_rested"
+  },
+  "actions": [
+   {
+    "type": "narrate",
+    "text": "자매들은 크리스천을 무기고로 데려갔다. 이 길의 주인이 순례자를 위해 마련한 칼, 방패, 투구, 가슴받이, 모든 기도, 닳지 않는 신이 있었다."
+   },
+   {
+    "type": "say",
+    "speaker": "discretion",
+    "text": "이 갑옷을 입으세요. 아래 골짜기로 내려가면 쓸 일이 있을 거예요."
+   },
+   {
+    "type": "give_item",
+    "item": "armor",
+    "count": 1
+   },
+   {
+    "type": "codex",
+    "id": "armor"
+   },
+   {
+    "type": "unlock_skill",
+    "skill": "counter"
+   },
+   {
+    "type": "narrate",
+    "text": "크리스천은 머리부터 발끝까지 무장했다. 받는 피해가 줄고 칼끝이 깊어졌다. 적의 공격을 받아치는 반격(; 또는 F)을 배웠다."
+   },
+   {
+    "type": "say",
+    "speaker": "prudence",
+    "text": "날이 맑으면 지붕에서 남쪽 먼 산이 보여요. 기쁨의 산이라 해요. 거기 가면 천성 문이 보인대요."
+   },
+   {
+    "type": "say",
+    "speaker": "charity",
+    "text": "빵과 포도주, 말린 포도를 챙겨 가세요."
+   },
+   {
+    "type": "give_item",
+    "item": "bread",
+    "count": 2
+   },
+   {
+    "type": "set_flag",
+    "flag": "palace_armed"
+   },
+   {
+    "type": "set_stage",
+    "stage": "humiliation"
+   },
+   {
+    "type": "say",
+    "speaker": "discretion",
+    "text": "동쪽 아래 문으로 나가면 겸손의 골짜기예요. 내려가는 길은 올라오는 길보다 어려워요. 조심하세요."
+   }
+  ]
+ },
+ {
+  "id": "apollyon_meet",
+  "trigger": {
+   "on": "enter",
+   "place": "apollyon_meet",
+   "radius": 2.5,
+   "stage": "humiliation"
+  },
+  "actions": [
+   {
+    "type": "music",
+    "key": "boss"
+   },
+   {
+    "type": "fx",
+    "name": "shake",
+    "ms": 700
+   },
+   {
+    "type": "narrate",
+    "text": "골짜기로 내려가자 멀리서 무언가가 들판을 가로질러 왔다. 물고기 같은 비늘, 용의 날개, 곰의 발, 배에서는 불과 연기가 나오고, 입은 사자의 입이었다."
+   },
+   {
+    "type": "camera",
+    "to": "apollyon_spot",
+    "ms": 700
+   },
+   {
+    "type": "name_card",
+    "name": "아볼루온",
+    "title": "멸망시키는 자",
+    "ms": 1800
+   },
+   {
+    "type": "codex",
+    "id": "apollyon"
+   },
+   {
+    "type": "codex",
+    "id": "humiliation"
+   },
+   {
+    "type": "say",
+    "speaker": "hero",
+    "text": "(등을 보이면 갑옷이 없다. 물러서지 말자.)"
+   },
+   {
+    "type": "say",
+    "speaker": "apollyon",
+    "text": "어디서 왔느냐? 어디로 가느냐?"
+   },
+   {
+    "type": "say",
+    "speaker": "hero",
+    "text": "모든 악이 있는 멸망의 도시에서 왔고, 시온 성으로 갑니다."
+   },
+   {
+    "type": "say",
+    "speaker": "apollyon",
+    "text": "그렇다면 너는 내 백성이다. 그 나라는 내 것이고 나는 그 왕이다. 돌아오면 좋은 것을 주마."
+   },
+   {
+    "type": "say",
+    "speaker": "hero",
+    "text": "나는 이미 다른 왕을 섬기기로 했습니다. 그분의 삯과 동료와 나라가 더 좋습니다."
+   },
+   {
+    "type": "say",
+    "speaker": "apollyon",
+    "text": "(크게 노하여) 나는 그 왕과 그 법과 그 백성을 미워한다! 내가 너를 막으러 왔다!"
+   },
+   {
+    "type": "say",
+    "speaker": "apollyon",
+    "text": "여기서 맹세하노니 너는 더 가지 못한다. 네 영혼을 여기서 쏟아 버리리라!"
+   },
+   {
+    "type": "camera",
+    "to": "@player",
+    "ms": 400
+   },
+   {
+    "type": "spawn",
+    "monster": "apollyon",
+    "place": "apollyon_spot",
+    "tag": "apollyon"
+   }
+  ]
+ },
+ {
+  "id": "apollyon_won",
+  "trigger": {
+   "on": "auto",
+   "stage": "humiliation",
+   "flag": "cleared_apollyon"
+  },
+  "actions": [
+   {
+    "type": "music",
+    "key": "auto"
+   },
+   {
+    "type": "narrate",
+    "text": "크리스천이 넘어진 순간 칼을 다시 잡아 깊이 찔렀다. 아볼루온은 날개를 펴고 날아가 버렸다. 이 싸움은 반나절이나 이어졌다."
+   },
+   {
+    "type": "say",
+    "speaker": "hero",
+    "text": "나의 대적이여, 나를 두고 기뻐하지 말라. 나는 엎어져도 다시 일어나리라!"
+   },
+   {
+    "type": "narrate",
+    "text": "그때 한 손이 나타나 생명나무 잎 몇 장을 건넸다. 크리스천이 상처에 대자 금세 나았다."
+   },
+   {
+    "type": "give_item",
+    "item": "leaf",
+    "count": 2
+   },
+   {
+    "type": "heal"
+   },
+   {
+    "type": "codex",
+    "id": "leaf"
+   },
+   {
+    "type": "narrate",
+    "text": "크리스천은 빵을 먹고 칼을 손에 든 채 골짜기를 계속 걸었다."
+   },
+   {
+    "type": "set_stage",
+    "stage": "shadow"
+   }
+  ]
+ },
+ {
+  "id": "shadow_enter",
+  "trigger": {
+   "on": "enter",
+   "place": "shadow_enter",
+   "radius": 2,
+   "stage": "shadow"
+  },
+  "actions": [
+   {
+    "type": "name_card",
+    "name": "사망의 그늘 골짜기",
+    "title": "광야, 구덩이, 어둠",
+    "ms": 1800
+   },
+   {
+    "type": "codex",
+    "id": "shadow_valley"
+   },
+   {
+    "type": "narrate",
+    "text": "골짜기 끝에 이르자 사방이 캄캄해졌다. 길은 몹시 좁았고 오른쪽은 깊은 도랑, 왼쪽은 위험한 늪이었다."
+   },
+   {
+    "type": "narrate",
+    "text": "길 한가운데쯤 지옥의 입구 같은 구덩이가 있어 불꽃과 연기가 쉼 없이 올라왔다."
+   },
+   {
+    "type": "say",
+    "speaker": "hero",
+    "text": "칼로는 이 어둠을 벨 수 없다. 다른 무기가 필요하다."
+   },
+   {
+    "type": "give_item",
+    "item": "prayer",
+    "count": 1
+   },
+   {
+    "type": "codex",
+    "id": "word_prayer"
+   },
+   {
+    "type": "narrate",
+    "text": "크리스천은 칼을 거두고 '모든 기도'라는 무기를 꺼냈다. (가방에서 '모든 기도'를 쓰면 빛이 퍼져 어둠 속의 것들이 물러간다.)"
+   }
+  ]
+ },
+ {
+  "id": "fiends_1",
+  "trigger": {
+   "on": "enter",
+   "place": "shadow_mid1",
+   "radius": 2.5,
+   "stage": "shadow"
+  },
+  "actions": [
+   {
+    "type": "narrate",
+    "text": "어둠 속에서 무언가 다가오는 소리가 들렸다."
+   },
+   {
+    "type": "spawn",
+    "monster": "fiend",
+    "place": "fiend_a1",
+    "tag": "fiends"
+   },
+   {
+    "type": "spawn",
+    "monster": "fiend",
+    "place": "fiend_a2",
+    "tag": "fiends"
+   }
+  ]
+ },
+ {
+  "id": "fiends_2",
+  "trigger": {
+   "on": "enter",
+   "place": "shadow_mid2",
+   "radius": 2.5,
+   "stage": "shadow"
+  },
+  "actions": [
+   {
+    "type": "narrate",
+    "text": "구덩이 옆을 지날 때 악한 것 하나가 바짝 다가와 귀에 대고 하나님을 모독하는 말을 속삭였다. 크리스천은 그것이 자기 생각인 줄 알고 괴로워했다."
+   },
+   {
+    "type": "spawn",
+    "monster": "fiend",
+    "place": "fiend_b1",
+    "tag": "fiends"
+   },
+   {
+    "type": "spawn",
+    "monster": "fiend",
+    "place": "fiend_b2",
+    "tag": "fiends"
+   }
+  ]
+ },
+ {
+  "id": "fiends_3",
+  "trigger": {
+   "on": "enter",
+   "place": "shadow_mid3",
+   "radius": 2.5,
+   "stage": "shadow"
+  },
+  "actions": [
+   {
+    "type": "say",
+    "speaker": "voice",
+    "text": "(앞쪽 멀리서) 내가 사망의 음침한 골짜기로 다닐지라도 해를 두려워하지 않을 것은 주께서 나와 함께하심이라."
+   },
+   {
+    "type": "say",
+    "speaker": "hero",
+    "text": "앞에 누가 있다! 나 말고도 이 골짜기를 걷는 사람이 있구나."
+   },
+   {
+    "type": "spawn",
+    "monster": "fiend",
+    "place": "fiend_c1",
+    "tag": "fiends"
+   },
+   {
+    "type": "spawn",
+    "monster": "fiend",
+    "place": "fiend_c2",
+    "tag": "fiends"
+   }
+  ]
+ },
+ {
+  "id": "prayer_burst",
+  "trigger": {
+   "on": "use",
+   "item": "prayer",
+   "stage": "shadow"
+  },
+  "actions": [
+   {
+    "type": "say",
+    "speaker": "hero",
+    "text": "주의 이름으로 가리라!"
+   },
+   {
+    "type": "fx",
+    "name": "shake",
+    "ms": 500
+   },
+   {
+    "type": "despawn",
+    "tag": "fiends"
+   },
+   {
+    "type": "narrate",
+    "text": "빛이 퍼지자 악한 것들이 물러갔다."
+   }
+  ],
+  "repeat": true
+ },
+ {
+  "id": "dawn",
+  "trigger": {
+   "on": "enter",
+   "place": "dawn_spot",
+   "radius": 2,
+   "stage": "shadow"
+  },
+  "actions": [
+   {
+    "type": "despawn",
+    "tag": "fiends"
+   },
+   {
+    "type": "set_flag",
+    "flag": "dawn"
+   },
+   {
+    "type": "narrate",
+    "text": "마침내 날이 밝았다. 뒤돌아보니 밤새 지나온 길이 보였다. 한쪽은 도랑, 한쪽은 늪, 그 사이 좁은 길. 어둠 속에서는 그것이 얼마나 위험했는지도 몰랐다."
+   },
+   {
+    "type": "say",
+    "speaker": "hero",
+    "text": "그분이 어둠을 아침으로 바꾸셨다."
+   },
+   {
+    "type": "narrate",
+    "text": "골짜기 끝 동굴 앞에는 옛날 순례자들을 괴롭히던 두 거인이 살았다. 하나는 이미 죽었고, 하나는 늙고 굳어 동굴 입구에 앉아 손톱만 깨물 뿐이었다."
+   },
+   {
+    "type": "set_stage",
+    "stage": "faithful"
+   }
+  ]
+ },
+ {
+  "id": "faithful_meet",
+  "trigger": {
+   "on": "enter",
+   "place": "faithful_meet",
+   "radius": 2,
+   "stage": "faithful"
+  },
+  "actions": [
+   {
+    "type": "npc_warp",
+    "npc": "faithful",
+    "to": "faithful_road",
+    "dir": "right"
+   },
+   {
+    "type": "hold",
+    "npc": "faithful",
+    "place": "faithful_road"
+   },
+   {
+    "type": "narrate",
+    "text": "조금 더 가자 언덕 위에서 앞서 가는 사람이 보였다. 신실이었다."
+   },
+   {
+    "type": "say",
+    "speaker": "hero",
+    "text": "여보시오! 기다리시오! 같이 갑시다!"
+   },
+   {
+    "type": "say",
+    "speaker": "faithful",
+    "text": "(돌아보지도 않고) 아니오, 나는 목숨을 걸고 가는 길이라 멈출 수 없소. 뒤에서 피의 보수자가 쫓아오오."
+   },
+   {
+    "type": "narrate",
+    "text": "크리스천은 힘을 다해 달려 신실을 앞질렀다. 앞질렀다는 생각에 우쭐해 웃다가, 발을 헛디뎌 넘어졌다."
+   },
+   {
+    "type": "pose",
+    "who": "hero",
+    "pose": "fall"
+   },
+   {
+    "type": "fx",
+    "name": "shake",
+    "ms": 300
+   },
+   {
+    "type": "npc_move",
+    "npc": "faithful",
+    "to": "hero_fall",
+    "wait": true
+   },
+   {
+    "type": "say",
+    "speaker": "faithful",
+    "text": "(손을 내밀며) 일어나시오, 형제여."
+   },
+   {
+    "type": "pose",
+    "who": "hero",
+    "pose": "getup"
+   },
+   {
+    "type": "pose",
+    "who": "hero",
+    "pose": "stand"
+   },
+   {
+    "type": "name_card",
+    "name": "신실",
+    "title": "멸망의 도시에서 온 순례자",
+    "ms": 1600
+   },
+   {
+    "type": "codex",
+    "id": "faithful"
+   },
+   {
+    "type": "say",
+    "speaker": "hero",
+    "text": "신실! 당신도 도시를 떠났군요. 나는 당신보다 먼저 떠났는데."
+   },
+   {
+    "type": "say",
+    "speaker": "faithful",
+    "text": "당신이 떠난 뒤 온 도시가 당신 이야기뿐이었소. 나도 곧 따라 나섰지. 오는 길에 방탕이라는 여자, 첫 아담이라는 노인, 그리고 모세를 만났소. 수치라는 자도 끝까지 따라왔지."
+   },
+   {
+    "type": "say",
+    "speaker": "faithful",
+    "text": "늪은 피했지만 겸손의 골짜기에서 여러 번 넘어질 뻔했소. 함께 갑시다."
+   },
+   {
+    "type": "release",
+    "npc": "faithful"
+   },
+   {
+    "type": "set_flag",
+    "flag": "companion_faithful"
+   }
+  ]
+ },
+ {
+  "id": "talkative",
+  "trigger": {
+   "on": "enter",
+   "place": "talkative_meet",
+   "radius": 2,
+   "stage": "faithful"
+  },
+  "actions": [
+   {
+    "type": "name_card",
+    "name": "수다쟁이",
+    "title": "말 잘하는 거리에서 온 사람",
+    "ms": 1600
+   },
+   {
+    "type": "codex",
+    "id": "talkative"
+   },
+   {
+    "type": "say",
+    "speaker": "talkative",
+    "text": "하늘나라로 가는 길이오? 나도 같은 길이오! 길동무가 생겼구려. 무엇이든 이야기합시다. 하늘의 일이든 땅의 일이든."
+   },
+   {
+    "type": "say",
+    "speaker": "faithful",
+    "text": "(크리스천에게 속삭여) 훌륭한 사람 같소."
+   },
+   {
+    "type": "say",
+    "speaker": "hero",
+    "text": "(속삭여) 저 사람은 수다쟁이요. 우리 동네 사람이오. 집에서는 말과 다르게 산다오. 말로만 신앙을 하는 사람이지."
+   },
+   {
+    "type": "say",
+    "speaker": "faithful",
+    "text": "은혜가 마음에 일하면 어떻게 드러난다고 생각하시오?"
+   },
+   {
+    "type": "say",
+    "speaker": "talkative",
+    "text": "죄를 크게 소리쳐 반대하게 되지요!"
+   },
+   {
+    "type": "say",
+    "speaker": "faithful",
+    "text": "아니오. 죄를 미워하는 것과 죄를 크게 반대해 말하는 것은 다르오. 당신의 삶은 당신 말과 같소?"
+   },
+   {
+    "type": "say",
+    "speaker": "talkative",
+    "text": "(얼굴이 붉어지며) 당신은 내 고해 신부가 아니오. 이런 얘기는 그만하겠소. 잘 가시오."
+   },
+   {
+    "type": "narrate",
+    "text": "수다쟁이는 돌아서 가 버렸다."
+   },
+   {
+    "type": "set_flag",
+    "flag": "talkative_done"
+   }
+  ]
+ },
+ {
+  "id": "evangelist_fair",
+  "trigger": {
+   "on": "enter",
+   "place": "evangelist_fair",
+   "radius": 2,
+   "stage": "faithful",
+   "flag": "talkative_done"
+  },
+  "actions": [
+   {
+    "type": "npc_warp",
+    "npc": "evangelist",
+    "to": "evangelist_fair_spot",
+    "dir": "left"
+   },
+   {
+    "type": "hold",
+    "npc": "evangelist",
+    "place": "evangelist_fair_spot"
+   },
+   {
+    "type": "say",
+    "speaker": "hero",
+    "text": "전도자님! 나를 좁은 문으로 보내 주신 분이에요."
+   },
+   {
+    "type": "say",
+    "speaker": "evangelist",
+    "text": "평안하시오, 두 사람. 그동안 잘 견뎠소. 하지만 들으시오. 곧 허영의 시장이라는 도시에 들어갈 것이오."
+   },
+   {
+    "type": "say",
+    "speaker": "evangelist",
+    "text": "거기서 원수들에게 둘러싸일 것이고, 둘 중 하나, 아니면 둘 다 피로 증언하게 될 것이오. 죽기까지 신실하시오. 생명의 면류관을 주시리라."
+   },
+   {
+    "type": "fade",
+    "to": "black",
+    "ms": 400
+   },
+   {
+    "type": "release",
+    "npc": "evangelist"
+   },
+   {
+    "type": "npc_warp",
+    "npc": "evangelist",
+    "to": "evangelist_spot",
+    "dir": "down"
+   },
+   {
+    "type": "fade",
+    "to": "clear",
+    "ms": 400
+   },
+   {
+    "type": "set_stage",
+    "stage": "fair"
+   }
+  ]
+ },
+ {
+  "id": "fair_enter",
+  "trigger": {
+   "on": "enter",
+   "place": "fair_gate",
+   "radius": 2,
+   "stage": "fair"
+  },
+  "actions": [
+   {
+    "type": "music",
+    "key": "festival"
+   },
+   {
+    "type": "name_card",
+    "name": "허영의 시장",
+    "title": "일 년 내내 서는 장",
+    "ms": 1800
+   },
+   {
+    "type": "codex",
+    "id": "vanity_fair"
+   },
+   {
+    "type": "narrate",
+    "text": "허영이라는 도시에서는 일 년 내내 장이 섰다. 집, 땅, 명예, 칭호, 나라, 쾌락, 아내, 남편, 영혼까지 온갖 것이 팔렸다."
+   },
+   {
+    "type": "narrate",
+    "text": "천성으로 가는 길은 바로 이 도시 한가운데로 지나갔다. 이 장을 피하려면 이 세상을 떠나야 했다."
+   }
+  ]
+ },
+ {
+  "id": "fair_tempt",
+  "trigger": {
+   "on": "enter",
+   "place": "fair_square",
+   "radius": 3,
+   "stage": "fair"
+  },
+  "actions": [
+   {
+    "type": "narrate",
+    "text": "두 순례자가 들어서자 시장이 술렁였다. 옷이 달랐고, 말이 달랐고, 무엇보다 물건을 쳐다보지도 않았다."
+   },
+   {
+    "type": "say",
+    "speaker": "merchant_1",
+    "text": "무엇을 사겠소? 명예도 있고 칭호도 있소!"
+   },
+   {
+    "type": "choice",
+    "question": "상인에게 뭐라고 할까?",
+    "options": [
+     {
+      "text": "우리는 진리를 삽니다",
+      "flag": "vanity_refused",
+      "reply": [
+       {
+        "speaker": "merchant_1",
+        "text": "진리라고? 이놈들 미쳤군!"
+       }
+      ]
+     },
+     {
+      "text": "…잠깐 구경만 할까",
+      "flag": "vanity_bought",
+      "reply": [
+       {
+        "speaker": "merchant_1",
+        "text": "옳지! 이 반짝이는 걸 보시오!"
+       },
+       {
+        "speaker": "faithful",
+        "text": "크리스천! 눈을 돌리게. 헛된 것을 보지 않게 해 달라고 기도하게."
+       },
+       {
+        "speaker": "hero",
+        "text": "(손에 든 것을 내려놓으며) …내가 무엇을 하고 있었지."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "say",
+    "speaker": "merchant_2",
+    "text": "저놈들은 우리 물건을 비웃는다! 붙잡아라!"
+   },
+   {
+    "type": "fx",
+    "name": "shake",
+    "ms": 400
+   },
+   {
+    "type": "music",
+    "key": "battle"
+   },
+   {
+    "type": "spawn",
+    "monster": "fair_guard",
+    "place": "guard_1",
+    "tag": "fair_guards"
+   },
+   {
+    "type": "spawn",
+    "monster": "fair_guard",
+    "place": "guard_2",
+    "tag": "fair_guards"
+   },
+   {
+    "type": "spawn",
+    "monster": "fair_guard",
+    "place": "guard_3",
+    "tag": "fair_guards"
+   },
+   {
+    "type": "spawn",
+    "monster": "fair_guard",
+    "place": "guard_4",
+    "tag": "fair_guards"
+   },
+   {
+    "type": "name_card",
+    "name": "시장의 경비병들",
+    "title": "허영의 시장",
+    "ms": 1600
+   }
+  ]
+ },
+ {
+  "id": "fair_capture",
+  "trigger": {
+   "on": "auto",
+   "stage": "fair",
+   "flag": "cleared_fair_guards"
+  },
+  "actions": [
+   {
+    "type": "narrate",
+    "text": "경비병들을 물리쳤지만 온 시장 사람들이 몰려왔다. 두 사람은 끝내 붙잡혔다."
+   },
+   {
+    "type": "fade",
+    "to": "black",
+    "ms": 600
+   },
+   {
+    "type": "set_flag",
+    "flag": "companion_faithful",
+    "value": false
+   },
+   {
+    "type": "player_warp",
+    "to": "cage_in",
+    "dir": "right"
+   },
+   {
+    "type": "npc_warp",
+    "npc": "faithful",
+    "to": "cage_faithful",
+    "dir": "left"
+   },
+   {
+    "type": "hold",
+    "npc": "faithful",
+    "place": "cage_faithful"
+   },
+   {
+    "type": "fade",
+    "to": "clear",
+    "ms": 600
+   },
+   {
+    "type": "music",
+    "key": "none"
+   },
+   {
+    "type": "narrate",
+    "text": "두 사람은 매를 맞고 진흙투성이가 된 채 쇠창살 우리에 갇혀 구경거리가 되었다. 그래도 욕하는 자에게 복을 빌었다."
+   },
+   {
+    "type": "say",
+    "speaker": "faithful",
+    "text": "전도자의 말이 이루어지는구려. 끝까지 함께하세, 형제."
+   },
+   {
+    "type": "set_stage",
+    "stage": "trial"
+   }
+  ]
+ },
+ {
+  "id": "trial",
+  "trigger": {
+   "on": "auto",
+   "stage": "trial"
+  },
+  "actions": [
+   {
+    "type": "fade",
+    "to": "black",
+    "ms": 500
+   },
+   {
+    "type": "player_warp",
+    "to": "court_hero",
+    "dir": "up"
+   },
+   {
+    "type": "npc_warp",
+    "npc": "faithful",
+    "to": "court_faithful",
+    "dir": "up"
+   },
+   {
+    "type": "hold",
+    "npc": "faithful",
+    "place": "court_faithful"
+   },
+   {
+    "type": "fade",
+    "to": "clear",
+    "ms": 600
+   },
+   {
+    "type": "name_card",
+    "name": "선을 미워하는 재판장",
+    "title": "허영의 시장 법정",
+    "ms": 1800
+   },
+   {
+    "type": "codex",
+    "id": "hategood"
+   },
+   {
+    "type": "say",
+    "speaker": "hategood",
+    "text": "신실! 네가 이 도시의 장사를 방해하고 소란을 일으키고 우리 왕의 법을 무시했다는 고소가 들어왔다. 증인들은 말하라."
+   },
+   {
+    "type": "say",
+    "speaker": "envy",
+    "text": "재판장님, 이 자는 우리 나라의 법과 풍속이 하나님 나라의 법과 맞지 않는다고 했습니다!"
+   },
+   {
+    "type": "say",
+    "speaker": "superstition",
+    "text": "이 자는 우리의 신앙이 헛되다고 했습니다."
+   },
+   {
+    "type": "say",
+    "speaker": "pickthank",
+    "text": "이 자는 우리 군주 바알세불님과 그 신하들을 욕했습니다!"
+   },
+   {
+    "type": "say",
+    "speaker": "faithful",
+    "text": "나는 하나님의 말씀에 어긋나는 것만 반대했을 뿐이오. 이 도시의 왕과 그 신하들은 이 도시보다 지옥에 더 어울린다고 했소."
+   },
+   {
+    "type": "choice",
+    "question": "크리스천은?",
+    "options": [
+     {
+      "text": "신실 곁에서 담대히 증언한다",
+      "flag": "vanity_bold",
+      "reply": [
+       {
+        "speaker": "hero",
+        "text": "이 사람은 진실만 말했습니다. 우리는 이 도시의 누구도 해치지 않았습니다!"
+       },
+       {
+        "speaker": "hategood",
+        "text": "닥쳐라! 네 차례도 곧 온다."
+       }
+      ]
+     },
+     {
+      "text": "아무 말 없이 신실 곁에 선다",
+      "flag": "vanity_silent",
+      "reply": [
+       {
+        "speaker": "faithful",
+        "text": "(작게) 괜찮네. 자네는 살아서 이 길을 끝까지 가게."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "say",
+    "speaker": "hategood",
+    "text": "배심원들은 판결하라."
+   },
+   {
+    "type": "say",
+    "speaker": "jury_1",
+    "text": "이 자는 이단이 분명하오."
+   },
+   {
+    "type": "say",
+    "speaker": "jury_2",
+    "text": "이런 자는 땅에서 없애 버립시다."
+   },
+   {
+    "type": "say",
+    "speaker": "jury_3",
+    "text": "얼굴만 봐도 마음에 안 드오."
+   },
+   {
+    "type": "say",
+    "speaker": "jury_4",
+    "text": "나는 이 자를 도무지 참을 수 없소."
+   },
+   {
+    "type": "say",
+    "speaker": "jury_5",
+    "text": "목을 매다시오! 목을 매다시오!"
+   },
+   {
+    "type": "say",
+    "speaker": "jury_6",
+    "text": "이 자는 늘 내 길을 꾸짖었소."
+   },
+   {
+    "type": "say",
+    "speaker": "jury_7",
+    "text": "못된 놈이오."
+   },
+   {
+    "type": "say",
+    "speaker": "jury_8",
+    "text": "속이 다 끓어오르오."
+   },
+   {
+    "type": "say",
+    "speaker": "jury_9",
+    "text": "이 자는 거짓말쟁이요."
+   },
+   {
+    "type": "say",
+    "speaker": "jury_10",
+    "text": "매다는 것도 너무 가볍소."
+   },
+   {
+    "type": "say",
+    "speaker": "jury_11",
+    "text": "어서 끝냅시다."
+   },
+   {
+    "type": "say",
+    "speaker": "jury_12",
+    "text": "온 세상을 다 준다 해도 이 자와는 화해 못 하오."
+   },
+   {
+    "type": "say",
+    "speaker": "jury_1",
+    "text": "만장일치로, 유죄!"
+   },
+   {
+    "type": "say",
+    "speaker": "hategood",
+    "text": "이 자를 데려가 이 도시의 법대로 가장 잔인하게 처형하라."
+   },
+   {
+    "type": "set_flag",
+    "flag": "verdict"
+   }
+  ]
+ },
+ {
+  "id": "execution",
+  "trigger": {
+   "on": "auto",
+   "stage": "trial",
+   "flag": "verdict"
+  },
+  "actions": [
+   {
+    "type": "fade",
+    "to": "black",
+    "ms": 900
+   },
+   {
+    "type": "narrate",
+    "text": "그들은 신실을 끌어내 채찍질하고, 칼로 찌르고, 돌로 치고, 마지막에는 불태웠다. 그렇게 신실은 생을 마쳤다."
+   },
+   {
+    "type": "narrate",
+    "text": "그런데 무리 뒤에 말이 끄는 수레 하나가 신실을 기다리고 있었다. 그는 나팔 소리와 함께 구름을 뚫고 가장 가까운 길로 천성 문에 올라갔다."
+   },
+   {
+    "type": "release",
+    "npc": "faithful"
+   },
+   {
+    "type": "npc_warp",
+    "npc": "faithful",
+    "to": "faithful_home",
+    "dir": "down"
+   },
+   {
+    "type": "say",
+    "speaker": "hero",
+    "text": "신실아, 잘 가거라. 너의 왕께서 너를 반기시리라. 너의 이름은 영원히 남으리라."
+   },
+   {
+    "type": "narrate",
+    "text": "크리스천은 다시 감옥으로 끌려갔다. 얼마 뒤, 모든 것을 다스리시는 분의 손길로 그는 빠져나왔다."
+   },
+   {
+    "type": "player_warp",
+    "to": "fair_escape",
+    "dir": "up"
+   },
+   {
+    "type": "npc_warp",
+    "npc": "hopeful",
+    "to": "hopeful_meet_spot",
+    "dir": "down"
+   },
+   {
+    "type": "hold",
+    "npc": "hopeful",
+    "place": "hopeful_meet_spot"
+   },
+   {
+    "type": "fade",
+    "to": "clear",
+    "ms": 900
+   },
+   {
+    "type": "name_card",
+    "name": "소망",
+    "title": "허영의 시장에서 일어난 순례자",
+    "ms": 1600
+   },
+   {
+    "type": "codex",
+    "id": "hopeful"
+   },
+   {
+    "type": "say",
+    "speaker": "hopeful",
+    "text": "크리스천! 저는 이 도시 사람이에요. 두 분이 법정에서 한 말과 신실이 죽는 모습을 보고 마음을 정했어요. 저도 같이 가겠어요."
+   },
+   {
+    "type": "say",
+    "speaker": "hopeful",
+    "text": "이 도시에는 아직 우리 뒤를 따라 나설 사람이 많아요."
+   },
+   {
+    "type": "say",
+    "speaker": "hero",
+    "text": "한 사람이 진리를 위해 죽자, 그 재에서 또 한 사람이 일어났구나. 함께 갑시다, 소망."
+   },
+   {
+    "type": "release",
+    "npc": "hopeful"
+   },
+   {
+    "type": "set_flag",
+    "flag": "companion_hopeful"
+   },
+   {
+    "type": "music",
+    "key": "auto"
+   },
+   {
+    "type": "set_stage",
+    "stage": "byends"
+   }
+  ]
+ },
+ {
+  "id": "hidden_letter",
+  "trigger": {
+   "on": "enter",
+   "place": "letter_spot",
+   "radius": 1,
+   "stageAtLeast": "byends"
+  },
+  "actions": [
+   {
+    "type": "narrate",
+    "text": "우리 구석 벽에 손톱으로 긁은 글씨가 있었다. 신실이 남긴 것이다."
+   },
+   {
+    "type": "narrate",
+    "text": "'형제여, 이 우리는 잠깐이고 그 너머는 영원하오. 먼저 가서 기다리겠소. 신실.'"
+   },
+   {
+    "type": "codex",
+    "id": "hidden_letter"
+   }
+  ]
+ }
+]

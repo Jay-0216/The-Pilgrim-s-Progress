@@ -103,7 +103,7 @@ function interpreter() {
 
 /**
  * 십자가와 무덤: 구원의 담 사이 길. 언덕 위 십자가 앞에서 짐이 떨어져 무덤으로 굴러간다.
- * 동쪽 언덕 아래에 잠꾸러기 셋, 담을 넘어온 형식주의와 위선. 동쪽 끝은 고난의 언덕(5단계)
+ * 동쪽 언덕 아래에 잠꾸러기 셋, 담을 넘어온 형식주의와 위선. 동쪽 끝은 고난의 언덕
  */
 function cross() {
   const c = canvas(44, 28, '#');
@@ -140,7 +140,10 @@ function cross() {
       formalist_meet: [37, 14], formalist_home: [9, 23], hypocrisy_home: [11, 23], formalist_drop: [36, 12], hypocrisy_drop: [37, 12],
       formalist_wait: [40, 13], hypocrisy_wait: [40, 15], cross_east: [41, 14],
     },
-    warps: [[0, 14], [0, 15]].map(([x, y]) => ({ x, y, to: 'r6_in' })),
+    warps: [
+      ...[[0, 14], [0, 15]].map(([x, y]) => ({ x, y, to: 'r6_in' })),
+      ...[[43, 14], [43, 15]].map(([x, y]) => ({ x, y, to: 'hill_foot_in' })),
+    ],
   };
 }
 

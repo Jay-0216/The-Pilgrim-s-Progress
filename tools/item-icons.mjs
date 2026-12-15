@@ -153,6 +153,24 @@ const ICONS = {
     '................',
     '................',
   ],
+  prayer: [
+    '................',
+    '.......YY.......',
+    '......YyyY......',
+    '.......YY.......',
+    '................',
+    '..kkkkk..kkkkk..',
+    '.kppppPkkPppppk.',
+    '.kpPPppkkppPPpk.',
+    '.kppppPkkPppppk.',
+    '.kpPPppkkppPPpk.',
+    '.kppppPkkPppppk.',
+    '.kpPPppkkppPPpk.',
+    '.kppppPkkPppppk.',
+    '..kkkkkwwkkkkk..',
+    '.......kk.......',
+    '................',
+  ],
 };
 
 function crcTable() {
