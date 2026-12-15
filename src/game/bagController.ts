@@ -5,6 +5,8 @@ import { createBagUi, type BagUi } from './ui/bag';
 import { bagView } from './ui/bagView';
 import { createStatusTab, type StatusTab } from './ui/statusTab';
 import { statusView } from './ui/statusView';
+import { createCodexTab, type CodexTab } from './ui/codexTab';
+import { codexView } from './ui/codexView';
 
 /** 씬이 제공하는 연결 지점 */
 export interface BagHost {
@@ -22,6 +24,7 @@ export class BagController {
   private readonly ui: BagUi;
   private open = false;
   private status!: StatusTab;
+  private codex!: CodexTab;
 
   constructor(
     private readonly playerId: string,
@@ -38,12 +41,21 @@ export class BagController {
         close: () => this.close(),
         // 손에 드는 물건(도구 등)은 아직 없다
         hold: () => {},
+        // 쓰는 중요 물건(망원경·약속의 열쇠): 가방을 닫고 쓴다(정지가 풀린 틱에 스토리 use 트리거가 돈다)
+        special: (itemId) => (content.items[itemId]?.usable ? '쓰기' : null),
+        useSpecial: (itemId) => {
+          this.close();
+          host.queue({ type: 'use_item', playerId: pid, itemId });
+        },
         // 만드는 중(this.ui 전)에도 불리므로 확인한다
         tabChanged: () => {
           if (this.ui) this.update(host.getWorld());
         },
       },
-      [{ id: 'status', label: '상태', mount: (panel) => (this.status = createStatusTab(panel)) }],
+      [
+        { id: 'status', label: '상태', mount: (panel) => (this.status = createStatusTab(panel)) },
+        { id: 'codex', label: '도감', mount: (panel) => (this.codex = createCodexTab(panel)) },
+      ],
     );
     window.addEventListener('keydown', this.onKey);
   }
@@ -57,6 +69,7 @@ export class BagController {
     if (!this.open) return;
     this.ui.render(bagView(world, this.content, this.playerId));
     if (this.ui.tab() === 'status') this.status.render(statusView(world, this.content, this.playerId));
+    if (this.ui.tab() === 'codex') this.codex.render(codexView(world, this.content));
   }
 
   destroy(): void {

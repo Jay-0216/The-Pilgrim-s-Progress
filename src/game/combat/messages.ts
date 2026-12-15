@@ -11,6 +11,7 @@ export function combatMessage(e: CombatEvent, playerId: string, dev: boolean, it
       if (e.reason === 'locked') return dev ? '아직 배우지 않은 기술이야 (개발용: F2로 해금)' : '아직 배우지 않은 기술이야';
       if (e.reason === 'no_food') return '먹을 게 없어';
       if (e.reason === 'full_hp') return '배가 불러서 더는 못 먹겠어';
+      if (e.reason === 'burden') return '등의 짐이 무거워 구를 수 없어';
       if (e.reason === 'life_mode') return `지금은 생활 중이야. 싸우려면 전투하기 [${keyLabel('stance')}]`;
       return null; // 쿨타임은 HUD 게이지로 보인다
     case 'down':
@@ -26,7 +27,7 @@ export function combatMessage(e: CombatEvent, playerId: string, dev: boolean, it
     case 'wake': {
       const names = e.lost.map((l) => `${items[l.id]?.name ?? l.id} ${l.count}개`).join(', ');
       const lost = names ? ` (${names}를 잃었다)` : '';
-      return `…아침이다. 누군가 여기까지 데려다준 모양이야${lost}`;
+      return `…정신이 든다. 누군가 여기까지 데려다준 모양이야${lost}`;
     }
     default:
       return null;

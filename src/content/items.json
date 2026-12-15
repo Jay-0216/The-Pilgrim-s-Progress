@@ -31,5 +31,53 @@
     "description": "빨갛고 단단한 사과. 한 입 베어 물면 아삭한 소리가 난다.",
     "category": "food",
     "heal": 15
+  },
+  {
+    "id": "leaf",
+    "name": "생명나무 잎",
+    "description": "생명나무에서 딴 잎. 상처에 대면 금세 아문다. 아볼루온과 싸운 뒤 크리스천을 낫게 한 그 잎이다.",
+    "category": "food",
+    "heal": 60
+  },
+  {
+    "id": "burden",
+    "name": "짐",
+    "description": "크리스천의 등에 붙은 무거운 짐. 죄의 짐이라 스스로는 벗을 수 없다. 지고 있는 동안 느리고, 구르거나 달릴 수 없다.",
+    "category": "key",
+    "relic": {
+      "speed": 0.7,
+      "noRoll": true,
+      "noRun": true
+    }
+  },
+  {
+    "id": "scroll",
+    "name": "봉인된 두루마리",
+    "description": "십자가 앞에서 빛나는 이들이 준 두루마리. 천성 문에서 내보일 통행증이다. 잃어버리면 안 된다.",
+    "category": "key"
+  },
+  {
+    "id": "armor",
+    "name": "전신갑주",
+    "description": "아름다운 궁전의 무기고에서 받은 갑옷과 검. 받는 피해가 줄고 칼끝이 더 깊이 들어간다. 등 쪽은 막아 주지 않는다.",
+    "category": "key",
+    "relic": {
+      "damageTaken": 0.6,
+      "attack": 1.25
+    }
+  },
+  {
+    "id": "promise_key",
+    "name": "약속의 열쇠",
+    "description": "품 안에 늘 있었지만 잊고 있던 열쇠. 의심의 성의 어떤 자물쇠도 연다.",
+    "category": "key",
+    "usable": true
+  },
+  {
+    "id": "glass",
+    "name": "망원경",
+    "description": "기쁨의 산 목자들이 빌려준 망원경. 높은 곳에서 들여다보면 먼 곳이 보인다.",
+    "category": "key",
+    "usable": true
   }
 ]

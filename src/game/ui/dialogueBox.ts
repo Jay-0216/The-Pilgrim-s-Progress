@@ -195,7 +195,7 @@ export function createDialogueUi(playerId: string, send: (command: Command) => v
     selected = 0;
     box.setAttribute('aria-label', `${v.name}${josa(v.name, '과', '와')} 대화`);
     portrait.style.setProperty('--npc', v.color);
-    face.src = `assets/${assetUrl(`portraits/${v.npcId}.png`)}`;
+    face.src = `assets/${assetUrl(`portraits/${v.look}.png`)}`;
     name.textContent = v.name;
     spoken.textContent = `${v.name}: ${v.text}`;
     list.replaceChildren();

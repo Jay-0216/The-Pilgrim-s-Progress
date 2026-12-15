@@ -5,6 +5,8 @@ import { fillLine } from '../../sim/story/text';
 
 export interface DialogueView {
   npcId: string;
+  /** 초상화 그림 이름(NpcDef.look ?? id) */
+  look: string;
   name: string;
   color: string;
   text: string;
@@ -24,6 +26,7 @@ export function dialogueView(state: WorldState, content: GameContent, playerId: 
   const fill = (t: string) => fillLine(t, state.story.heroName, content.avatar?.default.gender ?? null);
   return {
     npcId: d.npcId,
+    look: def.look ?? def.id,
     name: def.name,
     color: def.color,
     text: fill(node.lines[d.lineIndex]!),

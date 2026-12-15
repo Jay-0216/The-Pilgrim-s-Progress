@@ -1,0 +1,116 @@
+{
+  "choices": {
+    "chose_sinai": "세속현자의 말을 듣고 시내산 쪽으로 갔다",
+    "refused_sinai": "세속현자의 지름길을 거절했다",
+    "helped_pliable": "늪에서 변덕쟁이에게 손을 내밀었다",
+    "slept_arbor": "정자에서 잠들어 두루마리를 잃었다",
+    "vanity_bought": "허영의 시장에서 물건을 샀다",
+    "vanity_silent": "재판에서 끝까지 말없이 섰다",
+    "vanity_bold": "재판에서 당당히 증언했다",
+    "silver_mine": "데마의 은광에 들어갔다",
+    "refused_mine": "데마의 부름을 지나쳤다",
+    "bypath": "샛길 초원으로 담을 넘었다",
+    "flatterer_caught": "아첨꾼을 따라가 그물에 걸렸다",
+    "warned_ignorance": "무지에게 끝까지 말을 걸었다"
+  },
+  "epilogue": [
+    {
+      "id": "canon",
+      "when": {},
+      "lines": [
+        "크리스천과 소망은 강을 건너 천성 문에 이르렀다.",
+        "빛나는 이들이 두 사람을 맞았고, 문 안에서는 종이 울렸다."
+      ]
+    },
+    {
+      "id": "sinai",
+      "when": {
+        "flag": "chose_sinai"
+      },
+      "lines": [
+        "시내산 아래서 떨던 날을 크리스천은 오래 기억했다. 지름길은 없었다."
+      ]
+    },
+    {
+      "id": "pliable",
+      "when": {
+        "flag": "helped_pliable"
+      },
+      "lines": [
+        "도시로 돌아간 변덕쟁이는, 늪에서 잡아 준 손을 가끔 떠올렸다고 한다."
+      ]
+    },
+    {
+      "id": "arbor",
+      "when": {
+        "flag": "slept_arbor"
+      },
+      "lines": [
+        "정자에서 잃었던 두루마리는, 되찾은 뒤 한 번도 품에서 떨어지지 않았다."
+      ]
+    },
+    {
+      "id": "vanity_bought",
+      "when": {
+        "flag": "vanity_bought"
+      },
+      "lines": [
+        "허영의 시장에서 산 물건은 강가에 이르기 전에 이미 빛을 잃었다."
+      ]
+    },
+    {
+      "id": "vanity_bold",
+      "when": {
+        "flag": "vanity_bold"
+      },
+      "lines": [
+        "법정에서 한 증언은 시장 사람 몇몇의 마음에 남았다. 그중 하나가 소망이었다."
+      ]
+    },
+    {
+      "id": "vanity_silent",
+      "when": {
+        "flag": "vanity_silent"
+      },
+      "lines": [
+        "말없이 선 순례자를 보고, 시장 사람 몇몇은 오래 생각에 잠겼다."
+      ]
+    },
+    {
+      "id": "mine",
+      "when": {
+        "flag": "silver_mine"
+      },
+      "lines": [
+        "은광에서 겨우 빠져나온 뒤로, 크리스천은 반짝이는 것 앞에서 걸음을 늦추지 않았다."
+      ]
+    },
+    {
+      "id": "bypath",
+      "when": {
+        "flag": "bypath"
+      },
+      "lines": [
+        "샛길로 들어서던 담에는 훗날 경고 표지가 세워졌다. 뒤에 오는 순례자들을 위해서였다."
+      ]
+    },
+    {
+      "id": "flatterer",
+      "when": {
+        "flag": "flatterer_caught"
+      },
+      "lines": [
+        "그물에서 풀려난 날 맞은 꾸중을 두 사람은 감사히 여겼다."
+      ]
+    },
+    {
+      "id": "ignorance",
+      "when": {
+        "flag": "warned_ignorance"
+      },
+      "lines": [
+        "무지는 끝내 문 안에 들어오지 못했다. 그래도 크리스천은 그에게 건넨 말을 후회하지 않았다."
+      ]
+    }
+  ]
+}

@@ -87,7 +87,9 @@ type CutsceneActionBody =
    * 대답 고르기. 질문을 띄우고 대답 2~3개 중 하나를 고를 때까지 기다린다(cutscene_choose 명령).
    * 고른 대답의 flag를 켠 뒤 reply 대사를 차례로 보여 주고 다음 액션으로 간다. 건너뛰기는 첫 대답으로 처리(reply 생략)
    */
-  | { type: 'choice'; question: string; options: ChoiceOption[] };
+  | { type: 'choice'; question: string; options: ChoiceOption[] }
+  /** 도감 항목을 연다(플래그 codex_<id>). 즉시 */
+  | { type: 'codex'; id: string };
 
 /** 대답 고르기의 대답 하나 */
 export interface ChoiceOption {
@@ -128,6 +130,8 @@ export interface StoryCondition {
   noFlag?: string;
   /** 이 플래그가 모두 켜져 있어야 함 */
   flags?: string[];
+  /** true면 숨은 항목을 뺀 도감이 다 채워져 있어야 함(숨은 엔딩) */
+  codexAll?: boolean;
 }
 
 /** 이벤트 발동 조건 */
@@ -135,9 +139,14 @@ export interface EventTrigger extends StoryCondition {
   /**
    * auto: 조건이 맞으면 바로 / enter: 주인공이 장소 반경 안에 들어오면 /
    * talk: 주인공이 그 NPC에게 말을 걸면(일반 대화 대신 컷신) /
-   * meet: 아직 합류 전인 동료(companions.json meet)의 반경 안에 들어오면
+   * meet: 아직 합류 전인 동료(companions.json meet)의 반경 안에 들어오면 /
+   * use: 가방에서 그 물건(item)을 쓰면(망원경·약속의 열쇠). place가 있으면 그 반경 안에서만
    */
-  on: 'auto' | 'enter' | 'talk' | 'meet';
+  on: 'auto' | 'enter' | 'talk' | 'meet' | 'use';
+  /** use 전용 */
+  item?: string;
+  /** 주인공 가방에 이 아이템이 있어야 함 */
+  hasItem?: string;
   /** enter 전용 */
   place?: string;
   /** enter 반경(타일). 기본 1 */
@@ -170,6 +179,8 @@ export interface StoryContent {
   events: Record<string, StoryEventDef>;
   /** NPC가 아닌 화자 id → 이름·색 */
   speakers?: Record<string, SpeakerDef>;
+  /** 단계 → 지금 목표 한 줄(가방 상태 탭). 없는 단계는 앞 단계의 목표를 이어 쓴다 */
+  goals?: Record<string, string>;
 }
 
 export interface Cutscene {

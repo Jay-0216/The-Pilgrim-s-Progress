@@ -5,6 +5,7 @@ import type { Inventory, Player } from '../core/types';
 import { COUNTER, HURT } from './combatData';
 import { maxHpFor } from './difficulty';
 import { isForcedFight } from './engage';
+import { relicsOf } from './relics';
 import type { CombatEvent, CombatState, Monster, MonsterDef, PatternDef } from './combatTypes';
 
 export interface CombatCtx {
@@ -140,8 +141,10 @@ export function hitPlayer(ctx: CombatCtx, playerId: string, m: Monster, damage: 
     return false;
   }
 
-  pc.hp = Math.max(0, pc.hp - damage);
-  ctx.events.push({ type: 'hit', target: 'player', id: playerId, damage, x: p.x, y: p.y, heavy: damage >= 15 });
+  // 갑옷 등 지닌 물건이 피해를 줄인다(최소 1)
+  const taken = damage > 0 ? Math.max(1, Math.round(damage * relicsOf(ctx.inventories[playerId], ctx.content).damageTaken)) : 0;
+  pc.hp = Math.max(0, pc.hp - taken);
+  ctx.events.push({ type: 'hit', target: 'player', id: playerId, damage: taken, x: p.x, y: p.y, heavy: taken >= 15 });
   // 필수 싸움에서 맞으면 직접 꺼 둔 상태라도 전투 모드를 켠다(안전). 야생 몬스터는 전투하기를 끄면 더 덤비지 않는다
   if (isForcedFight(ctx.content, m)) Object.assign(pc, { quiet: 0, quietFoes: [], calm: 0 });
   if (!pc.battle && isForcedFight(ctx.content, m)) {

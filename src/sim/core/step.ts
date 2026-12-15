@@ -9,9 +9,10 @@ import { movePlayer } from '../systems/movement';
 import { spawnNpcs, updateNpcs } from '../systems/npc';
 import { createStoryState, storyStep } from '../story/engine';
 import { canWalk, createCombat, stepCombat } from '../systems/combat';
-import { finAssistStep } from '../systems/finAssist';
+import { companionAssistStep } from '../systems/companionAssist';
 import { following, partyStep } from '../systems/party';
 import { applyInventoryCommand, createInventory } from '../systems/inventory';
+import { relicsOf } from '../systems/relics';
 import { applyInteractCommand, controlPlayers, emptyInteract, reactInteractions, standForCombat } from '../systems/interact';
 
 /** 플레이어 시작 장소(places). 없으면 START_MAP (2.5, 2.5) */
@@ -99,8 +100,9 @@ export function step(prev: WorldState, commands: readonly Command[], content: Ga
     // 이번 틱에 전투 동작을 시작하면 그 틱은 걷지 않는다(구르기 거리 일정)
     const acting = stood.commands.some((c) => c.type === 'combat' && c.playerId === p.id);
     if (!map || acting || !canWalk(ctl.state.combat.players[p.id])) return { ...p, moving: false };
-    const run = runs.has(p.id) && !stood.state.interact.pushes[p.id];
-    return movePlayer(p, i.dx, i.dy, map.tiles, TICKS_PER_SECOND, run);
+    const relics = relicsOf(stood.state.inventories[p.id], content);
+    const run = runs.has(p.id) && !stood.state.interact.pushes[p.id] && !relics.noRun;
+    return movePlayer(p, i.dx, i.dy, map.tiles, TICKS_PER_SECOND, run, relics.speed);
   });
   const fought = stepCombat({ ...ctl.state, paused, players: walked }, stood.commands, content, ctl.inputs);
   const players = mapPlayers(fought.players, (p) => enterWarp(p, content.maps[p.map]?.warps ?? []));
@@ -108,7 +110,7 @@ export function step(prev: WorldState, commands: readonly Command[], content: Ga
   // 따라오는 동료는 집·붙잡기 대신 partyStep이 움직인다
   const party = new Set(following(fought, content));
   const npcMoved = { ...fought, tick: talked.tick + 1, players, npcs: updateNpcs(fought.npcs, content, npcHolds(fought, content), (n) => !party.has(n.id)) };
-  // 동료 전투 보조: NPC 이동 뒤에 자리를 덮어쓴다(src/sim/systems/finAssist.ts)
-  const moved = finAssistStep(partyStep(npcMoved, content), content);
+  // 동료 전투 보조: NPC 이동 뒤에 자리를 덮어쓴다(src/sim/systems/companionAssist.ts)
+  const moved = companionAssistStep(partyStep(npcMoved, content), content);
   return reactInteractions(ctl.state, moved, content);
 }

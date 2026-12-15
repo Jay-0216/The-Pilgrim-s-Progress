@@ -1,7 +1,7 @@
 // 동료 따라오기. 합류한 동료는 주인공이 지나간 발자취를 따라 줄지어 온다.
 // 발자취(party.trail)를 그대로 밟으므로 평소엔 길 찾기가 없다(틱당 비용 = 인원 × 몇 번의 충돌 검사).
 // 평소 자리·붙잡기(holds)보다 우선한다. 컷신·대화·정지 틱에는 step()이 부르지 않아 컷신이 정한 자리를 지킨다.
-// 동료가 싸움을 돕는 중이면 그 동료는 finAssist에 맡긴다. 순수 TS, 난수 없음.
+// 동료가 싸움을 돕는 중이면 그 동료는 companionAssist에 맡긴다. 순수 TS, 난수 없음.
 import type { GameContent } from '../content/types';
 import type { Direction, Npc, WorldState } from '../core/types';
 import type { PartyState } from '../core/sliceTypes';

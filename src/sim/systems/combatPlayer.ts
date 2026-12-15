@@ -7,6 +7,7 @@ import { areaHits, dirVec, normalize, slide, vecDir } from './combatGeom';
 import type { Area, CombatAction, Monster, PlayerAction, PlayerCombat } from './combatTypes';
 import type { Player } from '../core/types';
 import type { DenSpot } from '../content/types';
+import { relicsOf } from './relics';
 
 export function idleAction(ax = 0, ay = 1): PlayerAction {
   return { kind: 'idle', t: 0, combo: 0, ax, ay, hits: [], buffered: false, flag: false };
@@ -174,7 +175,7 @@ export function applyPlayerInput(ctx: CombatCtx, playerId: string, input: Combat
   if (!pc || !p) return;
   const a = pc.action;
   const free = a.kind === 'idle' && pc.knock.ticks === 0;
-  const deny = (reason: 'locked' | 'cooldown' | 'no_food' | 'full_hp' | 'life_mode') => void ctx.events.push({ type: 'denied', playerId, reason });
+  const deny = (reason: 'locked' | 'cooldown' | 'no_food' | 'full_hp' | 'life_mode' | 'burden') => void ctx.events.push({ type: 'denied', playerId, reason });
 
   // 방향: 마우스 조준(커서 방향) > 이동 입력(구르기만) > 바라보는 방향(+자동 조준)
   const mouseDir = () => (input.aim ? normalize(input.aim.x - p.x, input.aim.y - p.y) : null);
@@ -200,6 +201,7 @@ export function applyPlayerInput(ctx: CombatCtx, playerId: string, input: Combat
       return;
     case 'roll': {
       if (!free && !inCancelableRecovery(a)) return;
+      if (relicsOf(ctx.inventories[playerId], ctx.content).noRoll) return deny('burden');
       if (pc.cooldowns.roll > 0) return deny('cooldown');
       const dir = normalize(input.move.dx, input.move.dy) ?? dirVec(p.dir);
       start('roll', dir);
@@ -248,7 +250,7 @@ function strike(ctx: CombatCtx, playerId: string, area: Area, damage: number, kn
     }
     if (!areaHits(area, p.x, p.y, a.ax, a.ay, m.x, m.y, r)) continue;
     a.hits.push(m.id);
-    hitMonster(ctx, m, Math.max(1, Math.round(damage * (ctx.atkMul ?? 1))), a.ax, a.ay, knockback, heavy);
+    hitMonster(ctx, m, Math.max(1, Math.round(damage * (ctx.atkMul ?? 1) * relicsOf(ctx.inventories[playerId], ctx.content).attack)), a.ax, a.ay, knockback, heavy);
     count++;
   }
   return count;

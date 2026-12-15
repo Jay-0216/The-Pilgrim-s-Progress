@@ -327,7 +327,8 @@ export function createBagUi(actions: BagActions, extraTabs: readonly BagExtraTab
     if (s.heal !== null) el('span', 'bag-heal', detailMeta, `체력 +${s.heal}`);
     detailDesc.textContent = s.description;
     const special = actions.special?.(s.id) ?? null;
-    useBtn.hidden = false;
+    // 손에 드는 도구가 없어 쓰지 않는 물건(짐·두루마리·갑옷)은 지니기만 한다
+    useBtn.hidden = !special && !s.canUse;
     useBtn.firstElementChild!.textContent = special ?? (s.canUse ? '먹기' : s.isHeld ? '넣기' : '들기');
     quickBtn.hidden = !s.canUse;
     quickBtn.classList.toggle('is-on', s.isQuick);
@@ -358,6 +359,7 @@ export function createBagUi(actions: BagActions, extraTabs: readonly BagExtraTab
     if (kind === 'use') {
       if (actions.special?.(s.id)) return actions.useSpecial?.(s.id);
       if (!s.canUse) {
+        if (s.kind === 'key') return say(`${josa(s.name, '은', '는')} 지니고 있기만 하면 돼.`, 'ok');
         actions.hold(s.isHeld ? null : s.id);
         return say(s.isHeld ? `${josa(s.name, '을', '를')} 가방에 넣었어.` : `${josa(s.name, '을', '를')} 손에 들었어. 가방을 닫고 ${keyName('interact')}로 써 봐.`, 'ok');
       }

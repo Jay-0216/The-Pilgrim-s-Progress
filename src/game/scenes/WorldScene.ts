@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 import { createWorld, step } from '../../sim/core/step';
 import type { Command, Direction, WorldState } from '../../sim/core/types';
 import { GAME_CONTENT as CONTENT, TILED_MAPS } from '../../content';
+import { newlyOpened } from '../ui/codexView';
 import { BossHud } from '../combat/bossHud';
 import { runFixedSteps, TICK_MS } from '../loop';
 import { interpolateWorld } from '../interp';
@@ -48,7 +49,9 @@ const FOOT_OFFSET = 6;
 /** 지붕·나무 윗부분은 모든 캐릭터(깊이 = 타일 y) 위에 그린다 */
 const DEPTH = { ground: -20, deco: -10, overhead: 5_000, hud: 10_000 };
 /** 주인공(char_player·char_player_sit)은 종이 인형 레이어를 합성해 만든다(src/game/avatar/) */
-const CHARACTER_KEYS = Object.keys(CONTENT.npcs);
+/** NPC 그림 시트(여러 인물이 같은 그림을 나눠 쓴다: NpcDef.look) */
+const CHARACTER_KEYS = [...new Set(Object.values(CONTENT.npcs).map((n) => n.look ?? n.id))];
+const lookOf = (id: string) => CONTENT.npcs[id]?.look ?? id;
 
 /**
  * 게임 화면. 1단계(바탕 정리)라 빈 임시 맵에서 걷고, 전투·대화·가방·저장 틀만 살아 있다.
@@ -138,9 +141,10 @@ export class WorldScene extends Phaser.Scene {
 
     for (const def of Object.values(CONTENT.npcs)) {
       const sprite = this.add
-        .sprite(0, 0, `char_${def.id}`, 0)
+        .sprite(0, 0, `char_${lookOf(def.id)}`, 0)
         .setOrigin(0.5, FRAME.foot / FRAME.h)
         .setInteractive({ useHandCursor: true, pixelPerfect: true });
+      if (def.tint) sprite.setTint(parseInt(def.tint.slice(1), 16));
       sprite.on('pointerdown', () => this.clickNpc(def.id));
       const label = this.add
         .text(0, 0, def.name, { fontFamily: 'sans-serif', fontSize: '10px', color: '#fff', stroke: '#000', strokeThickness: 3 })
@@ -239,6 +243,7 @@ export class WorldScene extends Phaser.Scene {
   update(_time: number, delta: number): void {
     const held = this.readInput();
     const events: CombatEvent[] = [];
+    const before = this.world;
     // 히트스톱·슬로우는 시뮬에 넘기는 시간만 줄인다(시뮬은 결정적으로 그대로)
     const result = runFixedSteps(this.accumulator, this.feel.scale(delta), this.queued, held, (cmds) => {
       this.prevWorld = this.world;
@@ -247,6 +252,8 @@ export class WorldScene extends Phaser.Scene {
     });
     this.accumulator = result.acc;
     this.queued = result.queued;
+    // 도감에 새로 오른 항목 알림
+    for (const c of newlyOpened(before, this.world, CONTENT)) this.ui.toast(`도감에 올랐다: ${c.name}`);
     this.save?.observe(this.world);
     this.elapsedMs += delta;
     if (this.talking()) this.lastTalkMs = this.elapsedMs;
@@ -415,7 +422,7 @@ export class WorldScene extends Phaser.Scene {
     for (const [id, npcView] of Object.entries(this.npcs)) {
       const n = view.npcs[id]!;
       this.drawCharacter(npcView.sprite, n, undefined);
-      this.poses.apply(id, npcView.sprite, `char_${id}`, bodyPoseOf(this.world, id, CONTENT), n.dir, delta);
+      this.poses.apply(id, npcView.sprite, `char_${lookOf(id)}`, bodyPoseOf(this.world, id, CONTENT), n.dir, delta);
       npcView.label.setPosition(npcView.sprite.x, npcView.sprite.y - TAG_LIFT).setDepth(n.y);
       const here = n.map === this.shownMap;
       npcView.sprite.setVisible(here);
@@ -443,6 +450,6 @@ export class WorldScene extends Phaser.Scene {
     // 동작 프레임 입히기(전투 뷰가 건 동작): 쓰러짐·잠 자세가 우선
     if (heroPosed) this.motions.stop(PLAYER_ID);
     else this.motions.apply(PLAYER_ID, this.player, 'char_player_act', delta);
-    for (const [id, v] of Object.entries(this.npcs)) if (!bodyPoseOf(this.world, id)) this.motions.apply(id, v.sprite, `char_${id}_act`, delta);
+    for (const [id, v] of Object.entries(this.npcs)) if (!bodyPoseOf(this.world, id)) this.motions.apply(id, v.sprite, `char_${lookOf(id)}_act`, delta);
   }
 }

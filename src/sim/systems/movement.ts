@@ -36,7 +36,7 @@ function directionOf(dx: number, dy: number, prev: Direction): Direction {
 /**
  * 입력 벡터로 한 틱 이동. 축 분리 충돌(발 상자 기준), 대각선 속도 정규화.
  * 이미 막힌 곳에 끼어 있으면(맵이 바뀐 옛 저장 등) 빠져나올 수 있게 그 틱은 충돌을 보지 않는다.
- * run이면 RUN_SPEED_MULTIPLIER배로 간다.
+ * run이면 RUN_SPEED_MULTIPLIER배로 간다. speedMul은 지닌 물건 효과(짐).
  */
 export function movePlayer(
   player: Player,
@@ -45,10 +45,11 @@ export function movePlayer(
   map: TileMap,
   ticksPerSecond: number,
   run = false,
+  speedMul = 1,
 ): Player {
   const len = Math.hypot(dx, dy);
   if (len === 0) return { ...player, moving: false };
-  const stepLen = (PLAYER_SPEED_TILES_PER_SEC * (run ? RUN_SPEED_MULTIPLIER : 1)) / ticksPerSecond;
+  const stepLen = (PLAYER_SPEED_TILES_PER_SEC * (run ? RUN_SPEED_MULTIPLIER : 1) * speedMul) / ticksPerSecond;
   const vx = (dx / len) * stepLen;
   const vy = (dy / len) * stepLen;
   let { x, y } = player;

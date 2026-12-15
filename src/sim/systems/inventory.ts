@@ -1,6 +1,7 @@
 import type { GameContent, ItemCategory, ItemDef } from '../content/types';
 import type { Command, Inventory, ItemStack, WorldState } from '../core/types';
 import { applyFoodCommand, healFromBag } from './food';
+import { validateRelic } from './relics';
 
 /** 가방 칸 수(6열 x 4행) */
 export const BAG_CAPACITY = 24;
@@ -8,7 +9,7 @@ export const BAG_CAPACITY = 24;
 export const MAX_STACK = 99;
 /** 정렬 순서이자 유효한 분류 목록 */
 export const CATEGORY_ORDER: readonly ItemCategory[] = ['food', 'material', 'tool', 'key'];
-/** 새 월드의 시작 아이템. 콘텐츠에 없는 아이템은 빠진다. 천로역정 아이템(짐·두루마리 등)은 2단계에서 정한다 */
+/** 새 월드의 시작 아이템. 콘텐츠에 없는 아이템은 빠진다. 짐(burden)은 첫 컷신이 지운다(시스템 테스트엔 짐이 없게) */
 export const STARTING_ITEMS: readonly ItemStack[] = [{ id: 'bread', count: 3 }];
 
 /**
@@ -123,6 +124,8 @@ export function validateItems(defs: readonly ItemDef[]): string[] {
     if (!CATEGORY_ORDER.includes(d.category)) err(`분류 ${String(d.category)}는 ${CATEGORY_ORDER.join('·')} 중 하나`);
     if (d.category === 'food' && !(Number.isInteger(d.heal) && d.heal! > 0)) err('음식은 회복량(heal, 양의 정수)이 필요');
     if (d.category !== 'food' && d.heal !== undefined) err('회복량은 음식만 가진다');
+    if (d.relic) for (const m of validateRelic(d.relic)) err(m);
+    if (d.usable && d.category !== 'key') err('쓰기(usable)는 중요 물건만');
   }
   return errors;
 }

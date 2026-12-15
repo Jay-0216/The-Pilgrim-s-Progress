@@ -1,0 +1,13 @@
+/* 가방 "도감" 탭: 상태 탭과 같은 톤 */
+.cx { display: flex; flex-direction: column; gap: 0.8em; max-height: min(28em, 62vh); overflow: auto; padding-right: 0.2em; outline: none; }
+.cx:focus-visible { box-shadow: 0 0 0 0.12em #ffd98a66; border-radius: 0.6em; }
+.cx-head { display: flex; justify-content: space-between; align-items: baseline; padding: 0.5em 0.9em; border-radius: 0.6em; background: #ffd98a17; border: 0.1em solid #ffd98a66; }
+.cx-title { font-weight: 800; color: #ffd98a; }
+.cx-count { font-weight: 800; font-variant-numeric: tabular-nums; }
+.cx-group { display: flex; flex-direction: column; gap: 0.35em; }
+.cx-group-title { margin: 0; font-size: 0.8em; font-weight: 800; letter-spacing: 0.08em; opacity: 0.65; }
+.cx-item { padding: 0.45em 0.8em; border-radius: 0.6em; background: #ffffff0f; border: 0.1em solid #ffffff12; }
+.cx-item.is-locked { opacity: 0.45; }
+.cx-item.is-secret { border-color: #c9a8ff66; background: #c9a8ff14; }
+.cx-name { font-weight: 800; color: #ffe7b0; }
+.cx-text { font-size: 0.88em; line-height: 1.5; opacity: 0.85; word-break: keep-all; }

@@ -105,7 +105,7 @@ const monster = shape({
   hidden: optional(bool), diedDay: optional(num({ int: true, min: -1 })), decoys: optional(list(shape({ x: num(), y: num() }))),
   lure: optional(shape({ x: num(), y: num(), ticks: tickCount })),
 });
-/** 전투를 돕는 동료(src/sim/systems/finAssist.ts) */
+/** 전투를 돕는 동료(src/sim/systems/companionAssist.ts) */
 const assist = shape({
   active: bool, map: str, x: num(), y: num(), linger: num({ int: true }),
   cd: shape({ taunt: tickCount, poke: tickCount, food: tickCount }),

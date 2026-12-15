@@ -12,6 +12,9 @@ import items from './items.json';
 import avatar from './avatar.json';
 import story from './story.json';
 import companionsData from './companions.json';
+import codexData from './codex.json';
+import endingsData from './endings.json';
+import type { CodexEntry, EndingsContent } from '../sim/content/types';
 
 /** JSON은 문자열 타입이 넓게 추론되므로 단언한다. 형태는 tests/content.test.ts가 검증한다 */
 const npcs: NpcDef[] = [];
@@ -73,6 +76,7 @@ export const STORY: StoryContent = {
   stages: story.stages,
   events: Object.fromEntries(events.map((e) => [e.id, e])),
   speakers: story.speakers,
+  goals: (story as { goals?: Record<string, string> }).goals ?? {},
 };
 
 /** 게임이 실제로 쓰는 콘텐츠(월드 + 스토리 + 동료) */
@@ -80,6 +84,9 @@ export const GAME_CONTENT: GameContent = {
   ...CONTENT,
   story: STORY,
   companions: companionsData as unknown as CompanionsContent,
+  // 형태는 tests/progress.test.ts(validateCodex·validateEndings)가 검증한다
+  codex: codexData as unknown as Record<string, CodexEntry>,
+  endings: endingsData as unknown as EndingsContent,
 };
 
 /** 플레이어 시작 장소 */

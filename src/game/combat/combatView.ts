@@ -10,7 +10,7 @@ import { COMBO, COUNTER, DASH, ROLL } from '../../sim/systems/combatData';
 import { currentPattern } from '../../sim/systems/combatDamage';
 import { DEATH_TICKS } from '../../sim/systems/combatMonsters';
 import { maxHpFor, stepTicks } from '../../sim/systems/difficulty';
-import { FIN_ASSIST } from '../../sim/systems/finAssist';
+import { ASSIST } from '../../sim/systems/companionAssist';
 import type { Area, CombatEvent, Monster } from '../../sim/systems/combatTypes';
 import { nextFood } from '../../sim/systems/food';
 import { foodTexture } from './foodSlotView';
@@ -186,11 +186,11 @@ export class CombatView {
           break;
         }
         case 'assist': {
-          // 핀 보조(src/sim/systems/finAssist.ts). 말은 말풍선이 맡고 여기선 몸짓만
+          // 동료 보조(src/sim/systems/companionAssist.ts). 말은 말풍선이 맡고 여기선 몸짓만
           if (e.act === 'toss' && e.tx !== undefined && e.ty !== undefined) this.tossFood(e.x, e.y, e.tx, e.ty);
           else if (e.act === 'heal' && e.amount) this.popup(e.x, e.y - 1.4, `+${e.amount}`, '#8ff0a0');
           else if (e.act === 'taunt') this.popup(e.x, e.y - 1.5, '!', '#ffe27a', 16);
-          else if (e.act === 'flee') this.popup(e.x, e.y - 1.5, '후다닥!', '#bfe4ff');
+          else if (e.act === 'flee') this.popup(e.x, e.y - 1.5, '물러서!', '#bfe4ff');
           break;
         }
         case 'telegraph': {
@@ -206,12 +206,12 @@ export class CombatView {
     }
   }
 
-  /** 핀이 던진 주먹밥: (x, y) → (tx, ty) 포물선. 길이는 sim의 비행 틱(FIN_ASSIST.food.flight)과 맞춘다 */
+  /** 동료의 회복(생명나무 잎): (x, y) → (tx, ty) 포물선. 길이는 sim의 비행 틱(ASSIST.healFlight)과 맞춘다 */
   private tossFood(x: number, y: number, tx: number, ty: number): void {
-    const key = foodTexture('rice_ball');
+    const key = foodTexture('leaf');
     if (!this.scene.textures.exists(key)) return;
     const img = this.scene.add.image(x * TILE, y * TILE - 20, key).setDepth(DEPTH_FX + 1).setScale(0.8);
-    const life = (FIN_ASSIST.food.flight / 20) * 1000;
+    const life = (ASSIST.healFlight / 20) * 1000;
     this.fx.push({
       obj: img,
       age: 0,

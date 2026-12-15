@@ -5,11 +5,12 @@ import { findRoute } from '../systems/path';
 import { moveNpc } from '../systems/schedule';
 import { placeCenter } from '../systems/npc';
 import { TICKS_PER_SECOND } from '../systems/time';
-import { storyMatches } from './condition';
+import { codexFlag, storyMatches } from './condition';
 import { validateHeroName } from './heroName';
 import { CAMERA_PLAYER, type Cutscene, type CutsceneAction, type EventTrigger, type StoryEventDef, type StoryState } from './types';
 import { gainItems } from '../systems/inventory';
 import { despawn, spawnAt } from '../systems/encounter';
+import { say } from '../systems/interact';
 
 /** 컷신이 옮긴 NPC 표시. 컷신이 끝나면 집(home)으로 돌아간다(붙잡기 holds가 없으면) */
 export const CUTSCENE_PLACE = '@cutscene';
@@ -43,7 +44,8 @@ function setNpc(state: WorldState, id: string, patch: Partial<Npc>): WorldState 
 function triggerMatches(t: EventTrigger, state: WorldState, content: GameContent): boolean {
   return (
     storyMatches(t, state.story, content) &&
-    (t.lacksItem === undefined || !lacksNothing(state, t.lacksItem))
+    (t.lacksItem === undefined || !lacksNothing(state, t.lacksItem)) &&
+    (t.hasItem === undefined || lacksNothing(state, t.hasItem))
   );
 }
 
@@ -178,6 +180,8 @@ function applyInstant(state: WorldState, a: CutsceneAction, content: GameContent
       // 다 일어서면 필드를 지워 옛 저장과 같은 모양으로
       return setStory(state, { cutscene: Object.keys(poses).length > 0 ? { ...bare, poses } : bare });
     }
+    case 'codex':
+      return setStory(state, { flags: { ...state.story.flags, [codexFlag(a.id)]: true } });
     case 'choice':
       // 건너뛰기는 첫 대답으로(반응 대사는 생략). 이미 고른 뒤(반응 대사 중)면 효과를 또 주지 않는다
       return skipping ? (cs.picked === undefined ? pickOption(state, a, 0) : state) : null;
@@ -359,6 +363,21 @@ function talkTrigger(state: WorldState, c: Command, content: GameContent): World
   return startEvent(setNpc(state, c.npcId, { dir, moving: false }), event, c.playerId);
 }
 
+/** use_item 명령 중 컷신으로 바뀐 것(망원경·열쇠 같은 쓰는 물건). 물건이 가방에 있어야 한다 */
+function useTrigger(state: WorldState, c: Command, content: GameContent): WorldState | null {
+  if (c.type !== 'use_item' || state.story.cutscene || state.dialogues[c.playerId]) return null;
+  const def = content.items[c.itemId];
+  const p = state.players[c.playerId];
+  if (!def?.usable || !p || !(state.inventories[c.playerId]?.items.some((i) => i.id === c.itemId) ?? false)) return null;
+  const event = candidates(state, content, 'use').find((e) => {
+    if (e.trigger.item !== c.itemId) return false;
+    if (e.trigger.place === undefined) return true;
+    const at = content.places[e.trigger.place];
+    return !!at && at.map === p.map && Math.hypot(at.x + 0.5 - p.x, at.y + 0.5 - p.y) <= (e.trigger.radius ?? 1) + 0.5;
+  });
+  return event ? startEvent(state, event, c.playerId) : null;
+}
+
 export interface StoryTick {
   state: WorldState;
   /** 스토리가 처리하지 않은 명령(일반 대화·이동 등) */
@@ -379,9 +398,13 @@ export function storyStep(state: WorldState, commands: readonly Command[], conte
       s = applyCommand(s, c, content);
       continue;
     }
-    const talked = talkTrigger(s, c, content);
+    const talked = talkTrigger(s, c, content) ?? useTrigger(s, c, content);
     if (talked) s = talked;
-    else rest.push(c);
+    else {
+      // 쓰는 물건인데 지금 일어날 일이 없으면 혼잣말로 알린다
+      if (c.type === 'use_item' && content.items[c.itemId]?.usable && !s.story.cutscene && s.players[c.playerId]) s = say(s, c.playerId, '…지금은 쓸 곳이 없는 것 같아.');
+      rest.push(c);
+    }
   }
 
   if (!s.story.cutscene && Object.keys(s.dialogues).length === 0) s = autoTrigger(s, content);

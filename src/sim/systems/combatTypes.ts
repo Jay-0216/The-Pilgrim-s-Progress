@@ -179,11 +179,11 @@ export interface Monster {
   diedDay?: number;
   /** 분신 자리(진짜는 x·y). 분신을 베면 사라진다 */
   decoys?: { x: number; y: number }[];
-  /** 핀의 도발: 추적 중이면 패턴 대신 이 자리로 ticks 동안 걸어간다(src/sim/systems/finAssist.ts) */
+  /** 동료의 도발: 추적 중이면 패턴 대신 이 자리로 ticks 동안 걸어간다(src/sim/systems/companionAssist.ts) */
   lure?: { x: number; y: number; ticks: number };
 }
 
-/** 전투를 돕는 NPC(핀) 상태. src/sim/systems/finAssist.ts */
+/** 전투를 돕는 동료 상태. src/sim/systems/companionAssist.ts */
 export interface AssistState {
   /** 지금 싸움을 돕는 중(이동을 이 상태가 맡는다) */
   active: boolean;
@@ -217,7 +217,7 @@ export type CombatEvent =
   | { type: 'down'; playerId: string }
   /** lost: 기절로 잃은 음식(가방 칸별) */
   | { type: 'wake'; playerId: string; lost: ItemStack[] }
-  | { type: 'denied'; playerId: string; reason: 'locked' | 'cooldown' | 'no_food' | 'full_hp' | 'life_mode' }
+  | { type: 'denied'; playerId: string; reason: 'locked' | 'cooldown' | 'no_food' | 'full_hp' | 'life_mode' | 'burden' }
   /** 전투 모드가 바뀜. auto = 몬스터가 다가와 저절로/잠잠해져 저절로, 아니면 직접 누름 */
   /** quiet: 직접 꺼서 자동 켜짐을 잠시 멈춤 */
   | { type: 'stance'; playerId: string; on: boolean; auto: boolean; quiet?: boolean; den?: boolean }

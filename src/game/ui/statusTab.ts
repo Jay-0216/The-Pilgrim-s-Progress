@@ -71,10 +71,16 @@ export function createStatusTab(panel: HTMLElement): StatusTab {
       if (s.learned) el('span', 'st-skill-cd', r).style.setProperty('--cd', String(s.cooling));
     }
 
-    // ---- 먹은 음식 효과 ----
-    const buffs = card(grid, '먹은 음식 효과');
+    // ---- 지닌 물건 효과 ----
+    const buffs = card(grid, '지닌 물건 효과');
     if (v.buffs.length === 0) el('div', 'st-empty', buffs, '지금은 없어.');
     else for (const b of v.buffs) row(buffs, b.name, b.text);
+
+    // ---- 순례 기록(갈림길) ----
+    const rec = card(grid, '순례 기록');
+    row(rec, '도감', `${v.codex.open} / ${v.codex.total}`);
+    if (v.record.length === 0) el('div', 'st-empty', rec, '아직 갈림길에서 고른 일이 없어.');
+    else for (const r of v.record) el('div', 'st-sub', rec, `· ${r}`);
   };
 
   return {

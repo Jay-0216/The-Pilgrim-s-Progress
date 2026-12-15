@@ -29,6 +29,13 @@ export interface NpcDef {
   persona: string;
   /** 대표 색(대화창 초상화 테두리 등 UI 강조) */
   color: string;
+  /**
+   * 그림(public/assets/sprites/<look>.png, portraits/<look>.png). 우리의 마을 캐릭터 그림을 여럿이 나눠 쓴다.
+   * 없으면 id와 같은 이름의 그림
+   */
+  look?: string;
+  /** 그림에 곱할 색(#rrggbb). 같은 그림을 쓰는 인물끼리 구별한다 */
+  tint?: string;
   /** 평소 서 있는 장소(places의 이름). 스토리가 hold로 다른 곳에 붙잡아 둘 수 있다 */
   home: string;
   entries: { node: string; priority: number; when?: Condition }[];
@@ -115,6 +122,24 @@ export interface ItemDef {
   category: ItemCategory;
   /** food만: 썼을 때 회복량 */
   heal?: number;
+  /** 지니고 있으면 늘 붙는 효과(짐·갑옷 등). 여러 개면 곱한다(src/sim/systems/relics.ts) */
+  relic?: RelicEffect;
+  /** key만: 가방에서 "쓰기"가 되는 물건(망원경·약속의 열쇠). 쓰면 스토리 use 트리거가 돈다 */
+  usable?: boolean;
+}
+
+/** 지닌 물건의 효과. 없는 칸은 효과 없음 */
+export interface RelicEffect {
+  /** 걷기 속도 배율(짐 0.7) */
+  speed?: number;
+  /** 구르기(회피) 못 함 */
+  noRoll?: boolean;
+  /** 달리기 못 함 */
+  noRun?: boolean;
+  /** 받는 피해 배율(갑옷 0.6) */
+  damageTaken?: number;
+  /** 공격 피해 배율 */
+  attack?: number;
 }
 
 /** 반응 대사 묶음: 하나를 결정적 RNG로 고른다 */
@@ -154,4 +179,29 @@ export interface GameContent {
   avatar?: AvatarCatalog;
   /** 동료 목록(src/content/companions.json). 없으면 동료 없음 */
   companions?: CompanionsContent;
+  /** 수집 도감(src/content/codex.json). 없으면 도감 없음 */
+  codex?: Record<string, CodexEntry>;
+  /** 엔딩 에필로그 조각(src/content/endings.json). 없으면 기본 엔딩만 */
+  endings?: EndingsContent;
+}
+
+/** 도감 항목. 열리면 스토리 플래그 codex_<id>가 켜진다(저장은 플래그에 실려 간다) */
+export interface CodexEntry {
+  id: string;
+  name: string;
+  /** 인물 · 장소 · 물건 · 말씀 */
+  kind: 'person' | 'place' | 'thing' | 'word';
+  text: string;
+  /** 숨은 항목: 열기 전엔 이름도 가린다 */
+  hidden?: boolean;
+}
+
+/** 엔딩: 늘 같은 본 엔딩 + 갈림길 선택(플래그)에 따라 덧붙는 에필로그 조각 */
+export interface EndingsContent {
+  /** 조건이 맞는 조각을 순서대로 모은다 */
+  epilogue: { id: string; when: Condition; lines: string[] }[];
+  /** 갈림길 기록: 플래그 → 사람이 읽는 한 줄(상태 탭·엔딩의 "순례 기록") */
+  choices: Record<string, string>;
+  /** 모든 도감을 채우면 열리는 숨은 엔딩 이벤트 id(스토리 이벤트) */
+  hiddenEvent?: string;
 }

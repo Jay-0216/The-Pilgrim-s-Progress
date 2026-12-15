@@ -17,6 +17,16 @@ export function storyMatches(when: StoryCondition | undefined, story: StoryState
     (when.stageBefore === undefined || (now >= 0 && now < at(when.stageBefore))) &&
     (when.flag === undefined || story.flags[when.flag] === true) &&
     (when.noFlag === undefined || story.flags[when.noFlag] !== true) &&
-    (when.flags === undefined || when.flags.every((f) => story.flags[f] === true))
+    (when.flags === undefined || when.flags.every((f) => story.flags[f] === true)) &&
+    (when.codexAll === undefined || codexComplete(story, content) === when.codexAll)
   );
+}
+
+/** 도감 플래그 이름 */
+export const codexFlag = (id: string) => `codex_${id}`;
+
+/** 숨은 항목을 뺀 도감이 다 열렸는지(도감이 없으면 false) */
+export function codexComplete(story: StoryState, content: GameContent): boolean {
+  const entries = Object.values(content.codex ?? {}).filter((e) => !e.hidden);
+  return entries.length > 0 && entries.every((e) => story.flags[codexFlag(e.id)] === true);
 }

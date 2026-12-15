@@ -2,7 +2,7 @@ import type { GameContent } from '../content/types';
 import { BODY_POSES, CAMERA_MID, CAMERA_PLAYER, CINEMATICS, FX_NAMES, HERO_SPEAKER, MUSIC_KEYS, type CutsceneAction, type CutsceneActionType, type StoryCondition } from './types';
 
 const DIRS = ['down', 'left', 'right', 'up'];
-const TRIGGERS = ['auto', 'enter', 'talk', 'meet'];
+const TRIGGERS = ['auto', 'enter', 'talk', 'meet', 'use'];
 const SKILLS = ['dash', 'counter'];
 const MAX_MS = 60_000;
 /** 이 파일 밖(시스템 코드)에서 켜는 플래그. 지금은 없다 */
@@ -10,7 +10,7 @@ export const EXTERNAL_FLAGS: readonly string[] = [];
 
 type FieldKind =
   | 'npc' | 'place' | 'stage' | 'flag' | 'speaker' | 'text' | 'dir' | 'ms' | 'bool' | 'cinematic' | 'fadeTo'
-  | 'choiceBody' | 'item' | 'count' | 'skill' | 'monster' | 'tag' | 'event' | 'fx' | 'holdPlace' | 'focus' | 'label' | 'music' | 'who' | 'pose';
+  | 'choiceBody' | 'item' | 'count' | 'skill' | 'monster' | 'tag' | 'event' | 'fx' | 'holdPlace' | 'focus' | 'label' | 'music' | 'who' | 'pose' | 'codex';
 
 /** 액션별 허용 필드(필수는 !). 이 표가 곧 화이트리스트다 */
 const ACTION_FIELDS: Record<CutsceneActionType, Record<string, FieldKind>> = {
@@ -42,10 +42,11 @@ const ACTION_FIELDS: Record<CutsceneActionType, Record<string, FieldKind>> = {
   pose: { 'who!': 'who', 'pose!': 'pose' },
   camera: { 'to!': 'focus', 'ms!': 'ms' },
   choice: { 'question!': 'choiceBody', 'options!': 'choiceBody' },
+  codex: { 'id!': 'codex' },
 };
 
-const WHEN_FIELDS = ['stage', 'stageAtLeast', 'stageBefore', 'flag', 'noFlag', 'flags'];
-const TRIGGER_FIELDS = ['on', 'place', 'radius', 'npc', 'lacksItem', 'stage', 'stageAtLeast', 'stageBefore', 'flag', 'noFlag', 'flags'];
+const WHEN_FIELDS = ['stage', 'stageAtLeast', 'stageBefore', 'flag', 'noFlag', 'flags', 'codexAll'];
+const TRIGGER_FIELDS = ['on', 'place', 'radius', 'npc', 'item', 'lacksItem', 'hasItem', 'stage', 'stageAtLeast', 'stageBefore', 'flag', 'noFlag', 'flags', 'codexAll'];
 const EVENT_FIELDS = ['id', 'priority', 'trigger', 'actions', 'music'];
 
 /**
@@ -65,6 +66,7 @@ export function validateStory(content: GameContent): string[] {
   for (const e of Object.values(story.events))
     for (const a of e.actions) {
       if (a?.type === 'set_flag') setFlags.add(a.flag);
+      if (a?.type === 'codex') setFlags.add(`codex_${a.id}`);
       // 대답 고르기가 켜는 플래그
       if (a?.type === 'choice' && Array.isArray(a.options)) for (const o of a.options) if (typeof o?.flag === 'string') setFlags.add(o.flag);
     }
@@ -100,6 +102,9 @@ export function validateStory(content: GameContent): string[] {
       if (t.on === 'enter' && (!t.place || !content.places[t.place])) errors.push(`${at}: enter 트리거에 장소가 없음`);
       if (t.radius !== undefined && !(t.radius > 0 && t.radius <= 10)) errors.push(`${at}: radius는 0~10`);
       if (t.lacksItem !== undefined && !content.items[t.lacksItem]) errors.push(`${at}: 없는 아이템 ${t.lacksItem}`);
+      if (t.hasItem !== undefined && !content.items[t.hasItem]) errors.push(`${at}: 없는 아이템 ${t.hasItem}`);
+      if (t.on === 'use' && (!t.item || !content.items[t.item]?.usable)) errors.push(`${at}: use 트리거의 물건이 없거나 쓰는 물건(usable)이 아님`);
+      if (t.on === 'use' && t.place !== undefined && !content.places[t.place]) errors.push(`${at}: use 트리거 장소가 없음`);
       checkCondition(at, t);
     }
     if (!Array.isArray(e.actions) || e.actions.length === 0) errors.push(`${at}: 액션이 없음`);
@@ -223,6 +228,9 @@ function checkAction(at: string, a: CutsceneAction, content: GameContent, stages
         break;
       case 'music':
         if (typeof v !== 'string' || !(MUSIC_KEYS as readonly string[]).includes(v)) bad(`없는 음악 ${String(v)}`);
+        break;
+      case 'codex':
+        if (typeof v !== 'string' || !content.codex?.[v]) bad(`없는 도감 항목 ${String(v)}`);
         break;
     }
   }
