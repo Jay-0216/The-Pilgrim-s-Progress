@@ -199,7 +199,7 @@ function sinai() {
   };
 }
 
-/** 좁은 문: 들판을 가로질러 벽의 문까지. 북쪽 바알세불의 성에서 화살이 쏟아진다. 문 안쪽 길은 해석자의 집으로 */
+/** 좁은 문: 들판을 가로질러 벽의 문까지. 북쪽 바알세불의 성에서 화살이 쏟아진다. 문 안쪽 길 동쪽 끝이 해석자의 집 */
 function gate() {
   const c = canvas(44, 28, ',');
   c.border('#', 2);
@@ -223,7 +223,10 @@ function gate() {
       gate_west: [2, 13], respawn_gate: [4, 14], gate_field_entry: [16, 13], archer_1: [23, 4], archer_2: [26, 4], archer_3: [29, 4],
       gate_door: [33, 13], goodwill_spot: [36, 12], gate_inside: [36, 14], gate_east: [41, 13],
     },
-    warps: [[0, 13], [0, 14]].map(([x, y]) => ({ x, y, to: 'crossroads_east' })),
+    warps: [
+      ...[[0, 13], [0, 14]].map(([x, y]) => ({ x, y, to: 'crossroads_east' })),
+      ...[[43, 13], [43, 14]].map(([x, y]) => ({ x, y, to: 'interp_yard' })),
+    ],
     spawns: [
       { monster: 'gloom', x: 9, y: 11, after: 'gate' },
       { monster: 'gloom', x: 11, y: 16, after: 'gate' },

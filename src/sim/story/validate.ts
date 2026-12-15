@@ -90,6 +90,9 @@ export function validateStory(content: GameContent): string[] {
     }
   };
 
+  for (const [map, m] of Object.entries(content.maps))
+    for (const w of m.warps) if (w.need && !setFlags.has(w.need)) errors.push(`맵 ${map} 문 (${w.x},${w.y}): 켜지지 않는 플래그 ${w.need}`);
+
   for (const [key, e] of Object.entries(story.events)) {
     const at = `event ${key}`;
     if (e.id !== key) errors.push(`${at}: id가 키와 다름`);

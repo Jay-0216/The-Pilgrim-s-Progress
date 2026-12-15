@@ -79,5 +79,12 @@
     "description": "기쁨의 산 목자들이 빌려준 망원경. 높은 곳에서 들여다보면 먼 곳이 보인다.",
     "category": "key",
     "usable": true
+  },
+  {
+    "id": "water_jug",
+    "name": "물동이",
+    "description": "해석자의 집 먼지 방 구석에 있던 물동이. 뿌리면 쓸어도 쓸어도 일어나던 먼지가 가라앉는다.",
+    "category": "key",
+    "usable": true
   }
 ]

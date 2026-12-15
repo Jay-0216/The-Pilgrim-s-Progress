@@ -1,0 +1,908 @@
+[
+ {
+  "id": "interp_knock",
+  "trigger": {
+   "on": "enter",
+   "place": "interp_front",
+   "radius": 1.5,
+   "stage": "interpreter"
+  },
+  "actions": [
+   {
+    "type": "narrate",
+    "text": "길가에 큰 집이 있었다. 크리스천은 문을 몇 번이고 두드렸다."
+   },
+   {
+    "type": "say",
+    "speaker": "hero",
+    "text": "선의께서 이 집 주인이 좋은 것을 보여 주실 거라 하셨습니다."
+   },
+   {
+    "type": "fade",
+    "to": "black",
+    "ms": 400
+   },
+   {
+    "type": "player_warp",
+    "to": "r1_in",
+    "dir": "up"
+   },
+   {
+    "type": "fade",
+    "to": "clear",
+    "ms": 500
+   },
+   {
+    "type": "name_card",
+    "name": "해석자",
+    "title": "해석자의 집 주인",
+    "ms": 1600
+   },
+   {
+    "type": "codex",
+    "id": "interpreter"
+   },
+   {
+    "type": "codex",
+    "id": "interpreter_house"
+   },
+   {
+    "type": "say",
+    "speaker": "interpreter",
+    "text": "들어오시오. 그대에게 쓸모 있을 것들을 보여 주겠소. 방마다 뜻이 있으니 잘 보고, 알아낸 뒤에 다음 방으로 가시오."
+   },
+   {
+    "type": "say",
+    "speaker": "interpreter",
+    "text": "먼저 저 벽의 그림을 보시오."
+   },
+   {
+    "type": "camera",
+    "to": "interp_r1_spot",
+    "ms": 600
+   },
+   {
+    "type": "narrate",
+    "text": "아주 엄숙한 사람의 그림이었다. 눈은 하늘을 보고, 손에는 가장 좋은 책을 들고, 입술에는 진리의 법이 있었다. 세상은 그의 등 뒤에 있었다."
+   },
+   {
+    "type": "say",
+    "speaker": "interpreter",
+    "text": "이 사람만이 그대가 가는 곳까지 길을 안내할 수 있소. 길에서 그럴듯한 안내자를 만나거든 이 그림을 떠올리시오."
+   },
+   {
+    "type": "set_flag",
+    "flag": "interp_r1"
+   },
+   {
+    "type": "say",
+    "speaker": "interpreter",
+    "text": "동쪽 문으로 가시오. 다음 방이오."
+   }
+  ]
+ },
+ {
+  "id": "interp_dust",
+  "trigger": {
+   "on": "enter",
+   "place": "r2_in",
+   "radius": 1.5,
+   "stage": "interpreter"
+  },
+  "actions": [
+   {
+    "type": "npc_warp",
+    "npc": "interpreter",
+    "to": "interp_r2_spot",
+    "dir": "down"
+   },
+   {
+    "type": "hold",
+    "npc": "interpreter",
+    "place": "interp_r2_spot"
+   },
+   {
+    "type": "narrate",
+    "text": "한 번도 쓴 적 없는 듯 먼지가 수북한 큰 방이었다. 해석자가 한 사람을 불러 쓸게 했다."
+   },
+   {
+    "type": "fx",
+    "name": "shake",
+    "ms": 400
+   },
+   {
+    "type": "narrate",
+    "text": "비질을 하자 먼지가 구름처럼 일어나 방을 가득 채웠다!"
+   },
+   {
+    "type": "spawn",
+    "monster": "dust",
+    "place": "r2_dust_1",
+    "tag": "dust"
+   },
+   {
+    "type": "spawn",
+    "monster": "dust",
+    "place": "r2_dust_2",
+    "tag": "dust"
+   },
+   {
+    "type": "spawn",
+    "monster": "dust",
+    "place": "r2_dust_3",
+    "tag": "dust"
+   },
+   {
+    "type": "spawn",
+    "monster": "dust",
+    "place": "r2_dust_4",
+    "tag": "dust"
+   },
+   {
+    "type": "set_flag",
+    "flag": "dust_rose"
+   },
+   {
+    "type": "say",
+    "speaker": "hero",
+    "text": "(콜록) 숨이 막힙니다!"
+   },
+   {
+    "type": "say",
+    "speaker": "interpreter",
+    "text": "쓸면 쓸수록 더 일어나지요. 칼로 쳐도 먼지는 베이지 않소. 이 방 어딘가에 물동이가 있을 것이오. 찾아서 뿌리시오."
+   }
+  ]
+ },
+ {
+  "id": "interp_jug",
+  "trigger": {
+   "on": "enter",
+   "place": "jug_spot",
+   "radius": 1,
+   "stage": "interpreter",
+   "flag": "dust_rose"
+  },
+  "actions": [
+   {
+    "type": "narrate",
+    "text": "상자 뒤 구석에서 물이 가득한 물동이를 찾았다."
+   },
+   {
+    "type": "give_item",
+    "item": "water_jug",
+    "count": 1
+   },
+   {
+    "type": "say",
+    "speaker": "hero",
+    "text": "(가방에서 물동이를 꺼내 방 가운데에 뿌려 보자.)"
+   }
+  ]
+ },
+ {
+  "id": "interp_water",
+  "trigger": {
+   "on": "use",
+   "item": "water_jug",
+   "place": "r2_center",
+   "radius": 4,
+   "stage": "interpreter"
+  },
+  "actions": [
+   {
+    "type": "take_item",
+    "item": "water_jug",
+    "count": 1
+   },
+   {
+    "type": "narrate",
+    "text": "물을 뿌리자 먼지가 가라앉고, 방은 금세 깨끗해졌다."
+   },
+   {
+    "type": "despawn",
+    "tag": "dust"
+   },
+   {
+    "type": "say",
+    "speaker": "interpreter",
+    "text": "이 방은 복음의 은혜를 모르는 사람의 마음이오. 먼지는 원래의 죄, 처음 쓴 사람은 율법이오."
+   },
+   {
+    "type": "say",
+    "speaker": "interpreter",
+    "text": "율법은 죄를 깨끗하게 하지 못하고 오히려 일으켜 세우오. 물을 뿌린 것은 복음이오. 복음이 들어오면 죄가 가라앉고 마음이 깨끗해지지."
+   },
+   {
+    "type": "set_flag",
+    "flag": "interp_r2"
+   },
+   {
+    "type": "say",
+    "speaker": "interpreter",
+    "text": "동쪽 문으로."
+   }
+  ]
+ },
+ {
+  "id": "interp_passion",
+  "trigger": {
+   "on": "enter",
+   "place": "r3_in",
+   "radius": 1.5,
+   "stage": "interpreter"
+  },
+  "actions": [
+   {
+    "type": "npc_warp",
+    "npc": "interpreter",
+    "to": "interp_r3_spot",
+    "dir": "down"
+   },
+   {
+    "type": "hold",
+    "npc": "interpreter",
+    "place": "interp_r3_spot"
+   },
+   {
+    "type": "narrate",
+    "text": "작은 방에 두 아이가 각자 의자에 앉아 있었다. 형은 성급, 아우는 참음이었다."
+   },
+   {
+    "type": "say",
+    "speaker": "passion",
+    "text": "지금 줘! 좋은 건 지금 다 갖고 싶어!"
+   },
+   {
+    "type": "say",
+    "speaker": "patience",
+    "text": "나는 기다릴래. 내 몫은 내년 초에 받기로 했어."
+   },
+   {
+    "type": "narrate",
+    "text": "누군가 성급 앞에 보물 자루를 쏟아 주었다. 성급은 기뻐 날뛰며 참음을 비웃었다. 그러나 금세 다 써 버리고, 누더기만 남았다."
+   },
+   {
+    "type": "choice",
+    "question": "둘 중 누가 더 지혜로운가?",
+    "options": [
+     {
+      "text": "참음",
+      "flag": "r3_patience",
+      "reply": [
+       {
+        "speaker": "interpreter",
+        "text": "옳소. 성급은 이 세상 사람들이오. 좋은 것을 지금 다 가지려다 끝에는 누더기만 남지."
+       },
+       {
+        "speaker": "interpreter",
+        "text": "참음은 다가올 세상의 사람이오. 그의 좋은 것은 나중에 오지만, 결코 바래지 않소."
+       }
+      ]
+     },
+     {
+      "text": "성급",
+      "flag": "r3_passion",
+      "reply": [
+       {
+        "speaker": "interpreter",
+        "text": "보시오, 성급에게는 벌써 누더기만 남았소. 지금 다 가진 자의 끝이 저렇다오."
+       },
+       {
+        "speaker": "interpreter",
+        "text": "참음의 몫은 나중에 오지만 바래지 않소. 처음 것은 지나가고, 나중 것은 영원하지."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "set_flag",
+    "flag": "interp_r3"
+   },
+   {
+    "type": "say",
+    "speaker": "interpreter",
+    "text": "남쪽 문으로 가시오."
+   }
+  ]
+ },
+ {
+  "id": "interp_fire",
+  "trigger": {
+   "on": "enter",
+   "place": "r4_in",
+   "radius": 1.5,
+   "stage": "interpreter"
+  },
+  "actions": [
+   {
+    "type": "npc_warp",
+    "npc": "interpreter",
+    "to": "interp_r4_spot",
+    "dir": "down"
+   },
+   {
+    "type": "hold",
+    "npc": "interpreter",
+    "place": "interp_r4_spot"
+   },
+   {
+    "type": "narrate",
+    "text": "어두운 방. 벽 앞에 불이 타고 있었다. 한 사람이 쉬지 않고 물을 끼얹었지만, 불은 오히려 더 높이, 더 뜨겁게 타올랐다."
+   },
+   {
+    "type": "say",
+    "speaker": "hero",
+    "text": "어째서 꺼지지 않습니까?"
+   },
+   {
+    "type": "say",
+    "speaker": "interpreter",
+    "text": "직접 알아보시오. 벽 뒤로 돌아가 보면 알 것이오."
+   },
+   {
+    "type": "set_flag",
+    "flag": "fire_seen"
+   }
+  ]
+ },
+ {
+  "id": "interp_oil",
+  "trigger": {
+   "on": "enter",
+   "place": "oil_spot",
+   "radius": 1.5,
+   "stage": "interpreter",
+   "flag": "fire_seen"
+  },
+  "actions": [
+   {
+    "type": "narrate",
+    "text": "벽 뒤에 한 분이 서서, 손에 든 기름 그릇으로 몰래 불에 기름을 붓고 있었다."
+   },
+   {
+    "type": "codex",
+    "id": "word_fire"
+   },
+   {
+    "type": "say",
+    "speaker": "interpreter",
+    "text": "이 불은 마음속 은혜의 일이오. 물을 끼얹는 자는 마귀이고, 벽 뒤에서 기름을 붓는 분은 그리스도시오."
+   },
+   {
+    "type": "say",
+    "speaker": "interpreter",
+    "text": "그분이 은혜의 기름으로 일을 계속하시니, 마귀가 아무리 애써도 불은 꺼지지 않소. 벽 뒤에 계셔서 보이지 않을 뿐이오."
+   },
+   {
+    "type": "set_flag",
+    "flag": "interp_r4"
+   },
+   {
+    "type": "say",
+    "speaker": "interpreter",
+    "text": "서쪽 문이 열렸소."
+   }
+  ]
+ },
+ {
+  "id": "interp_palace",
+  "trigger": {
+   "on": "enter",
+   "place": "r5_in",
+   "radius": 2,
+   "stage": "interpreter"
+  },
+  "actions": [
+   {
+    "type": "npc_warp",
+    "npc": "interpreter",
+    "to": "interp_r5_spot",
+    "dir": "down"
+   },
+   {
+    "type": "hold",
+    "npc": "interpreter",
+    "place": "interp_r5_spot"
+   },
+   {
+    "type": "narrate",
+    "text": "웅장한 궁전 문 앞이었다. 지붕 위에는 금빛 옷을 입은 사람들이 거닐고, 문 앞에는 들어가고 싶어도 겁이 나서 서성이는 사람들이 많았다."
+   },
+   {
+    "type": "narrate",
+    "text": "문은 무장한 자들이 지키고 있었다. 다가오는 사람은 누구든 해치려 했다."
+   },
+   {
+    "type": "say",
+    "speaker": "valiant",
+    "text": "제 이름을 적어 주십시오! 저는 들어가겠습니다!"
+   },
+   {
+    "type": "say",
+    "speaker": "interpreter",
+    "text": "그대도 가 보시오. 짐을 진 채로라도, 저들을 뚫어야 들어갈 수 있소."
+   },
+   {
+    "type": "spawn",
+    "monster": "palace_guard",
+    "place": "r5_guard_1",
+    "tag": "palace_guards"
+   },
+   {
+    "type": "spawn",
+    "monster": "palace_guard",
+    "place": "r5_guard_2",
+    "tag": "palace_guards"
+   },
+   {
+    "type": "spawn",
+    "monster": "palace_guard",
+    "place": "r5_guard_3",
+    "tag": "palace_guards"
+   },
+   {
+    "type": "name_card",
+    "name": "문을 지키는 무장한 자들",
+    "title": "웅장한 궁전",
+    "ms": 1500
+   }
+  ]
+ },
+ {
+  "id": "interp_palace_won",
+  "trigger": {
+   "on": "auto",
+   "stage": "interpreter",
+   "flag": "cleared_palace_guards"
+  },
+  "actions": [
+   {
+    "type": "narrate",
+    "text": "무장한 자들이 물러났다. 궁전 지붕 위에서 노랫소리가 들려왔다."
+   },
+   {
+    "type": "say",
+    "speaker": "voice",
+    "text": "들어오라, 들어오라. 영원한 영광을 얻으리라."
+   },
+   {
+    "type": "heal"
+   },
+   {
+    "type": "say",
+    "speaker": "valiant",
+    "text": "들으셨소? 저 노래를 평생 잊지 못할 거요!"
+   },
+   {
+    "type": "say",
+    "speaker": "interpreter",
+    "text": "끝까지 싸우는 자가 들어가오. 서쪽 문으로 가시오. 마지막 방이오."
+   },
+   {
+    "type": "set_flag",
+    "flag": "interp_r5"
+   }
+  ]
+ },
+ {
+  "id": "interp_cage",
+  "trigger": {
+   "on": "enter",
+   "place": "r6_in",
+   "radius": 1.5,
+   "stage": "interpreter"
+  },
+  "actions": [
+   {
+    "type": "npc_warp",
+    "npc": "interpreter",
+    "to": "interp_r6_spot",
+    "dir": "down"
+   },
+   {
+    "type": "hold",
+    "npc": "interpreter",
+    "place": "interp_r6_spot"
+   },
+   {
+    "type": "narrate",
+    "text": "아주 어두운 방. 한 사람이 쇠창살 안에 앉아 땅만 보고 있었다. 깊이 탄식하고 있었다."
+   },
+   {
+    "type": "say",
+    "speaker": "hero",
+    "text": "당신은 누구십니까?"
+   },
+   {
+    "type": "say",
+    "speaker": "caged",
+    "text": "나는 지금의 내가 아니었소. 한때는 잘 믿고, 남들 보기에도 천성에 갈 사람이었소."
+   },
+   {
+    "type": "say",
+    "speaker": "caged",
+    "text": "그런데 깨어 있지 않고 정욕을 따랐소. 빛을 거슬렀지. 이제는 절망의 쇠창살에 갇혀 나갈 수 없소."
+   },
+   {
+    "type": "say",
+    "speaker": "hero",
+    "text": "회개할 수는 없습니까?"
+   },
+   {
+    "type": "say",
+    "speaker": "caged",
+    "text": "…없소. 소망이 없소."
+   },
+   {
+    "type": "say",
+    "speaker": "interpreter",
+    "text": "이 사람의 비참함을 기억하고, 늘 깨어 있으시오."
+   },
+   {
+    "type": "narrate",
+    "text": "방 한쪽에서 한 사람이 잠자리에서 일어나 떨며 옷을 입고 있었다."
+   },
+   {
+    "type": "say",
+    "speaker": "dreamer",
+    "text": "오늘 밤 꿈에 하늘이 새카매지고 천둥과 번개가 쳤소. 나팔 소리가 나고, 구름 위에 한 분이 앉아 계셨소."
+   },
+   {
+    "type": "say",
+    "speaker": "dreamer",
+    "text": "모두 일어나 심판을 받는데, 나는 준비가 되어 있지 않았소. 그래서 떨고 있소."
+   },
+   {
+    "type": "say",
+    "speaker": "interpreter",
+    "text": "이것들을 다 마음에 두었소?"
+   },
+   {
+    "type": "say",
+    "speaker": "hero",
+    "text": "네. 소망과 두려움을 함께 갖게 되었습니다."
+   },
+   {
+    "type": "say",
+    "speaker": "interpreter",
+    "text": "그 마음을 가시처럼 늘 품고 가시오. 위로자께서 늘 그대와 함께하시길. 서쪽 문으로 나가면 길이 이어지오."
+   },
+   {
+    "type": "set_flag",
+    "flag": "interp_r6"
+   },
+   {
+    "type": "set_stage",
+    "stage": "cross"
+   }
+  ]
+ },
+ {
+  "id": "cross_burden",
+  "trigger": {
+   "on": "enter",
+   "place": "cross_spot",
+   "radius": 2,
+   "stage": "cross"
+  },
+  "actions": [
+   {
+    "type": "music",
+    "key": "none"
+   },
+   {
+    "type": "narrate",
+    "text": "길 양옆에는 구원이라는 담이 서 있었다. 크리스천은 짐 때문에 힘겹게, 그러나 쉬지 않고 달려 작은 언덕에 이르렀다. 언덕 위에는 십자가가, 조금 아래에는 무덤이 있었다."
+   },
+   {
+    "type": "fx",
+    "name": "shake",
+    "ms": 500
+   },
+   {
+    "type": "take_item",
+    "item": "burden",
+    "count": 1
+   },
+   {
+    "type": "narrate",
+    "text": "십자가 앞에 이르는 순간, 어깨에서 짐이 풀려 등에서 떨어지더니 데굴데굴 굴러 내려가…"
+   },
+   {
+    "type": "camera",
+    "to": "sepulchre",
+    "ms": 900
+   },
+   {
+    "type": "narrate",
+    "text": "…무덤 입구로 굴러 들어가 다시는 보이지 않았다."
+   },
+   {
+    "type": "camera",
+    "to": "@player",
+    "ms": 600
+   },
+   {
+    "type": "codex",
+    "id": "cross"
+   },
+   {
+    "type": "say",
+    "speaker": "hero",
+    "text": "그분이 슬픔으로 내게 쉼을 주시고, 죽음으로 내게 생명을 주셨다!"
+   },
+   {
+    "type": "narrate",
+    "text": "크리스천은 놀라서 한참 십자가를 바라보았다. 눈물이 뺨을 타고 흘렀다."
+   },
+   {
+    "type": "music",
+    "key": "departure"
+   },
+   {
+    "type": "npc_warp",
+    "npc": "shining_1",
+    "to": "shining_1",
+    "dir": "down"
+   },
+   {
+    "type": "npc_warp",
+    "npc": "shining_2",
+    "to": "shining_2",
+    "dir": "down"
+   },
+   {
+    "type": "npc_warp",
+    "npc": "shining_3",
+    "to": "shining_3",
+    "dir": "down"
+   },
+   {
+    "type": "name_card",
+    "name": "빛나는 세 사람",
+    "title": "십자가 앞",
+    "ms": 1600
+   },
+   {
+    "type": "codex",
+    "id": "shining_ones"
+   },
+   {
+    "type": "say",
+    "speaker": "shining_1",
+    "text": "평안이 있기를! 네 죄가 사함을 받았다."
+   },
+   {
+    "type": "say",
+    "speaker": "shining_2",
+    "text": "누더기를 벗고 이 옷을 입으라."
+   },
+   {
+    "type": "narrate",
+    "text": "둘째 사람이 크리스천의 누더기를 벗기고 새 옷을 입혀 주었다."
+   },
+   {
+    "type": "heal"
+   },
+   {
+    "type": "say",
+    "speaker": "shining_3",
+    "text": "이 표를 이마에 받으라. 그리고 이 봉인된 두루마리를 받으라. 길을 가며 읽고, 천성 문에 이르거든 내보이라."
+   },
+   {
+    "type": "give_item",
+    "item": "scroll",
+    "count": 1
+   },
+   {
+    "type": "codex",
+    "id": "scroll"
+   },
+   {
+    "type": "fade",
+    "to": "black",
+    "ms": 400
+   },
+   {
+    "type": "npc_warp",
+    "npc": "shining_1",
+    "to": "shining_home_1"
+   },
+   {
+    "type": "npc_warp",
+    "npc": "shining_2",
+    "to": "shining_home_2"
+   },
+   {
+    "type": "npc_warp",
+    "npc": "shining_3",
+    "to": "shining_home_3"
+   },
+   {
+    "type": "fade",
+    "to": "clear",
+    "ms": 500
+   },
+   {
+    "type": "unlock_skill",
+    "skill": "dash"
+   },
+   {
+    "type": "narrate",
+    "text": "크리스천은 기뻐서 세 번 뛰어올랐다. 몸이 가벼워져 이제 달리고 구를 수 있다. 돌진(L)도 할 수 있게 되었다."
+   },
+   {
+    "type": "music",
+    "key": "auto"
+   },
+   {
+    "type": "set_stage",
+    "stage": "hill"
+   }
+  ]
+ },
+ {
+  "id": "sleepers",
+  "trigger": {
+   "on": "enter",
+   "place": "sleepers_meet",
+   "radius": 2.5,
+   "stage": "hill"
+  },
+  "actions": [
+   {
+    "type": "pose",
+    "who": "simple",
+    "pose": "sleep"
+   },
+   {
+    "type": "pose",
+    "who": "sloth",
+    "pose": "sleep"
+   },
+   {
+    "type": "pose",
+    "who": "presumption",
+    "pose": "sleep"
+   },
+   {
+    "type": "narrate",
+    "text": "언덕 아래 길가에 세 사람이 발에 족쇄를 찬 채 깊이 잠들어 있었다."
+   },
+   {
+    "type": "name_card",
+    "name": "단순·나태·교만",
+    "title": "언덕 아래 잠든 사람들",
+    "ms": 1600
+   },
+   {
+    "type": "codex",
+    "id": "sleepers"
+   },
+   {
+    "type": "say",
+    "speaker": "hero",
+    "text": "일어나시오! 우는 사자처럼 두루 다니는 자가 오면 당신들은 먹잇감이 됩니다. 족쇄를 풀도록 도와 드리리다."
+   },
+   {
+    "type": "say",
+    "speaker": "simple",
+    "text": "위험한 건 하나도 안 보이는데요."
+   },
+   {
+    "type": "say",
+    "speaker": "sloth",
+    "text": "조금만 더 자자."
+   },
+   {
+    "type": "say",
+    "speaker": "presumption",
+    "text": "통은 저마다 제 바닥으로 서야 하는 법이오. 내 일은 내가 알아서 하오."
+   },
+   {
+    "type": "narrate",
+    "text": "세 사람은 다시 누워 잠들었다. 크리스천은 마음이 무거웠다."
+   }
+  ]
+ },
+ {
+  "id": "formalist_meet",
+  "trigger": {
+   "on": "enter",
+   "place": "formalist_meet",
+   "radius": 2,
+   "stage": "hill",
+   "flag": "codex_sleepers"
+  },
+  "actions": [
+   {
+    "type": "fx",
+    "name": "shake",
+    "ms": 300
+   },
+   {
+    "type": "npc_warp",
+    "npc": "formalist",
+    "to": "formalist_drop",
+    "dir": "down"
+   },
+   {
+    "type": "npc_warp",
+    "npc": "hypocrisy",
+    "to": "hypocrisy_drop",
+    "dir": "down"
+   },
+   {
+    "type": "narrate",
+    "text": "그때 두 사람이 왼쪽 담을 넘어 길로 굴러 들어왔다."
+   },
+   {
+    "type": "name_card",
+    "name": "형식주의와 위선",
+    "title": "허영의 땅에서 온 사람들",
+    "ms": 1600
+   },
+   {
+    "type": "codex",
+    "id": "formalist"
+   },
+   {
+    "type": "say",
+    "speaker": "hero",
+    "text": "어디서 오셨습니까? 왜 길 첫머리의 문으로 들어오지 않았습니까?"
+   },
+   {
+    "type": "say",
+    "speaker": "formalist",
+    "text": "문까지 가기엔 너무 멀어서요. 우리 고장 사람들은 다 지름길로 담을 넘어온다오."
+   },
+   {
+    "type": "say",
+    "speaker": "hypocrisy",
+    "text": "천 년도 넘은 관습이오. 재판관에게 물어도 그렇다 할 거요. 길 위에 들어왔으면 그만 아니오?"
+   },
+   {
+    "type": "say",
+    "speaker": "hero",
+    "text": "나는 주인의 법대로 걸어왔고, 당신들은 마음대로 걸어왔습니다. 길 끝에서 도둑으로 여겨질까 걱정됩니다."
+   },
+   {
+    "type": "say",
+    "speaker": "formalist",
+    "text": "법이니 규례니 우리도 다 지키오. 다른 게 뭐요? 당신 옷이 좀 좋을 뿐이지."
+   },
+   {
+    "type": "say",
+    "speaker": "hero",
+    "text": "이 옷은 이 길의 주인께서 주신 것입니다. 이마의 표와 두루마리도요. 문으로 들어오지 않은 당신들에게는 없는 것입니다."
+   },
+   {
+    "type": "narrate",
+    "text": "두 사람은 대답 없이 서로 쳐다보며 웃었다."
+   },
+   {
+    "type": "npc_move",
+    "npc": "formalist",
+    "to": "formalist_wait"
+   },
+   {
+    "type": "npc_move",
+    "npc": "hypocrisy",
+    "to": "hypocrisy_wait",
+    "wait": true
+   },
+   {
+    "type": "hold",
+    "npc": "formalist",
+    "place": "formalist_wait"
+   },
+   {
+    "type": "hold",
+    "npc": "hypocrisy",
+    "place": "hypocrisy_wait"
+   }
+  ]
+ }
+]

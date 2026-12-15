@@ -41,7 +41,7 @@ describe('3단계 콘텐츠 검사', () => {
     expect(validateEndings(G)).toEqual([]);
   });
   it('여섯 지역 맵이 있고 인물은 모두 자기 자리에 선다', () => {
-    expect(Object.keys(GAME_MAPS)).toEqual(['city', 'plain', 'slough', 'crossroads', 'sinai', 'gate']);
+    expect(Object.keys(GAME_MAPS)).toEqual(expect.arrayContaining(['city', 'plain', 'slough', 'crossroads', 'sinai', 'gate']));
     for (const n of Object.values(G.npcs)) expect(G.places[n.home], n.id).toBeDefined();
   });
   it('모든 장소·스폰 자리는 맵 안의 걸을 수 있는 칸', () => {
@@ -78,11 +78,12 @@ describe('맵 연결', () => {
       const from = G.places[place]!;
       const r = reachable(map, from);
       for (const [name, p] of Object.entries(G.places)) if (p.map === map && !UNREACHABLE.has(name) && name !== 'goodwill_spot' && name !== 'gate_inside' && name !== 'gate_east') expect(r.has(`${p.x},${p.y}`), `${map}: ${name}`).toBe(true);
-      for (const w of G.maps[map]!.warps) expect(r.has(`${w.x},${w.y}`), `${map}: 문 (${w.x},${w.y})`).toBe(true);
+      for (const w of G.maps[map]!.warps) if (!(map === 'gate' && w.x === 43)) expect(r.has(`${w.x},${w.y}`), `${map}: 문 (${w.x},${w.y})`).toBe(true);
     }
-    // 좁은 문 안쪽은 벽 너머(선의가 끌어당긴다)
+    // 좁은 문 안쪽은 벽 너머(선의가 끌어당긴다). 안쪽 길 동쪽 끝이 해석자의 집으로 가는 문
     const inside = reachable('gate', G.places.gate_inside!);
     expect(inside.has(`${G.places.gate_east!.x},${G.places.gate_east!.y}`)).toBe(true);
+    expect(inside.has('43,13')).toBe(true);
     expect(inside.has(`${G.places.gate_west!.x},${G.places.gate_west!.y}`)).toBe(false);
   });
   it('늪은 숨은 샘이 막다른 길 끝에 있고, 디딤돌을 지나야 도움에게 닿는다', () => {

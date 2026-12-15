@@ -127,6 +127,8 @@ export interface TiledWarp {
   y: number;
   /** 도착 장소 이름 */
   to: string;
+  /** 잠긴 문: 켜져야 할 스토리 플래그 */
+  need?: string;
 }
 
 /** 'warps' 오브젝트 레이어(점, 속성 to = 도착 장소 이름) → 문 칸 목록. 레이어가 없으면 [] */
@@ -135,7 +137,13 @@ export function tiledWarps(map: TiledMap, layerName = 'warps'): TiledWarp[] {
   return (found?.objects ?? []).map((o) => {
     const to = o.properties?.find((p) => p.name === 'to')?.value;
     if (typeof to !== 'string' || !to) throw new Error(`Tiled: 문 ${o.name}에 to 속성이 없음`);
-    return { x: Math.floor(o.x / map.tilewidth), y: Math.floor(o.y / map.tileheight), to };
+    const need = o.properties?.find((p) => p.name === 'need')?.value;
+    return {
+      x: Math.floor(o.x / map.tilewidth),
+      y: Math.floor(o.y / map.tileheight),
+      to,
+      ...(typeof need === 'string' && need ? { need } : {}),
+    };
   });
 }
 

@@ -1,0 +1,391 @@
+[
+ {
+  "id": "interpreter",
+  "name": "해석자",
+  "persona": "해석자의 집 주인. 순례자에게 집 안의 방들을 하나씩 보여 주며 그 뜻을 풀어 준다. 차분하고 친절하다.",
+  "color": "#7fb0e0",
+  "look": "ondol",
+  "home": "interp_r1_spot",
+  "entries": [
+   {
+    "node": "after",
+    "priority": 1,
+    "when": {
+     "stageAtLeast": "cross"
+    }
+   },
+   {
+    "node": "idle",
+    "priority": 0
+   }
+  ],
+  "nodes": {
+   "idle": {
+    "lines": [
+     "보여 줄 것이 아직 많소. 다음 방으로 가시오."
+    ]
+   },
+   "after": {
+    "lines": [
+     "이 집에서 본 것을 늘 마음에 두시오. 길에서 쓸모가 있을 것이오."
+    ]
+   }
+  },
+  "tint": "#c8dcff"
+ },
+ {
+  "id": "passion",
+  "name": "성급",
+  "persona": "해석자의 집 셋째 방의 아이. 좋은 것을 지금 당장 다 가지려 한다.",
+  "color": "#e07060",
+  "look": "dandan",
+  "home": "passion_spot",
+  "entries": [
+   {
+    "node": "rags",
+    "priority": 1,
+    "when": {
+     "flag": "interp_r3"
+    }
+   },
+   {
+    "node": "idle",
+    "priority": 0
+   }
+  ],
+  "nodes": {
+   "idle": {
+    "lines": [
+     "지금 줘! 다 줘! 내일까지 기다리라고? 싫어!"
+    ]
+   },
+   "rags": {
+    "lines": [
+     "…다 써 버렸어. 남은 게 없어."
+    ]
+   }
+  },
+  "tint": "#ffa090"
+ },
+ {
+  "id": "patience",
+  "name": "참음",
+  "persona": "해석자의 집 셋째 방의 아이. 좋은 것을 기다릴 줄 안다.",
+  "color": "#70b070",
+  "look": "molly",
+  "home": "patience_spot",
+  "entries": [
+   {
+    "node": "idle",
+    "priority": 0
+   }
+  ],
+  "nodes": {
+   "idle": {
+    "lines": [
+     "나는 기다릴래. 내 몫은 나중에 와."
+    ]
+   }
+  },
+  "tint": "#b0e8b0"
+ },
+ {
+  "id": "quencher",
+  "name": "물 붓는 사람",
+  "persona": "불 방에서 벽 앞의 불에 쉬지 않고 물을 끼얹는 사람. 불을 끄려 하지만 불은 더 높이 탄다.",
+  "color": "#6070a0",
+  "look": "bau",
+  "home": "quencher_spot",
+  "entries": [
+   {
+    "node": "idle",
+    "priority": 0
+   }
+  ],
+  "nodes": {
+   "idle": {
+    "lines": [
+     "이상하다, 이만큼 부었는데 왜 안 꺼지지…",
+     "비켜! 물을 더 가져와야 해."
+    ]
+   }
+  },
+  "tint": "#707888"
+ },
+ {
+  "id": "oil_man",
+  "name": "기름 붓는 분",
+  "persona": "불 방 벽 뒤에서 몰래 불에 기름을 붓는 분. 말수가 적고 온화하다.",
+  "color": "#e0c060",
+  "look": "fin",
+  "home": "oil_man_spot",
+  "entries": [
+   {
+    "node": "idle",
+    "priority": 0
+   }
+  ],
+  "nodes": {
+   "idle": {
+    "lines": [
+     "(조용히 기름을 부으며 고개를 끄덕인다)"
+    ]
+   }
+  },
+  "tint": "#fff2c8"
+ },
+ {
+  "id": "valiant",
+  "name": "용감한 사람",
+  "persona": "궁전 문 앞에서 무장한 자들을 뚫고 들어가려는 사람. 이름을 적어 달라고 외친다.",
+  "color": "#d0a050",
+  "look": "bau",
+  "home": "valiant_spot",
+  "entries": [
+   {
+    "node": "in",
+    "priority": 1,
+    "when": {
+     "flag": "interp_r5"
+    }
+   },
+   {
+    "node": "idle",
+    "priority": 0
+   }
+  ],
+  "nodes": {
+   "idle": {
+    "lines": [
+     "제 이름을 적어 주십시오! 저는 들어갈 겁니다."
+    ]
+   },
+   "in": {
+    "lines": [
+     "들어오라는 소리를 들었소? 그 노래를 평생 잊지 못할 거요."
+    ]
+   }
+  },
+  "tint": "#e0b070"
+ },
+ {
+  "id": "caged",
+  "name": "쇠창살 안의 사람",
+  "persona": "해석자의 집 어두운 방, 쇠창살 안에 앉은 사람. 한때 믿음이 좋았으나 스스로 절망에 갇혔다.",
+  "color": "#7080a0",
+  "look": "dubu",
+  "home": "caged_spot",
+  "entries": [
+   {
+    "node": "idle",
+    "priority": 0
+   }
+  ],
+  "nodes": {
+   "idle": {
+    "lines": [
+     "나는 지금의 내가 아니었소. 이제는 나갈 수 없소."
+    ]
+   }
+  },
+  "tint": "#8090a8"
+ },
+ {
+  "id": "dreamer",
+  "name": "꿈꾼 사람",
+  "persona": "해석자의 집 마지막 방에서 막 잠에서 깨어 떨고 있는 사람. 심판의 꿈을 꾸었다.",
+  "color": "#c0b0a0",
+  "look": "ondol",
+  "home": "dreamer_spot",
+  "entries": [
+   {
+    "node": "idle",
+    "priority": 0
+   }
+  ],
+  "nodes": {
+   "idle": {
+    "lines": [
+     "아직도 손이 떨리오. 그 나팔 소리가 귀에 남아 있소."
+    ]
+   }
+  },
+  "tint": "#d8c8b8"
+ },
+ {
+  "id": "shining_1",
+  "name": "빛나는 이(첫째)",
+  "persona": "십자가 앞에서 크리스천에게 죄 사함을 알린 빛나는 이.",
+  "color": "#fff8d0",
+  "look": "fin",
+  "home": "shining_home_1",
+  "entries": [
+   {
+    "node": "idle",
+    "priority": 0
+   }
+  ],
+  "nodes": {
+   "idle": {
+    "lines": [
+     "평안이 있기를."
+    ]
+   }
+  },
+  "tint": "#ffffff"
+ },
+ {
+  "id": "shining_2",
+  "name": "빛나는 이(둘째)",
+  "persona": "크리스천의 누더기를 벗기고 새 옷을 입혀 준 빛나는 이.",
+  "color": "#fff8d0",
+  "look": "molly",
+  "home": "shining_home_2",
+  "entries": [
+   {
+    "node": "idle",
+    "priority": 0
+   }
+  ],
+  "nodes": {
+   "idle": {
+    "lines": [
+     "평안이 있기를."
+    ]
+   }
+  },
+  "tint": "#fffdf0"
+ },
+ {
+  "id": "shining_3",
+  "name": "빛나는 이(셋째)",
+  "persona": "크리스천의 이마에 표를 찍고 봉인된 두루마리를 준 빛나는 이.",
+  "color": "#fff8d0",
+  "look": "dubu",
+  "home": "shining_home_3",
+  "entries": [
+   {
+    "node": "idle",
+    "priority": 0
+   }
+  ],
+  "nodes": {
+   "idle": {
+    "lines": [
+     "평안이 있기를."
+    ]
+   }
+  },
+  "tint": "#f4faff"
+ },
+ {
+  "id": "simple",
+  "name": "단순",
+  "persona": "언덕 아래 족쇄를 찬 채 자는 사람. 위험을 보지 못한다.",
+  "color": "#b0a080",
+  "look": "bau",
+  "home": "simple_spot",
+  "entries": [
+   {
+    "node": "idle",
+    "priority": 0
+   }
+  ],
+  "nodes": {
+   "idle": {
+    "lines": [
+     "(코를 골며) 위험한 건… 안 보여…"
+    ]
+   }
+  },
+  "tint": "#c8b898"
+ },
+ {
+  "id": "sloth",
+  "name": "나태",
+  "persona": "언덕 아래 족쇄를 찬 채 자는 사람. 늘 조금만 더 자려 한다.",
+  "color": "#9090b0",
+  "look": "dandan",
+  "home": "sloth_spot",
+  "entries": [
+   {
+    "node": "idle",
+    "priority": 0
+   }
+  ],
+  "nodes": {
+   "idle": {
+    "lines": [
+     "(돌아누우며) 조금만… 더…"
+    ]
+   }
+  },
+  "tint": "#a8a8c8"
+ },
+ {
+  "id": "presumption",
+  "name": "교만",
+  "persona": "언덕 아래 족쇄를 찬 채 자는 사람. 남의 충고를 듣지 않는다.",
+  "color": "#d09090",
+  "look": "ondol",
+  "home": "presumption_spot",
+  "entries": [
+   {
+    "node": "idle",
+    "priority": 0
+   }
+  ],
+  "nodes": {
+   "idle": {
+    "lines": [
+     "(눈도 안 뜨고) 내 일은 내가 알아서 해."
+    ]
+   }
+  },
+  "tint": "#e8a8a8"
+ },
+ {
+  "id": "formalist",
+  "name": "형식주의",
+  "persona": "허영의 땅에서 온 사람. 좁은 문을 거치지 않고 담을 넘어 길에 들어왔다. 겉모양과 관습이면 충분하다고 여긴다.",
+  "color": "#a0b070",
+  "look": "bau",
+  "home": "formalist_home",
+  "entries": [
+   {
+    "node": "idle",
+    "priority": 0
+   }
+  ],
+  "nodes": {
+   "idle": {
+    "lines": [
+     "문으로 오든 담을 넘든, 길 위에 있으면 된 거 아니오?"
+    ]
+   }
+  },
+  "tint": "#b8c888"
+ },
+ {
+  "id": "hypocrisy",
+  "name": "위선",
+  "persona": "형식주의와 함께 담을 넘어온 사람. 남 보기에 좋은 것을 중히 여긴다.",
+  "color": "#b080a0",
+  "look": "dubu",
+  "home": "hypocrisy_home",
+  "entries": [
+   {
+    "node": "idle",
+    "priority": 0
+   }
+  ],
+  "nodes": {
+   "idle": {
+    "lines": [
+     "천 년 넘은 관습이오. 누가 뭐라 하겠소."
+    ]
+   }
+  },
+  "tint": "#d0a0c8"
+ }
+]

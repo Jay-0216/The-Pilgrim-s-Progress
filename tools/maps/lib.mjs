@@ -50,6 +50,8 @@ export const LEGEND = {
   B: { terrain: 'wall_brick' },
   N: { terrain: 'wall_navy' },
   L: { terrain: 'wall_log' },
+  C: { terrain: 'wall_cream' },
+  P: { terrain: 'wall_plank' },
   g: { terrain: 'floor_stone' },
   k: { terrain: 'floor_slate' },
   d: { terrain: 'floor_dirt' },
@@ -195,7 +197,12 @@ function toTiled(spec, g, places, warps, spawns) {
   });
   const group = (id, name, objects, extra = {}) => ({ id, name, type: 'objectgroup', draworder: 'topdown', x: 0, y: 0, opacity: 1, visible: true, objects, ...extra });
   const placeObjs = Object.entries(places).map(([name, [x, y]]) => point(name, 'place', x, y));
-  const warpObjs = warps.map((w, i) => point(`warp_${w.to}_${i}`, 'warp', w.x, w.y, [{ name: 'to', type: 'string', value: w.to }]));
+  const warpObjs = warps.map((w, i) =>
+    point(`warp_${w.to}_${i}`, 'warp', w.x, w.y, [
+      { name: 'to', type: 'string', value: w.to },
+      ...(w.need ? [{ name: 'need', type: 'string', value: w.need }] : []),
+    ]),
+  );
   const lookObjs = (spec.looks ?? []).map((o, i) => ({
     id: nextId++, name: `look_${spec.id}_${i}`, type: 'look', x: o.x * T, y: o.y * T, width: T, height: T, rotation: 0, visible: true,
     properties: [{ name: 'text', type: 'string', value: o.text }],

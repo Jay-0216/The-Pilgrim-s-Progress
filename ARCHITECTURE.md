@@ -29,7 +29,7 @@
 | `src/ai` | 로컬 AI(Ollama) 자유 대화: 프롬프트·입력 거르기·답 정리 |
 | `src/cinematic` | 컷신 부품(길게 눌러 건너뛰기, 화질 조절). 옛 오프닝 연출은 걷어냈고, 핵심 장면 컷신(2단계 이후)에서 다시 쓴다 |
 | `electron/` | 데스크탑 창·보안·로컬 AI 설치 도우미 |
-| `tools/` | `item-icons.mjs`(원작 물건 16px 아이콘), `assetManifest.mjs`(그림 해시 → `src/content/assetVersion.json`), `placeholder-map.mjs`(임시 맵), `maps/`(지역 맵 생성기: `lib.mjs` 글자 범례·자동 타일, `regions/ch*.mjs` 지역별 글자 그림, `build.mjs`) |
+| `tools/` | `item-icons.mjs`(원작 물건 16px 아이콘), `assetManifest.mjs`(그림 해시 → `src/content/assetVersion.json`), `placeholder-map.mjs`(임시 맵), `maps/`(지역 맵 생성기: `lib.mjs` 글자 범례·자동 타일, `regions/ch*.mjs` 지역별 글자 그림, `build.mjs`. 문에 `need`를 주면 그 스토리 플래그가 켜져야 열리는 잠긴 문) |
 
 ## 3. 흐름
 1. `src/game/main.ts` → 타이틀(`title/titleScreen.ts`): 이어하기 / 새로 시작 / 월드 선택 / 설정.

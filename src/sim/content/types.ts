@@ -59,6 +59,8 @@ export interface Warp {
   x: number;
   y: number;
   to: Place;
+  /** 잠긴 문: 이 스토리 플래그가 켜져야 지나간다(퍼즐 방). NPC 길찾기는 무시한다 */
+  need?: string;
 }
 
 /** 몬스터 스폰 지점(맵의 'spawns' 점 오브젝트, 속성 monster = 종류 id) */

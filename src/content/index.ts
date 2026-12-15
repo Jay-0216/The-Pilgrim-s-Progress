@@ -14,8 +14,12 @@ import sloughMap from './maps/slough.json';
 import crossroadsMap from './maps/crossroads.json';
 import sinaiMap from './maps/sinai.json';
 import gateMap from './maps/gate.json';
+import interpreterMap from './maps/interpreter.json';
+import crossMap from './maps/cross.json';
 import npcsCh1 from './npcs/ch1.json';
 import eventsCh1 from './events/ch1.json';
+import npcsCh2 from './npcs/ch2.json';
+import eventsCh2 from './events/ch2.json';
 import monsterDefs from './monsters.json';
 import items from './items.json';
 import avatar from './avatar.json';
@@ -45,10 +49,12 @@ export const GAME_MAPS: Record<string, TiledMap> = {
   crossroads: crossroadsMap as unknown as TiledMap,
   sinai: sinaiMap as unknown as TiledMap,
   gate: gateMap as unknown as TiledMap,
+  interpreter: interpreterMap as unknown as TiledMap,
+  cross: crossMap as unknown as TiledMap,
 };
 
 /** 지역 인물. 형태·참조는 tests/pilgrim.ch1.test.ts가 검증한다 */
-const gameNpcs = [...npcsCh1] as unknown as NpcDef[];
+const gameNpcs = [...npcsCh1, ...npcsCh2] as unknown as NpcDef[];
 
 /** 여러 Tiled 맵 → 시뮬 콘텐츠. 장소 이름은 전체에서 유일, 문 도착지는 장소 이름으로 찾는다 */
 export function buildContent(tiled: Record<string, TiledMap>, npcDefs: NpcDef[], monsterList: MonsterDef[] = [], itemList: ItemDef[] = [], texts?: InteractTexts): GameContent {
@@ -63,7 +69,7 @@ export function buildContent(tiled: Record<string, TiledMap>, npcDefs: NpcDef[],
     const warps = tiledWarps(t).map((w) => {
       const to = places[w.to];
       if (!to) throw new Error(`${map}: 문 도착 장소 ${w.to}가 없음`);
-      return { x: w.x, y: w.y, to };
+      return { x: w.x, y: w.y, to, ...(w.need ? { need: w.need } : {}) };
     });
     const spawns = tiledSpawns(t);
     const dens = tiledDens(t);
@@ -93,7 +99,7 @@ export const CONTENT: GameContent = {
 };
 
 /** 스토리 이벤트(지역별 파일). 형태·참조는 validateStory가 검증한다(tests/pilgrim.ch1.test.ts) */
-const events = [...eventsCh1] as unknown as StoryEventDef[];
+const events = [...eventsCh1, ...eventsCh2] as unknown as StoryEventDef[];
 export const STORY: StoryContent = {
   stages: story.stages,
   events: Object.fromEntries(events.map((e) => [e.id, e])),

@@ -45,9 +45,9 @@ export function createWorld(seed: number, content: GameContent, playerId = 'p1',
   return { ...world, npcs: spawnNpcs(content, npcHolds(world, content)) };
 }
 
-/** 문 칸에 들어서면 도착 칸 중심으로 옮긴다. 도착 칸은 문이 아니므로 되돌아가지 않는다 */
-function enterWarp(p: Player, warps: readonly Warp[]): Player {
-  const w = warps.find((v) => v.x === Math.floor(p.x) && v.y === Math.floor(p.y));
+/** 문 칸에 들어서면 도착 칸 중심으로 옮긴다. 도착 칸은 문이 아니므로 되돌아가지 않는다. 잠긴 문(need)은 플래그가 켜져야 열린다 */
+function enterWarp(p: Player, warps: readonly Warp[], flags: Readonly<Record<string, boolean>>): Player {
+  const w = warps.find((v) => v.x === Math.floor(p.x) && v.y === Math.floor(p.y) && (!v.need || flags[v.need]));
   return w ? { ...p, map: w.to.map, x: w.to.x + 0.5, y: w.to.y + 0.5 } : p;
 }
 
@@ -106,7 +106,7 @@ export function step(prev: WorldState, commands: readonly Command[], content: Ga
     return movePlayer(p, i.dx, i.dy, map.tiles, TICKS_PER_SECOND, run, relics.speed);
   });
   const fought = stepCombat({ ...ctl.state, paused, players: walked }, stood.commands, content, ctl.inputs);
-  const players = mapPlayers(fought.players, (p) => enterWarp(p, content.maps[p.map]?.warps ?? []));
+  const players = mapPlayers(fought.players, (p) => enterWarp(p, content.maps[p.map]?.warps ?? [], fought.story.flags));
 
   // 따라오는 동료는 집·붙잡기 대신 partyStep이 움직인다
   const party = new Set(following(fought, content));
