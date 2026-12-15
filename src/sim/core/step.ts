@@ -11,6 +11,7 @@ import { createStoryState, storyStep } from '../story/engine';
 import { canWalk, createCombat, stepCombat } from '../systems/combat';
 import { companionAssistStep } from '../systems/companionAssist';
 import { following, partyStep } from '../systems/party';
+import { drowseStep, drowseTalk } from '../systems/drowse';
 import { applyInventoryCommand, createInventory } from '../systems/inventory';
 import { relicsOf } from '../systems/relics';
 import { markCleared } from '../systems/encounter';
@@ -75,7 +76,7 @@ export function step(prev: WorldState, commands: readonly Command[], content: Ga
 
   if (frozen || Object.keys(talked.dialogues).length > 0) {
     return {
-      ...talked,
+      ...drowseTalk(story.state, talked, content),
       paused,
       players: mapPlayers(talked.players, (p) => ({ ...p, moving: false })),
       combat: { ...talked.combat, events: [] },
@@ -112,6 +113,6 @@ export function step(prev: WorldState, commands: readonly Command[], content: Ga
   const party = new Set(following(fought, content));
   const npcMoved = { ...fought, tick: talked.tick + 1, players, npcs: updateNpcs(fought.npcs, content, npcHolds(fought, content), (n) => !party.has(n.id)) };
   // 동료 전투 보조: NPC 이동 뒤에 자리를 덮어쓴다(src/sim/systems/companionAssist.ts)
-  const moved = companionAssistStep(partyStep(npcMoved, content), content);
+  const moved = drowseStep(companionAssistStep(partyStep(npcMoved, content), content), content, runs);
   return reactInteractions(ctl.state, markCleared(ctl.state, moved), content);
 }

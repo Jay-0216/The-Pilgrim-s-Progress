@@ -172,6 +172,7 @@ const SLICES = {
     cooldowns: record(num({ int: true })),
   }),
   party: optional(shape({ map: str, trail: list(shape({ x: coord, y: coord })) })),
+  drowse: optional(record(num({ min: 0 }))),
 } satisfies Record<Exclude<keyof WorldState, 'schemaVersion'>, Check>;
 
 const TOP_KEYS: readonly string[] = ['schemaVersion', ...Object.keys(SLICES)];

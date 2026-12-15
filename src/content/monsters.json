@@ -2020,5 +2020,440 @@
     ]
    }
   ]
+ },
+ {
+  "id": "mine_ghost",
+  "name": "은광의 망령",
+  "forced": true,
+  "look": {
+   "sheet": "shadow_bat",
+   "tint": 13158616,
+   "scale": 1.0
+  },
+  "maxHp": 22,
+  "radius": 0.35,
+  "speed": 2.4,
+  "aggroRange": 6,
+  "leashRange": 10,
+  "movement": "orbit",
+  "orbitRadius": 2.6,
+  "flying": true,
+  "hurtTicks": 6,
+  "weight": 0,
+  "phases": [
+   {
+    "hpBelow": 1,
+    "patterns": [
+     {
+      "id": "dive",
+      "minRange": 1.2,
+      "maxRange": 4.2,
+      "cooldown": 54,
+      "steps": [
+       {
+        "kind": "telegraph",
+        "ticks": 14,
+        "area": {
+         "shape": "line",
+         "length": 4.2,
+         "width": 0.8
+        },
+        "reaim": true
+       },
+       {
+        "kind": "attack",
+        "ticks": 8,
+        "move": 9,
+        "hitbox": {
+         "shape": "circle",
+         "forward": 0,
+         "radius": 0.4
+        },
+        "damage": 9,
+        "knockback": 0.6
+       },
+       {
+        "kind": "recover",
+        "ticks": 20
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "shade",
+  "name": "절망의 그림자",
+  "forced": true,
+  "look": {
+   "sheet": "shadow_blob",
+   "tint": 4212824
+  },
+  "maxHp": 34,
+  "radius": 0.4,
+  "speed": 1.3,
+  "aggroRange": 5.5,
+  "leashRange": 9,
+  "movement": "walk",
+  "hurtTicks": 8,
+  "weight": 0,
+  "phases": [
+   {
+    "hpBelow": 1,
+    "patterns": [
+     {
+      "id": "tackle",
+      "minRange": 0,
+      "maxRange": 2.2,
+      "cooldown": 34,
+      "steps": [
+       {
+        "kind": "telegraph",
+        "ticks": 14,
+        "area": {
+         "shape": "line",
+         "length": 2.3,
+         "width": 0.9
+        },
+        "reaim": true
+       },
+       {
+        "kind": "attack",
+        "ticks": 6,
+        "move": 7,
+        "hitbox": {
+         "shape": "circle",
+         "forward": 0,
+         "radius": 0.45
+        },
+        "damage": 10,
+        "knockback": 0.8
+       },
+       {
+        "kind": "recover",
+        "ticks": 24
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "thief",
+  "name": "길가의 강도",
+  "forced": true,
+  "look": {
+   "sheet": "scarecrow",
+   "tint": 6969928
+  },
+  "maxHp": 30,
+  "radius": 0.42,
+  "speed": 1.6,
+  "aggroRange": 6,
+  "leashRange": 12,
+  "movement": "walk",
+  "hurtTicks": 7,
+  "weight": 0.4,
+  "phases": [
+   {
+    "hpBelow": 1,
+    "patterns": [
+     {
+      "id": "club",
+      "minRange": 0,
+      "maxRange": 1.9,
+      "cooldown": 40,
+      "steps": [
+       {
+        "kind": "telegraph",
+        "ticks": 16,
+        "area": {
+         "shape": "cone",
+         "radius": 1.8,
+         "angle": 100
+        },
+        "reaim": true
+       },
+       {
+        "kind": "attack",
+        "ticks": 4,
+        "move": 2,
+        "hitbox": {
+         "shape": "cone",
+         "radius": 1.7,
+         "angle": 100
+        },
+        "damage": 9,
+        "knockback": 0.7
+       },
+       {
+        "kind": "recover",
+        "ticks": 24
+       }
+      ]
+     },
+     {
+      "id": "lunge",
+      "minRange": 2,
+      "maxRange": 4,
+      "cooldown": 70,
+      "steps": [
+       {
+        "kind": "telegraph",
+        "ticks": 16,
+        "area": {
+         "shape": "line",
+         "length": 3.6,
+         "width": 0.8
+        },
+        "reaim": true
+       },
+       {
+        "kind": "attack",
+        "ticks": 6,
+        "move": 7,
+        "hitbox": {
+         "shape": "circle",
+         "forward": 0,
+         "radius": 0.45
+        },
+        "damage": 9,
+        "knockback": 0.8
+       },
+       {
+        "kind": "recover",
+        "ticks": 24
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "giant_despair",
+  "name": "거인 절망",
+  "boss": true,
+  "forced": true,
+  "look": {
+   "sheet": "scarecrow",
+   "tint": 5922928,
+   "scale": 2.2
+  },
+  "maxHp": 340,
+  "radius": 0.75,
+  "speed": 1.5,
+  "aggroRange": 10,
+  "leashRange": 20,
+  "movement": "walk",
+  "hurtTicks": 3,
+  "weight": 0.95,
+  "phases": [
+   {
+    "hpBelow": 1,
+    "patterns": [
+     {
+      "id": "club",
+      "minRange": 0,
+      "maxRange": 2.4,
+      "cooldown": 44,
+      "weight": 2,
+      "steps": [
+       {
+        "kind": "telegraph",
+        "ticks": 16,
+        "area": {
+         "shape": "cone",
+         "radius": 2.4,
+         "angle": 110
+        },
+        "reaim": true
+       },
+       {
+        "kind": "attack",
+        "ticks": 5,
+        "move": 2,
+        "hitbox": {
+         "shape": "cone",
+         "radius": 2.3,
+         "angle": 110
+        },
+        "damage": 14,
+        "knockback": 0.9
+       },
+       {
+        "kind": "recover",
+        "ticks": 26
+       }
+      ]
+     },
+     {
+      "id": "stomp",
+      "minRange": 0,
+      "maxRange": 3,
+      "cooldown": 90,
+      "steps": [
+       {
+        "kind": "telegraph",
+        "ticks": 22,
+        "area": {
+         "shape": "circle",
+         "forward": 0,
+         "radius": 2.6
+        },
+        "reaim": true
+       },
+       {
+        "kind": "attack",
+        "ticks": 4,
+        "hitbox": {
+         "shape": "circle",
+         "forward": 0,
+         "radius": 2.6
+        },
+        "damage": 12,
+        "knockback": 1.1
+       },
+       {
+        "kind": "recover",
+        "ticks": 30
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "hpBelow": 0.5,
+    "speedMul": 1.15,
+    "patterns": [
+     {
+      "id": "club",
+      "minRange": 0,
+      "maxRange": 2.4,
+      "cooldown": 40,
+      "weight": 2,
+      "steps": [
+       {
+        "kind": "telegraph",
+        "ticks": 14,
+        "area": {
+         "shape": "cone",
+         "radius": 2.4,
+         "angle": 110
+        },
+        "reaim": true
+       },
+       {
+        "kind": "attack",
+        "ticks": 5,
+        "move": 2,
+        "hitbox": {
+         "shape": "cone",
+         "radius": 2.3,
+         "angle": 110
+        },
+        "damage": 14,
+        "knockback": 0.9
+       },
+       {
+        "kind": "telegraph",
+        "ticks": 12,
+        "area": {
+         "shape": "cone",
+         "radius": 2.4,
+         "angle": 110
+        },
+        "reaim": true
+       },
+       {
+        "kind": "attack",
+        "ticks": 5,
+        "move": 2,
+        "hitbox": {
+         "shape": "cone",
+         "radius": 2.3,
+         "angle": 110
+        },
+        "damage": 14,
+        "knockback": 0.9
+       },
+       {
+        "kind": "recover",
+        "ticks": 28
+       }
+      ]
+     },
+     {
+      "id": "stomp",
+      "minRange": 0,
+      "maxRange": 3,
+      "cooldown": 80,
+      "steps": [
+       {
+        "kind": "telegraph",
+        "ticks": 20,
+        "area": {
+         "shape": "circle",
+         "forward": 0,
+         "radius": 2.6
+        },
+        "reaim": true
+       },
+       {
+        "kind": "attack",
+        "ticks": 4,
+        "hitbox": {
+         "shape": "circle",
+         "forward": 0,
+         "radius": 2.6
+        },
+        "damage": 12,
+        "knockback": 1.1
+       },
+       {
+        "kind": "recover",
+        "ticks": 30
+       }
+      ]
+     },
+     {
+      "id": "charge",
+      "minRange": 3,
+      "maxRange": 8,
+      "cooldown": 70,
+      "steps": [
+       {
+        "kind": "telegraph",
+        "ticks": 16,
+        "area": {
+         "shape": "line",
+         "length": 6,
+         "width": 1.2
+        },
+        "reaim": true
+       },
+       {
+        "kind": "attack",
+        "ticks": 9,
+        "move": 11,
+        "hitbox": {
+         "shape": "circle",
+         "forward": 0,
+         "radius": 0.7
+        },
+        "damage": 15,
+        "knockback": 1.1
+       },
+       {
+        "kind": "recover",
+        "ticks": 26
+       }
+      ]
+     }
+    ]
+   }
+  ]
  }
 ]

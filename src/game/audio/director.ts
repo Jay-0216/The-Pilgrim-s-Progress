@@ -3,7 +3,7 @@ import type { GameContent } from '../../sim/content/types';
 import type { WorldState } from '../../sim/core/types';
 
 /** 바깥 맵(나머지는 실내). 지역 맵이 생기면 여기에 더한다 */
-export const OUTDOOR_MAPS: ReadonlySet<string> = new Set(['placeholder', 'city', 'plain', 'slough', 'crossroads', 'sinai', 'gate', 'cross', 'hill', 'palace', 'humiliation', 'shadow', 'fair']);
+export const OUTDOOR_MAPS: ReadonlySet<string> = new Set(['placeholder', 'city', 'plain', 'slough', 'crossroads', 'sinai', 'gate', 'cross', 'hill', 'palace', 'humiliation', 'shadow', 'fair', 'lucre', 'castle', 'delectable', 'conceit', 'enchanted', 'beulah']);
 /** 🔶 지역 맵 → 곡(우리의 마을 곡을 분위기대로 나눠 쓴다. 천로역정 곡은 나중에) */
 export const MAP_MUSIC: Readonly<Record<string, string>> = {
   city: 'village_day',
@@ -18,6 +18,13 @@ export const MAP_MUSIC: Readonly<Record<string, string>> = {
   palace: 'beach',
   humiliation: 'forest_edge',
   shadow: 'village_night',
+  lucre: 'forest_edge',
+  mine: 'raid',
+  castle: 'raid',
+  delectable: 'beach',
+  conceit: 'forest_edge',
+  enchanted: 'village_night',
+  beulah: 'departure',
   fair: 'festival',
 };
 /** 시간 흐름이 없어 늘 낮 정오로 본다(밤 장면은 컷신 음악으로) */

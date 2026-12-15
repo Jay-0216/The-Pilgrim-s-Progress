@@ -38,6 +38,7 @@ import { ACT_CELL } from '../motion';
 import { ActionMotions, motionsOf } from '../actionMotion';
 import { bodyPoseOf } from '../../sim/systems/bodyPose';
 import { Darkness } from '../darkness';
+import { DrowseHud } from '../ui/drowseHud';
 
 export const PLAYER_ID = 'p1';
 const DIR_ROW: Record<Direction, number> = { down: 0, left: 1, right: 2, up: 3 };
@@ -90,6 +91,7 @@ export class WorldScene extends Phaser.Scene {
   private combat!: CombatView;
   private combatHud!: CombatHud;
   private bossHud!: BossHud;
+  private drowseHud!: DrowseHud;
   private feel!: TimeFeel;
   private engaged = false;
   private aim!: AimView;
@@ -230,6 +232,7 @@ export class WorldScene extends Phaser.Scene {
     this.combat.look = (m, w) => this.stage?.monsterLook(m, w) ?? null;
     this.combatHud = new CombatHud(this, DEPTH.hud);
     this.bossHud = new BossHud(this, CONTENT, DEPTH.hud, reducedMotion);
+    this.drowseHud = new DrowseHud(this, CONTENT, DEPTH.hud);
     this.feel = new TimeFeel({ reducedMotion, playerId: PLAYER_ID, motion: () => getSettings() });
     // Space: 대화·컷신·창에선 넘기기·확인, 그 밖(이동·전투)엔 구르기. 대사를 넘기다 끝난 직후 0.4초는 구르지 않는다
     this.unbindKeys.push(bindCombatKeys((a) => this.pressCombat(a), { spaceRoll: () => !this.blocked() && this.elapsedMs - this.lastTalkMs > 400 }));
@@ -423,6 +426,7 @@ export class WorldScene extends Phaser.Scene {
     this.aim.update(hudOn && !this.blocked() && me.map === this.shownMap, pv.x * TILE, pv.y * TILE, delta);
     this.combatHud.update(this.world.combat.players[PLAYER_ID], { itemId: quick?.id ?? null, count: quick?.count ?? 0 }, hudOn, this.cameras.main.width, this.cameras.main.height, delta);
     this.bossHud.update(this.world, this.shownMap, this.world.story.cutscene !== null, this.cameras.main.width, this.cameras.main.height, delta);
+    this.drowseHud.update(this.world, PLAYER_ID, this.world.story.cutscene !== null, this.cameras.main.width, delta);
     for (const [id, npcView] of Object.entries(this.npcs)) {
       const n = view.npcs[id]!;
       this.drawCharacter(npcView.sprite, n, undefined);

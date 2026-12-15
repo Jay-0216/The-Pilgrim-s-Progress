@@ -1,0 +1,2165 @@
+[
+ {
+  "id": "byends_meet",
+  "trigger": {
+   "on": "enter",
+   "place": "byends_meet",
+   "radius": 2.5,
+   "stage": "byends"
+  },
+  "actions": [
+   {
+    "type": "hold",
+    "npc": "byends",
+    "place": "byends_spot"
+   },
+   {
+    "type": "name_card",
+    "name": "사심",
+    "title": "'좋은 말' 마을에서 온 신사",
+    "ms": 1600
+   },
+   {
+    "type": "codex",
+    "id": "byends"
+   },
+   {
+    "type": "say",
+    "speaker": "byends",
+    "text": "어디까지 가시오? 나도 천성으로 가오. 같이 가도 좋소."
+   },
+   {
+    "type": "say",
+    "speaker": "hero",
+    "text": "함께 가려면 날씨가 좋든 궂든, 신앙이 누더기를 입었든 은 신발을 신었든 함께 걸어야 합니다."
+   },
+   {
+    "type": "say",
+    "speaker": "byends",
+    "text": "그건 곤란하오. 나는 신앙이 칭찬받을 때, 햇빛 아래 은 신발을 신고 걸을 때만 함께 걷소. 그게 내 원칙이오."
+   },
+   {
+    "type": "say",
+    "speaker": "byends",
+    "text": "내 친구들, 세상 붙잡기 씨와 돈사랑 씨, 다 구원 씨가 저 뒤에서 오고 있소. 우리끼리 가겠소."
+   },
+   {
+    "type": "release",
+    "npc": "byends"
+   },
+   {
+    "type": "npc_warp",
+    "npc": "byends",
+    "to": "byends_home",
+    "dir": "down"
+   },
+   {
+    "type": "narrate",
+    "text": "사심은 뒤처져 친구들과 어울렸다. 두 순례자는 안일이라는 들판을 지나갔다. 금방 지나갈 만큼 좁은 들이었다."
+   },
+   {
+    "type": "set_stage",
+    "stage": "lucre"
+   }
+  ]
+ },
+ {
+  "id": "demas",
+  "trigger": {
+   "on": "enter",
+   "place": "demas_meet",
+   "radius": 2.5,
+   "stage": "lucre"
+  },
+  "actions": [
+   {
+    "type": "hold",
+    "npc": "demas",
+    "place": "demas_spot"
+   },
+   {
+    "type": "name_card",
+    "name": "데마",
+    "title": "이득의 언덕 은광",
+    "ms": 1600
+   },
+   {
+    "type": "codex",
+    "id": "demas"
+   },
+   {
+    "type": "say",
+    "speaker": "demas",
+    "text": "어이, 거기! 이리 와 보시오. 볼 게 있소."
+   },
+   {
+    "type": "say",
+    "speaker": "hero",
+    "text": "길을 벗어나면서까지 볼 게 뭐가 있소?"
+   },
+   {
+    "type": "say",
+    "speaker": "demas",
+    "text": "은광이오. 조금만 파도 은이 나오지. 들어와서 한몫 챙기시오."
+   },
+   {
+    "type": "say",
+    "speaker": "hopeful",
+    "text": "가 봐요, 형제여. 잠깐 보기만 해요."
+   },
+   {
+    "type": "say",
+    "speaker": "hero",
+    "text": "아니오. 나는 그곳 이야기를 들었소. 많은 사람이 들어갔다가 죽었소. 그 보물은 찾는 사람을 덫에 걸리게 하오."
+   },
+   {
+    "type": "choice",
+    "question": "은광에 들어가 볼까?",
+    "options": [
+     {
+      "text": "그냥 지나간다",
+      "flag": "refused_mine",
+      "reply": [
+       {
+        "speaker": "hero",
+        "text": "데마, 당신은 주의 바른 길을 막는 자요. 우리는 가겠소."
+       },
+       {
+        "speaker": "demas",
+        "text": "(어깨를 으쓱한다)"
+       }
+      ]
+     },
+     {
+      "text": "…조금만 들여다보자",
+      "flag": "silver_mine",
+      "reply": [
+       {
+        "speaker": "hopeful",
+        "text": "형제여, 조심해요!"
+       },
+       {
+        "speaker": "hero",
+        "text": "(언덕 가장자리로 다가간다) 반짝이는 게…"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "release",
+    "npc": "demas"
+   },
+   {
+    "type": "codex",
+    "id": "silver_mine"
+   }
+  ]
+ },
+ {
+  "id": "mine_pass",
+  "trigger": {
+   "on": "auto",
+   "stage": "lucre",
+   "flag": "refused_mine"
+  },
+  "actions": [
+   {
+    "type": "narrate",
+    "text": "뒤에서 사심과 친구들이 왔다. 데마가 한 번 부르자 그들은 곧장 은광으로 내려갔다. 그 뒤로 그들을 본 사람은 아무도 없다."
+   },
+   {
+    "type": "say",
+    "speaker": "hopeful",
+    "text": "형제 말이 옳았어요. 저도 한 발짝만 더 갔으면 큰일 날 뻔했어요."
+   },
+   {
+    "type": "set_stage",
+    "stage": "stile"
+   }
+  ]
+ },
+ {
+  "id": "mine_fall",
+  "trigger": {
+   "on": "auto",
+   "stage": "lucre",
+   "flag": "silver_mine"
+  },
+  "actions": [
+   {
+    "type": "fx",
+    "name": "shake",
+    "ms": 600
+   },
+   {
+    "type": "fade",
+    "to": "black",
+    "ms": 400
+   },
+   {
+    "type": "set_flag",
+    "flag": "companion_hopeful",
+    "value": false
+   },
+   {
+    "type": "player_warp",
+    "to": "mine_in",
+    "dir": "right"
+   },
+   {
+    "type": "npc_warp",
+    "npc": "hopeful",
+    "to": "mine_mouth",
+    "dir": "down"
+   },
+   {
+    "type": "hold",
+    "npc": "hopeful",
+    "place": "mine_mouth"
+   },
+   {
+    "type": "fade",
+    "to": "clear",
+    "ms": 500
+   },
+   {
+    "type": "music",
+    "key": "battle"
+   },
+   {
+    "type": "narrate",
+    "text": "가장자리 흙이 무너졌다. 크리스천은 은광 구덩이로 미끄러져 떨어졌다. 어둠 속에서 은을 찾다 죽은 이들의 망령이 떠돌았다."
+   },
+   {
+    "type": "say",
+    "speaker": "hopeful",
+    "text": "(위에서) 형제여! 버텨요! 거기서 올라와요!"
+   },
+   {
+    "type": "spawn",
+    "monster": "mine_ghost",
+    "place": "ghost_1",
+    "tag": "mine_ghosts"
+   },
+   {
+    "type": "spawn",
+    "monster": "mine_ghost",
+    "place": "ghost_2",
+    "tag": "mine_ghosts"
+   },
+   {
+    "type": "spawn",
+    "monster": "mine_ghost",
+    "place": "ghost_3",
+    "tag": "mine_ghosts"
+   }
+  ]
+ },
+ {
+  "id": "mine_out",
+  "trigger": {
+   "on": "auto",
+   "stage": "lucre",
+   "flag": "cleared_mine_ghosts"
+  },
+  "actions": [
+   {
+    "type": "music",
+    "key": "auto"
+   },
+   {
+    "type": "fade",
+    "to": "black",
+    "ms": 500
+   },
+   {
+    "type": "player_warp",
+    "to": "demas_meet",
+    "dir": "up"
+   },
+   {
+    "type": "release",
+    "npc": "hopeful"
+   },
+   {
+    "type": "set_flag",
+    "flag": "companion_hopeful"
+   },
+   {
+    "type": "fade",
+    "to": "clear",
+    "ms": 500
+   },
+   {
+    "type": "narrate",
+    "text": "소망이 내려 준 줄을 잡고 크리스천은 겨우 기어 올라왔다. 손에는 은 한 조각도 없었다."
+   },
+   {
+    "type": "say",
+    "speaker": "hero",
+    "text": "보물을 찾다 목숨을 잃을 뻔했구나. 다시는 길을 벗어나지 않겠다."
+   },
+   {
+    "type": "narrate",
+    "text": "조금 뒤 사심과 친구들이 와서 데마를 따라 은광으로 내려갔다. 그 뒤로 그들을 본 사람은 아무도 없다."
+   },
+   {
+    "type": "set_stage",
+    "stage": "stile"
+   }
+  ]
+ },
+ {
+  "id": "lot_pillar",
+  "trigger": {
+   "on": "enter",
+   "place": "pillar_spot",
+   "radius": 2,
+   "stageAtLeast": "lucre"
+  },
+  "actions": [
+   {
+    "type": "narrate",
+    "text": "길가에 이상한 기둥이 서 있었다. 여인의 모양이었다. 위에 이렇게 적혀 있었다. '롯의 아내를 기억하라.'"
+   },
+   {
+    "type": "say",
+    "speaker": "hopeful",
+    "text": "소돔을 떠나다 뒤돌아봐서 소금 기둥이 되었다는 그 여인이군요. 아까 은광을 보고 싶어 했던 제가 부끄러워요."
+   },
+   {
+    "type": "codex",
+    "id": "lot_pillar"
+   }
+  ]
+ },
+ {
+  "id": "river_meadow",
+  "trigger": {
+   "on": "enter",
+   "place": "meadow_spot",
+   "radius": 2,
+   "stageAtLeast": "stile"
+  },
+  "actions": [
+   {
+    "type": "name_card",
+    "name": "생명수 강가",
+    "title": "양쪽으로 푸른 나무와 풀밭",
+    "ms": 1600
+   },
+   {
+    "type": "narrate",
+    "text": "길은 맑은 강을 따라 이어졌다. 다윗 왕이 하나님의 강이라 부른 강이었다. 두 사람은 물을 마시고 나뭇잎을 먹고 풀밭에서 쉬었다."
+   },
+   {
+    "type": "heal"
+   },
+   {
+    "type": "give_item",
+    "item": "leaf",
+    "count": 1
+   },
+   {
+    "type": "say",
+    "speaker": "hopeful",
+    "text": "이렇게 좋은 길이 계속되면 좋겠어요."
+   }
+  ]
+ },
+ {
+  "id": "stile",
+  "trigger": {
+   "on": "enter",
+   "place": "stile_spot",
+   "radius": 2,
+   "stage": "stile"
+  },
+  "actions": [
+   {
+    "type": "narrate",
+    "text": "강을 떠나자 길이 거칠어졌다. 발은 아프고 마음은 낙심했다. 그때 왼쪽 담 너머로 길과 나란히 이어진 부드러운 풀밭이 보였다. '샛길 초원'이었다."
+   },
+   {
+    "type": "say",
+    "speaker": "hero",
+    "text": "저 풀밭은 길과 나란히 가는 것 같소. 담을 넘어 저리로 갑시다."
+   },
+   {
+    "type": "say",
+    "speaker": "hopeful",
+    "text": "하지만 길을 벗어나는 거면요?"
+   },
+   {
+    "type": "choice",
+    "question": "어떻게 할까?",
+    "options": [
+     {
+      "text": "담을 넘어 풀밭으로 간다",
+      "flag": "bypath",
+      "reply": [
+       {
+        "speaker": "hero",
+        "text": "보시오, 길이 바로 옆에 있지 않소. 걷기 쉬운 쪽으로 갑시다."
+       },
+       {
+        "speaker": "hopeful",
+        "text": "…형제가 앞장선다면 따라갈게요."
+       }
+      ]
+     },
+     {
+      "text": "거친 길을 그대로 간다",
+      "flag": "kept_road",
+      "reply": [
+       {
+        "speaker": "hopeful",
+        "text": "다행이에요. 길이 거칠다고 담을 넘으면 어디로 갈지 몰라요."
+       },
+       {
+        "speaker": "hero",
+        "text": "그대 말이 옳소. 바른 길로 갑시다."
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bypath_go",
+  "trigger": {
+   "on": "auto",
+   "stage": "stile",
+   "flag": "bypath"
+  },
+  "actions": [
+   {
+    "type": "codex",
+    "id": "bypath"
+   },
+   {
+    "type": "narrate",
+    "text": "두 사람은 담을 넘었다. 풀밭은 발에 부드러웠다. 앞서 걷던 '헛된 자신감'이라는 사람이 이 길이 천성 문으로 간다고 했다."
+   },
+   {
+    "type": "set_stage",
+    "stage": "bypath"
+   }
+  ]
+ },
+ {
+  "id": "kept_road",
+  "trigger": {
+   "on": "auto",
+   "stage": "stile",
+   "flag": "kept_road"
+  },
+  "actions": [
+   {
+    "type": "codex",
+    "id": "word_stile"
+   },
+   {
+    "type": "set_flag",
+    "flag": "road_regained"
+   },
+   {
+    "type": "narrate",
+    "text": "두 사람은 거친 길을 참고 걸었다. 담 너머 풀밭 끝에 무엇이 있는지 그들은 끝내 몰랐다."
+   },
+   {
+    "type": "set_stage",
+    "stage": "delectable"
+   }
+  ]
+ },
+ {
+  "id": "castle_meadow",
+  "trigger": {
+   "on": "enter",
+   "place": "castle_meadow",
+   "radius": 2.5,
+   "stage": "bypath"
+  },
+  "actions": [
+   {
+    "type": "name_card",
+    "name": "샛길 초원",
+    "title": "부드러운 풀밭",
+    "ms": 1600
+   },
+   {
+    "type": "music",
+    "key": "village_night"
+   },
+   {
+    "type": "narrate",
+    "text": "날이 저물었다. 앞서 가던 헛된 자신감은 어둠 속에서 보이지 않았다."
+   }
+  ]
+ },
+ {
+  "id": "vain_pit",
+  "trigger": {
+   "on": "enter",
+   "place": "vain_spot",
+   "radius": 2.5,
+   "stage": "bypath"
+  },
+  "actions": [
+   {
+    "type": "fx",
+    "name": "shake",
+    "ms": 500
+   },
+   {
+    "type": "narrate",
+    "text": "앞에서 비명이 들렸다. 헛된 자신감이 깊은 구덩이에 떨어진 것이다. 불러도 신음뿐이었다."
+   },
+   {
+    "type": "narrate",
+    "text": "비가 쏟아지고 천둥이 쳤다. 물이 불어 돌아갈 길이 잠겼다."
+   },
+   {
+    "type": "say",
+    "speaker": "hopeful",
+    "text": "아, 처음 길에 그대로 있었더라면…"
+   },
+   {
+    "type": "say",
+    "speaker": "hero",
+    "text": "내가 그대를 길에서 끌어냈소. 미안하오, 형제여."
+   },
+   {
+    "type": "say",
+    "speaker": "hopeful",
+    "text": "용서해요. 이것도 우리에게 좋은 일이 되기를 바라요. 저 성벽 밑에서 비를 피해요."
+   },
+   {
+    "type": "set_flag",
+    "flag": "storm"
+   }
+  ]
+ },
+ {
+  "id": "capture",
+  "trigger": {
+   "on": "enter",
+   "place": "shelter_spot",
+   "radius": 2.5,
+   "stage": "bypath",
+   "flag": "storm"
+  },
+  "actions": [
+   {
+    "type": "pose",
+    "who": "hero",
+    "pose": "sleep"
+   },
+   {
+    "type": "fade",
+    "to": "black",
+    "ms": 700
+   },
+   {
+    "type": "narrate",
+    "text": "두 사람은 성벽 밑에서 지쳐 잠들었다. 그 성은 의심의 성이었고, 주인은 거인 절망이었다."
+   },
+   {
+    "type": "music",
+    "key": "raid"
+   },
+   {
+    "type": "fade",
+    "to": "clear",
+    "ms": 400
+   },
+   {
+    "type": "npc_warp",
+    "npc": "despair",
+    "to": "vain_spot",
+    "dir": "right"
+   },
+   {
+    "type": "hold",
+    "npc": "despair",
+    "place": "vain_spot"
+   },
+   {
+    "type": "name_card",
+    "name": "거인 절망",
+    "title": "의심의 성의 주인",
+    "ms": 1800
+   },
+   {
+    "type": "codex",
+    "id": "despair"
+   },
+   {
+    "type": "codex",
+    "id": "doubting_castle"
+   },
+   {
+    "type": "say",
+    "speaker": "despair",
+    "text": "내 땅에서 뭘 하느냐! 너희는 내 땅을 밟았다. 나와 함께 가자."
+   },
+   {
+    "type": "pose",
+    "who": "hero",
+    "pose": "getup"
+   },
+   {
+    "type": "fade",
+    "to": "black",
+    "ms": 700
+   },
+   {
+    "type": "set_flag",
+    "flag": "companion_hopeful",
+    "value": false
+   },
+   {
+    "type": "player_warp",
+    "to": "cell_in",
+    "dir": "right"
+   },
+   {
+    "type": "pose",
+    "who": "hero",
+    "pose": "stand"
+   },
+   {
+    "type": "npc_warp",
+    "npc": "hopeful",
+    "to": "cell_hopeful",
+    "dir": "left"
+   },
+   {
+    "type": "hold",
+    "npc": "hopeful",
+    "place": "cell_hopeful"
+   },
+   {
+    "type": "release",
+    "npc": "despair"
+   },
+   {
+    "type": "npc_warp",
+    "npc": "despair",
+    "to": "despair_home",
+    "dir": "down"
+   },
+   {
+    "type": "set_stage",
+    "stage": "castle"
+   }
+  ]
+ },
+ {
+  "id": "cell",
+  "trigger": {
+   "on": "auto",
+   "stage": "castle"
+  },
+  "actions": [
+   {
+    "type": "fade",
+    "to": "clear",
+    "ms": 900
+   },
+   {
+    "type": "name_card",
+    "name": "의심의 성",
+    "title": "지하 감옥",
+    "ms": 1800
+   },
+   {
+    "type": "narrate",
+    "text": "거인은 두 사람을 어둡고 냄새나는 지하 감옥에 던져 넣었다. 수요일 아침부터 토요일 밤까지 빵 한 조각, 물 한 모금 없었다."
+   },
+   {
+    "type": "narrate",
+    "text": "밤이 되자 거인의 아내 소심이 남편에게 속삭였다. '그 둘을 사정없이 매질하세요.'"
+   },
+   {
+    "type": "codex",
+    "id": "diffidence"
+   },
+   {
+    "type": "npc_warp",
+    "npc": "despair",
+    "to": "despair_cell",
+    "dir": "down"
+   },
+   {
+    "type": "hold",
+    "npc": "despair",
+    "place": "despair_cell"
+   },
+   {
+    "type": "fx",
+    "name": "shake",
+    "ms": 600
+   },
+   {
+    "type": "say",
+    "speaker": "despair",
+    "text": "(몽둥이로 바닥을 내리치며) 너희는 여기서 나가지 못한다. 아무도 너희를 찾으러 오지 않는다."
+   },
+   {
+    "type": "release",
+    "npc": "despair"
+   },
+   {
+    "type": "npc_warp",
+    "npc": "despair",
+    "to": "despair_home",
+    "dir": "down"
+   },
+   {
+    "type": "say",
+    "speaker": "hero",
+    "text": "형제여, 우리는 어떻게 해야 하오? 이렇게 사는 게 사는 것이오…"
+   },
+   {
+    "type": "say",
+    "speaker": "hopeful",
+    "text": "형제여, 아볼루온도 형제를 이기지 못했어요. 사망의 그늘 골짜기에서도 지켜 주셨잖아요. 그분은 지금도 우리를 보고 계세요."
+   },
+   {
+    "type": "say",
+    "speaker": "hopeful",
+    "text": "조금만 더 참아요. 우리 같이 기도해요."
+   },
+   {
+    "type": "narrate",
+    "text": "토요일 밤, 두 사람은 날이 샐 때까지 기도했다. 동트기 조금 전, 크리스천이 벌떡 일어났다."
+   },
+   {
+    "type": "say",
+    "speaker": "hero",
+    "text": "나는 바보였소! 내 품에 '약속'이라는 열쇠가 있었소. 이 열쇠면 의심의 성 어떤 자물쇠라도 열린다고 했소!"
+   },
+   {
+    "type": "say",
+    "speaker": "hopeful",
+    "text": "어서 꺼내 봐요! 감옥 문에 대 봐요!"
+   },
+   {
+    "type": "give_item",
+    "item": "promise_key",
+    "count": 1
+   },
+   {
+    "type": "codex",
+    "id": "promise_key"
+   },
+   {
+    "type": "set_stage",
+    "stage": "castle_escape"
+   }
+  ]
+ },
+ {
+  "id": "cell_open",
+  "trigger": {
+   "on": "use",
+   "item": "promise_key",
+   "place": "cell_door",
+   "radius": 1.6,
+   "stage": "castle_escape",
+   "noFlag": "castle_cell_open"
+  },
+  "actions": [
+   {
+    "type": "narrate",
+    "text": "열쇠를 꽂자 자물쇠가 스르르 풀렸다. 문이 열렸다."
+   },
+   {
+    "type": "fade",
+    "to": "black",
+    "ms": 400
+   },
+   {
+    "type": "player_warp",
+    "to": "corridor_in",
+    "dir": "right"
+   },
+   {
+    "type": "release",
+    "npc": "hopeful"
+   },
+   {
+    "type": "npc_warp",
+    "npc": "hopeful",
+    "to": "hopeful_corridor",
+    "dir": "right"
+   },
+   {
+    "type": "set_flag",
+    "flag": "companion_hopeful"
+   },
+   {
+    "type": "set_flag",
+    "flag": "castle_cell_open"
+   },
+   {
+    "type": "fade",
+    "to": "clear",
+    "ms": 400
+   },
+   {
+    "type": "spawn",
+    "monster": "shade",
+    "place": "shade_1",
+    "tag": "shades"
+   },
+   {
+    "type": "spawn",
+    "monster": "shade",
+    "place": "shade_2",
+    "tag": "shades"
+   },
+   {
+    "type": "say",
+    "speaker": "hopeful",
+    "text": "복도 끝(동쪽) 문으로 가요! 그림자들이 막아요!"
+   }
+  ]
+ },
+ {
+  "id": "cellar",
+  "trigger": {
+   "on": "enter",
+   "place": "cellar_spot",
+   "radius": 1.3,
+   "flag": "castle_cell_open"
+  },
+  "actions": [
+   {
+    "type": "narrate",
+    "text": "창고 구석에 먼저 붙잡혔던 순례자들의 낡은 지팡이와 신발이 쌓여 있었다. 그 틈에서 마른 잎 하나를 찾았다."
+   },
+   {
+    "type": "give_item",
+    "item": "leaf",
+    "count": 1
+   },
+   {
+    "type": "say",
+    "speaker": "hopeful",
+    "text": "우리는 나가요. 반드시."
+   }
+  ]
+ },
+ {
+  "id": "hall_open",
+  "trigger": {
+   "on": "use",
+   "item": "promise_key",
+   "place": "hall_door",
+   "radius": 2.2,
+   "flag": "castle_cell_open",
+   "stage": "castle_escape"
+  },
+  "actions": [
+   {
+    "type": "narrate",
+    "text": "복도 끝 문도 열쇠에 열렸다."
+   },
+   {
+    "type": "fade",
+    "to": "black",
+    "ms": 300
+   },
+   {
+    "type": "player_warp",
+    "to": "yard_in",
+    "dir": "right"
+   },
+   {
+    "type": "npc_warp",
+    "npc": "hopeful",
+    "to": "hopeful_hall",
+    "dir": "right"
+   },
+   {
+    "type": "fade",
+    "to": "clear",
+    "ms": 300
+   }
+  ],
+  "repeat": true
+ },
+ {
+  "id": "giant_wakes",
+  "trigger": {
+   "on": "enter",
+   "place": "yard_in",
+   "radius": 2.5,
+   "stage": "castle_escape",
+   "noFlag": "giant_woke"
+  },
+  "actions": [
+   {
+    "type": "set_flag",
+    "flag": "giant_woke"
+   },
+   {
+    "type": "say",
+    "speaker": "hopeful",
+    "text": "마당 끝에 큰 문이 있어요! 열쇠를 대 봐요!"
+   },
+   {
+    "type": "fx",
+    "name": "shake",
+    "ms": 700
+   },
+   {
+    "type": "music",
+    "key": "boss"
+   },
+   {
+    "type": "narrate",
+    "text": "마당 문 자물쇠는 끔찍하게 뻑뻑했다. 삐걱이는 소리에 거인 절망이 깨어 뛰쳐나왔다."
+   },
+   {
+    "type": "name_card",
+    "name": "거인 절망",
+    "title": "의심의 성",
+    "ms": 1800
+   },
+   {
+    "type": "spawn",
+    "monster": "giant_despair",
+    "place": "giant_spot",
+    "tag": "despair"
+   }
+  ]
+ },
+ {
+  "id": "giant_beaten",
+  "trigger": {
+   "on": "auto",
+   "stage": "castle_escape",
+   "flag": "cleared_despair",
+   "noFlag": "castle_escaped"
+  },
+  "actions": [
+   {
+    "type": "music",
+    "key": "auto"
+   },
+   {
+    "type": "narrate",
+    "text": "마침 해가 떠올랐다. 햇빛이 비치자 거인은 늘 그렇듯 발작을 일으켜 쓰러졌다. 손발을 쓰지 못했다."
+   },
+   {
+    "type": "say",
+    "speaker": "hopeful",
+    "text": "지금이에요! 문을 열어요!"
+   },
+   {
+    "type": "set_flag",
+    "flag": "giant_beaten"
+   }
+  ]
+ },
+ {
+  "id": "castle_escape",
+  "trigger": {
+   "on": "use",
+   "item": "promise_key",
+   "place": "castle_gate",
+   "radius": 2.5,
+   "stage": "castle_escape",
+   "flag": "giant_woke"
+  },
+  "actions": [
+   {
+    "type": "despawn",
+    "tag": "despair"
+   },
+   {
+    "type": "music",
+    "key": "auto"
+   },
+   {
+    "type": "narrate",
+    "text": "열쇠를 힘껏 돌리자 마침내 큰 문이 열렸다. 두 사람은 정신없이 달렸다. 거인은 쫓아오지 못했다."
+   },
+   {
+    "type": "set_flag",
+    "flag": "castle_escaped"
+   },
+   {
+    "type": "set_flag",
+    "flag": "road_regained"
+   },
+   {
+    "type": "fade",
+    "to": "black",
+    "ms": 700
+   },
+   {
+    "type": "player_warp",
+    "to": "stile_back",
+    "dir": "left"
+   },
+   {
+    "type": "fade",
+    "to": "clear",
+    "ms": 700
+   },
+   {
+    "type": "narrate",
+    "text": "두 사람은 담을 넘었던 곳까지 돌아와 왕의 큰길에 다시 섰다. 그리고 뒤에 오는 이들을 위해 담 옆에 기둥을 세우고 글을 새겼다."
+   },
+   {
+    "type": "narrate",
+    "text": "'이 담을 넘으면 의심의 성으로 간다. 거인 절망이 지키는 곳이다.'"
+   },
+   {
+    "type": "codex",
+    "id": "word_stile"
+   },
+   {
+    "type": "set_stage",
+    "stage": "delectable"
+   }
+  ]
+ },
+ {
+  "id": "shepherds",
+  "trigger": {
+   "on": "enter",
+   "place": "shepherds_meet",
+   "radius": 3,
+   "stage": "delectable"
+  },
+  "actions": [
+   {
+    "type": "music",
+    "key": "beach"
+   },
+   {
+    "type": "name_card",
+    "name": "기쁨의 산",
+    "title": "임마누엘의 땅",
+    "ms": 1800
+   },
+   {
+    "type": "codex",
+    "id": "delectable"
+   },
+   {
+    "type": "narrate",
+    "text": "두 사람은 정원과 포도원과 샘이 있는 산에 이르렀다. 양 떼 곁에 목자 넷이 서 있었다."
+   },
+   {
+    "type": "codex",
+    "id": "shepherds"
+   },
+   {
+    "type": "say",
+    "speaker": "knowledge",
+    "text": "어서 오시오, 순례자들. 이 산은 임마누엘의 땅이오. 저 앞에 그분의 성이 보이지요."
+   },
+   {
+    "type": "say",
+    "speaker": "experience",
+    "text": "여기까지 온 사람은 많지 않소. 대부분 길에서 돌아갔거나 길을 잃었지."
+   },
+   {
+    "type": "say",
+    "speaker": "shep_watchful",
+    "text": "북쪽 '오류'의 언덕, '조심'의 산, 동쪽 비탈의 문을 보고 가시오. 다 길을 잃은 이들 이야기요."
+   },
+   {
+    "type": "say",
+    "speaker": "sincere",
+    "text": "이건 길 안내 쪽지요. 아첨꾼을 조심하고, 마법의 땅에서는 잠들지 마시오."
+   },
+   {
+    "type": "say",
+    "speaker": "knowledge",
+    "text": "그리고 이 망원경을 가져가시오. 남동쪽 '맑음' 언덕 꼭대기에서 보면 천성 문이 보일 것이오."
+   },
+   {
+    "type": "give_item",
+    "item": "glass",
+    "count": 1
+   }
+  ]
+ },
+ {
+  "id": "shepherd_castle_tale",
+  "trigger": {
+   "on": "auto",
+   "stage": "delectable",
+   "flag": "kept_road",
+   "flags": [
+    "codex_shepherds"
+   ]
+  },
+  "actions": [
+   {
+    "type": "say",
+    "speaker": "experience",
+    "text": "샛길 초원을 넘지 않았다니 잘했소. 그 끝에는 의심의 성이 있소. 거인 절망과 그 아내 소심이 사는 곳이지."
+   },
+   {
+    "type": "say",
+    "speaker": "experience",
+    "text": "조심의 산 무덤 사이를 더듬는 눈먼 이들이 보이오? 다 그 성에 붙잡혔던 사람들이오."
+   },
+   {
+    "type": "say",
+    "speaker": "knowledge",
+    "text": "혹시 길을 잃고 갇히거든 기억하시오. 그대 품에 '약속'이라는 열쇠가 있다는 것을."
+   },
+   {
+    "type": "codex",
+    "id": "doubting_castle"
+   },
+   {
+    "type": "codex",
+    "id": "despair"
+   },
+   {
+    "type": "codex",
+    "id": "diffidence"
+   },
+   {
+    "type": "codex",
+    "id": "promise_key"
+   }
+  ]
+ },
+ {
+  "id": "error_hill",
+  "trigger": {
+   "on": "enter",
+   "place": "error_spot",
+   "radius": 1.8,
+   "stageAtLeast": "delectable"
+  },
+  "actions": [
+   {
+    "type": "narrate",
+    "text": "'오류'라는 언덕 꼭대기. 한쪽은 깎아지른 낭떠러지다. 아래에 떨어져 부서진 이들이 보였다."
+   },
+   {
+    "type": "say",
+    "speaker": "hero",
+    "text": "몸의 부활에 대해 잘못 배워 길을 잃은 이들이라 했지."
+   }
+  ]
+ },
+ {
+  "id": "caution_mount",
+  "trigger": {
+   "on": "enter",
+   "place": "caution_spot",
+   "radius": 1.8,
+   "stageAtLeast": "delectable"
+  },
+  "actions": [
+   {
+    "type": "narrate",
+    "text": "'조심'이라는 산. 무덤 사이로 눈먼 사람들이 더듬더듬 오갔다. 무덤에서 나오지 못하고 걸려 넘어진다."
+   },
+   {
+    "type": "narrate",
+    "text": "두 사람은 서로를 바라보며 아무 말도 하지 못했다."
+   }
+  ]
+ },
+ {
+  "id": "hell_byway",
+  "trigger": {
+   "on": "enter",
+   "place": "hell_spot",
+   "radius": 1.8,
+   "stageAtLeast": "delectable"
+  },
+  "actions": [
+   {
+    "type": "narrate",
+    "text": "산비탈에 문이 하나 있었다. 문틈으로 연기가 새어 나오고 무언가 타는 소리가 들렸다."
+   },
+   {
+    "type": "say",
+    "speaker": "shep_watchful",
+    "text": "이것은 지옥으로 가는 옆길이오. 위선자들이 이리로 들어가지. 장자권을 판 에서, 주인을 판 유다 같은 이들이."
+   },
+   {
+    "type": "say",
+    "speaker": "hopeful",
+    "text": "여기까지 와서도 그런 길이 있군요. 힘을 달라고 기도해야겠어요."
+   }
+  ]
+ },
+ {
+  "id": "clear_glass",
+  "trigger": {
+   "on": "use",
+   "item": "glass",
+   "place": "clear_top",
+   "radius": 2.5,
+   "stage": "delectable"
+  },
+  "actions": [
+   {
+    "type": "name_card",
+    "name": "맑음 언덕",
+    "title": "망원경으로 보다",
+    "ms": 1600
+   },
+   {
+    "type": "narrate",
+    "text": "크리스천은 망원경을 눈에 댔다. 방금 본 옆길 문이 떠올라 손이 떨렸다. 그래도 저 멀리 문 같은 것과 그곳의 영광 일부가 흐릿하게 보였다."
+   },
+   {
+    "type": "say",
+    "speaker": "hero",
+    "text": "보이오! 문이…! 저기가 우리가 가는 곳이오."
+   },
+   {
+    "type": "say",
+    "speaker": "hopeful",
+    "text": "제 손도 떨려요. 그래도 보여요!"
+   },
+   {
+    "type": "codex",
+    "id": "glass"
+   },
+   {
+    "type": "set_flag",
+    "flag": "gate_seen"
+   },
+   {
+    "type": "narrate",
+    "text": "목자들이 산 아래까지 배웅했다. 한 목자는 길 안내 쪽지를, 한 목자는 아첨꾼 이야기를, 한 목자는 마법의 땅 이야기를, 한 목자는 복을 빌어 주었다."
+   },
+   {
+    "type": "set_stage",
+    "stage": "conceit"
+   }
+  ]
+ },
+ {
+  "id": "ignorance",
+  "trigger": {
+   "on": "enter",
+   "place": "ignorance_meet",
+   "radius": 2.5,
+   "stage": "conceit"
+  },
+  "actions": [
+   {
+    "type": "npc_warp",
+    "npc": "ignorance",
+    "to": "ignorance_spot",
+    "dir": "down"
+   },
+   {
+    "type": "npc_move",
+    "npc": "ignorance",
+    "to": "ignorance_meet",
+    "wait": true
+   },
+   {
+    "type": "hold",
+    "npc": "ignorance",
+    "place": "ignorance_meet"
+   },
+   {
+    "type": "name_card",
+    "name": "무지",
+    "title": "자만의 나라에서 온 젊은이",
+    "ms": 1600
+   },
+   {
+    "type": "codex",
+    "id": "ignorance"
+   },
+   {
+    "type": "say",
+    "speaker": "hero",
+    "text": "젊은이, 어디서 오시오? 어디로 가시오?"
+   },
+   {
+    "type": "say",
+    "speaker": "ignorance",
+    "text": "저 뒤 자만의 나라에서 왔소. 천성으로 가오. 작은 굽은 길로 들어왔지."
+   },
+   {
+    "type": "say",
+    "speaker": "hero",
+    "text": "문 앞에서 무엇을 보이려 하시오? 좁은 문으로 들어오지 않았으니 증서가 없을 텐데."
+   },
+   {
+    "type": "say",
+    "speaker": "ignorance",
+    "text": "나는 주님의 뜻을 알고 착하게 살았소. 기도하고, 금식하고, 십일조를 내고, 내 나라를 떠나왔소. 내 마음은 좋소."
+   },
+   {
+    "type": "choice",
+    "question": "무지에게 뭐라고 할까?",
+    "options": [
+     {
+      "text": "끝까지 진심으로 일러 준다",
+      "flag": "warned_ignorance",
+      "reply": [
+       {
+        "speaker": "hero",
+        "text": "젊은이, 마음이 좋다는 건 그대 생각일 뿐이오. 그대 마음이 그대를 속일 수 있소. 좁은 문으로 들어오시오. 같이 갑시다."
+       },
+       {
+        "speaker": "ignorance",
+        "text": "당신들 믿음은 당신들 것이고 내 믿음은 내 것이오. 나는 내 걸음으로 가겠소."
+       },
+       {
+        "speaker": "hopeful",
+        "text": "아직 늦지 않았어요. 기억해 줘요."
+       }
+      ]
+     },
+     {
+      "text": "말해도 듣지 않을 테니 지나간다",
+      "flag": "passed_ignorance",
+      "reply": [
+       {
+        "speaker": "ignorance",
+        "text": "먼저들 가시오. 나는 천천히 가겠소."
+       },
+       {
+        "speaker": "hopeful",
+        "text": "…저 사람, 괜찮을까요?"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "release",
+    "npc": "ignorance"
+   },
+   {
+    "type": "npc_warp",
+    "npc": "ignorance",
+    "to": "ignorance_home",
+    "dir": "down"
+   },
+   {
+    "type": "narrate",
+    "text": "무지는 뒤처져 혼자 걸었다."
+   }
+  ]
+ },
+ {
+  "id": "dead_lane",
+  "trigger": {
+   "on": "enter",
+   "place": "lane_spot",
+   "radius": 2.5,
+   "stage": "conceit"
+  },
+  "actions": [
+   {
+    "type": "name_card",
+    "name": "죽은 사람의 골목",
+    "title": "강도가 숨어 있는 곳",
+    "ms": 1600
+   },
+   {
+    "type": "narrate",
+    "text": "길 옆 어두운 골목에서 세 사람이 튀어나왔다. 겁 많은 마음, 불신, 죄책이라는 세 형제 강도였다."
+   },
+   {
+    "type": "fx",
+    "name": "shake",
+    "ms": 400
+   },
+   {
+    "type": "music",
+    "key": "battle"
+   },
+   {
+    "type": "spawn",
+    "monster": "thief",
+    "place": "thief_1",
+    "tag": "thieves"
+   },
+   {
+    "type": "spawn",
+    "monster": "thief",
+    "place": "thief_2",
+    "tag": "thieves"
+   },
+   {
+    "type": "spawn",
+    "monster": "thief",
+    "place": "thief_3",
+    "tag": "thieves"
+   }
+  ]
+ },
+ {
+  "id": "littlefaith",
+  "trigger": {
+   "on": "auto",
+   "stage": "conceit",
+   "flag": "cleared_thieves"
+  },
+  "actions": [
+   {
+    "type": "music",
+    "key": "auto"
+   },
+   {
+    "type": "say",
+    "speaker": "hero",
+    "text": "이 골목에서 '작은 믿음'이라는 사람이 저 강도들을 만났다고 들었소. 돈을 몽땅 빼앗겼지만, 보석과 증서는 빼앗기지 않았다오."
+   },
+   {
+    "type": "say",
+    "speaker": "hopeful",
+    "text": "그런데 왜 그 보석을 팔아 길에서 쓸 돈을 마련하지 않았을까요?"
+   },
+   {
+    "type": "say",
+    "speaker": "hero",
+    "text": "에서처럼 장자권을 팥죽 한 그릇에 팔 사람이 아니었던 거요. 남은 길 내내 근심하며 굶었지만, 끝내 지켰소."
+   },
+   {
+    "type": "codex",
+    "id": "littlefaith"
+   },
+   {
+    "type": "set_flag",
+    "flag": "lane_done"
+   }
+  ]
+ },
+ {
+  "id": "flatterer",
+  "trigger": {
+   "on": "enter",
+   "place": "flatterer_meet",
+   "radius": 2,
+   "stage": "conceit",
+   "flag": "lane_done"
+  },
+  "actions": [
+   {
+    "type": "npc_warp",
+    "npc": "flatterer",
+    "to": "flatterer_spot",
+    "dir": "down"
+   },
+   {
+    "type": "hold",
+    "npc": "flatterer",
+    "place": "flatterer_spot"
+   },
+   {
+    "type": "narrate",
+    "text": "갈림길에 이르렀다. 두 길 다 곧아 보였다. 그때 흰 옷을 입은 검은 사람이 다가왔다."
+   },
+   {
+    "type": "say",
+    "speaker": "flatterer",
+    "text": "어디 가시오? 천성? 나도 그리 가는 길이오. 나를 따라오시오. 이쪽이 더 넓고 편하지."
+   },
+   {
+    "type": "codex",
+    "id": "flatterer"
+   },
+   {
+    "type": "choice",
+    "question": "이 사람을 따라갈까?",
+    "options": [
+     {
+      "text": "따라간다",
+      "flag": "flatterer_caught",
+      "reply": [
+       {
+        "speaker": "hero",
+        "text": "길을 아신다니 앞장서 주시오."
+       },
+       {
+        "speaker": "hopeful",
+        "text": "형제여, 목자들이 준 쪽지를 먼저 봐야 하지 않을까요…"
+       }
+      ]
+     },
+     {
+      "text": "목자들의 쪽지를 펴 본다",
+      "flag": "refused_flatterer",
+      "reply": [
+       {
+        "speaker": "hero",
+        "text": "(쪽지를 편다) '흰 옷 입은 아첨꾼을 조심하라.' …당신이군요."
+       },
+       {
+        "speaker": "flatterer",
+        "text": "(흰 옷깃을 여미며 어둠 속으로 사라진다)"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "release",
+    "npc": "flatterer"
+   }
+  ]
+ },
+ {
+  "id": "flatterer_net",
+  "trigger": {
+   "on": "auto",
+   "stage": "conceit",
+   "flag": "flatterer_caught"
+  },
+  "actions": [
+   {
+    "type": "fade",
+    "to": "black",
+    "ms": 400
+   },
+   {
+    "type": "player_warp",
+    "to": "net_spot",
+    "dir": "right"
+   },
+   {
+    "type": "npc_warp",
+    "npc": "flatterer",
+    "to": "net_spot",
+    "dir": "left"
+   },
+   {
+    "type": "fade",
+    "to": "clear",
+    "ms": 400
+   },
+   {
+    "type": "narrate",
+    "text": "길은 조금씩 휘어 천성과 반대쪽으로 향했다. 어느새 두 사람은 그물에 걸려 버둥거렸다. 아첨꾼의 흰 옷이 벗겨지고 검은 몸이 드러났다."
+   },
+   {
+    "type": "fx",
+    "name": "shake",
+    "ms": 500
+   },
+   {
+    "type": "npc_warp",
+    "npc": "flatterer",
+    "to": "flatterer_home",
+    "dir": "down"
+   },
+   {
+    "type": "say",
+    "speaker": "hero",
+    "text": "목자들이 아첨꾼을 조심하라고 했는데…"
+   },
+   {
+    "type": "npc_warp",
+    "npc": "shining_1",
+    "to": "shining_net",
+    "dir": "right"
+   },
+   {
+    "type": "hold",
+    "npc": "shining_1",
+    "place": "shining_net"
+   },
+   {
+    "type": "narrate",
+    "text": "한참 뒤 빛나는 이가 채찍을 들고 와서 그물을 찢었다."
+   },
+   {
+    "type": "say",
+    "speaker": "shining_1",
+    "text": "목자들이 길 안내 쪽지를 주지 않았느냐? 왜 읽지 않았느냐? 왜 아첨꾼의 말을 들었느냐?"
+   },
+   {
+    "type": "say",
+    "speaker": "shining_1",
+    "text": "내가 사랑하는 자는 꾸짖고 징계한다. 그러므로 열심을 내고 돌이키라."
+   },
+   {
+    "type": "narrate",
+    "text": "빛나는 이는 두 사람을 매로 꾸짖은 뒤 바른 길로 데려다주었다."
+   },
+   {
+    "type": "fade",
+    "to": "black",
+    "ms": 400
+   },
+   {
+    "type": "release",
+    "npc": "shining_1"
+   },
+   {
+    "type": "npc_warp",
+    "npc": "shining_1",
+    "to": "shining_home_1",
+    "dir": "down"
+   },
+   {
+    "type": "player_warp",
+    "to": "fork_back",
+    "dir": "right"
+   },
+   {
+    "type": "fade",
+    "to": "clear",
+    "ms": 400
+   },
+   {
+    "type": "set_flag",
+    "flag": "flatterer_done"
+   }
+  ]
+ },
+ {
+  "id": "flatterer_refused",
+  "trigger": {
+   "on": "auto",
+   "stage": "conceit",
+   "flag": "refused_flatterer"
+  },
+  "actions": [
+   {
+    "type": "npc_warp",
+    "npc": "flatterer",
+    "to": "flatterer_home",
+    "dir": "down"
+   },
+   {
+    "type": "say",
+    "speaker": "hopeful",
+    "text": "쪽지를 받아 두길 정말 잘했어요."
+   },
+   {
+    "type": "set_flag",
+    "flag": "flatterer_done"
+   }
+  ]
+ },
+ {
+  "id": "atheist",
+  "trigger": {
+   "on": "enter",
+   "place": "atheist_meet",
+   "radius": 2.5,
+   "stage": "conceit",
+   "flag": "flatterer_done"
+  },
+  "actions": [
+   {
+    "type": "npc_warp",
+    "npc": "atheist",
+    "to": "atheist_spot",
+    "dir": "left"
+   },
+   {
+    "type": "hold",
+    "npc": "atheist",
+    "place": "atheist_spot"
+   },
+   {
+    "type": "name_card",
+    "name": "무신론자",
+    "title": "거꾸로 걸어오는 사람",
+    "ms": 1600
+   },
+   {
+    "type": "codex",
+    "id": "atheist"
+   },
+   {
+    "type": "say",
+    "speaker": "atheist",
+    "text": "어디 가시오? 천성? 하하하! 그런 곳은 없소. 나는 이십 년을 찾아 헤맸소. 처음 떠날 때보다 더 멀리 있지."
+   },
+   {
+    "type": "say",
+    "speaker": "hopeful",
+    "text": "우리는 기쁨의 산에서 그 문을 보았어요. 망원경으로요."
+   },
+   {
+    "type": "say",
+    "speaker": "hero",
+    "text": "형제여, 이 사람 말을 들을까요?"
+   },
+   {
+    "type": "say",
+    "speaker": "hopeful",
+    "text": "조심해요. 이 사람도 아첨꾼과 같은 부류예요. 우리는 보이는 것이 아니라 믿음으로 걸어요."
+   },
+   {
+    "type": "say",
+    "speaker": "atheist",
+    "text": "(비웃으며 반대쪽으로 걸어간다)"
+   },
+   {
+    "type": "release",
+    "npc": "atheist"
+   },
+   {
+    "type": "npc_warp",
+    "npc": "atheist",
+    "to": "atheist_home",
+    "dir": "down"
+   },
+   {
+    "type": "set_flag",
+    "flag": "atheist_met"
+   },
+   {
+    "type": "set_stage",
+    "stage": "enchanted"
+   }
+  ]
+ },
+ {
+  "id": "enchanted_enter",
+  "trigger": {
+   "on": "enter",
+   "place": "enchanted_enter",
+   "radius": 2.5,
+   "stage": "enchanted"
+  },
+  "actions": [
+   {
+    "type": "name_card",
+    "name": "마법의 땅",
+    "title": "공기가 무거운 곳",
+    "ms": 1800
+   },
+   {
+    "type": "codex",
+    "id": "enchanted"
+   },
+   {
+    "type": "narrate",
+    "text": "공기가 이상하게 무거웠다. 발걸음마다 눈꺼풀이 내려왔다."
+   },
+   {
+    "type": "say",
+    "speaker": "hopeful",
+    "text": "(하품) 형제여, 너무 졸려요. 잠깐만 눈을 붙여요."
+   },
+   {
+    "type": "say",
+    "speaker": "hero",
+    "text": "안 되오. 목자들이 마법의 땅에서는 잠들지 말라 했소. 잠들면 다시는 깨지 못할 수 있소."
+   },
+   {
+    "type": "say",
+    "speaker": "hero",
+    "text": "졸음을 쫓으려면 이야기를 합시다. 서로 이야기하면 깨어 있을 수 있소."
+   },
+   {
+    "type": "narrate",
+    "text": "화면 위 '졸음'이 가득 차면 잠들어 버린다. 가만히 서 있거나 길가 정자 가까이 가면 빨리 찬다. 소망에게 말을 걸면(T) 잠이 깬다."
+   }
+  ]
+ },
+ {
+  "id": "first_sleep",
+  "trigger": {
+   "on": "auto",
+   "stage": "enchanted",
+   "flag": "drowse_slept"
+  },
+  "actions": [
+   {
+    "type": "pose",
+    "who": "hero",
+    "pose": "getup"
+   },
+   {
+    "type": "narrate",
+    "text": "…눈을 떠 보니 마법의 땅 입구였다. 얼마나 잤는지 알 수 없었다."
+   },
+   {
+    "type": "say",
+    "speaker": "hopeful",
+    "text": "형제여! 겨우 깨웠어요. 우리 쉬지 말고 이야기하며 가요."
+   },
+   {
+    "type": "pose",
+    "who": "hero",
+    "pose": "stand"
+   }
+  ]
+ },
+ {
+  "id": "enchanted_end",
+  "trigger": {
+   "on": "enter",
+   "place": "enchanted_end",
+   "radius": 2.5,
+   "stage": "enchanted"
+  },
+  "actions": [
+   {
+    "type": "set_flag",
+    "flag": "enchanted_done"
+   },
+   {
+    "type": "codex",
+    "id": "word_awake"
+   },
+   {
+    "type": "narrate",
+    "text": "두 사람은 서로 이야기하며 마법의 땅을 끝까지 걸었다. 어떻게 순례를 시작했는지, 어떻게 빛을 보았는지."
+   },
+   {
+    "type": "say",
+    "speaker": "hero",
+    "text": "둘이 한 사람보다 낫구나. 혼자였다면 벌써 잠들었을 것이오."
+   },
+   {
+    "type": "narrate",
+    "text": "뒤를 돌아보니 무지가 멀찍이 혼자 따라오고 있었다."
+   },
+   {
+    "type": "set_stage",
+    "stage": "beulah"
+   }
+  ]
+ },
+ {
+  "id": "beulah_enter",
+  "trigger": {
+   "on": "enter",
+   "place": "beulah_enter",
+   "radius": 2.5,
+   "stage": "beulah"
+  },
+  "actions": [
+   {
+    "type": "music",
+    "key": "beach"
+   },
+   {
+    "type": "name_card",
+    "name": "쁄라 땅",
+    "title": "해가 지지 않는 곳",
+    "ms": 1800
+   },
+   {
+    "type": "codex",
+    "id": "beulah"
+   },
+   {
+    "type": "narrate",
+    "text": "두 사람은 쁄라 땅에 들어섰다. 공기가 맑고 상쾌했다. 새가 노래하고 꽃이 피었으며, 해가 밤낮 비쳤다. 의심의 성은 보이지도 않았다."
+   },
+   {
+    "type": "narrate",
+    "text": "천성이 가까워 그곳 빛나는 이들이 자주 이 땅을 거닐었다. 포도원과 정원 사이로 금빛 성이 보였다."
+   },
+   {
+    "type": "heal"
+   },
+   {
+    "type": "say",
+    "speaker": "hopeful",
+    "text": "형제여, 저 빛을 보세요. 너무 그리워서 가슴이 아파요."
+   }
+  ]
+ },
+ {
+  "id": "hidden_bell",
+  "trigger": {
+   "on": "enter",
+   "place": "bell_spot",
+   "radius": 1.5,
+   "stageAtLeast": "beulah"
+  },
+  "actions": [
+   {
+    "type": "narrate",
+    "text": "강가 외진 풀숲에 앉자 강 건너에서 맑은 종소리가 들려왔다. 누군가를 기다리는 소리 같았다."
+   },
+   {
+    "type": "codex",
+    "id": "hidden_bell"
+   }
+  ]
+ },
+ {
+  "id": "river",
+  "trigger": {
+   "on": "enter",
+   "place": "river_bank",
+   "radius": 2.5,
+   "stage": "beulah"
+  },
+  "actions": [
+   {
+    "type": "npc_warp",
+    "npc": "shining_1",
+    "to": "shining_bank_1",
+    "dir": "left"
+   },
+   {
+    "type": "npc_warp",
+    "npc": "shining_2",
+    "to": "shining_bank_2",
+    "dir": "left"
+   },
+   {
+    "type": "hold",
+    "npc": "shining_1",
+    "place": "shining_bank_1"
+   },
+   {
+    "type": "hold",
+    "npc": "shining_2",
+    "place": "shining_bank_2"
+   },
+   {
+    "type": "name_card",
+    "name": "죽음의 강",
+    "title": "다리 없는 강",
+    "ms": 2000
+   },
+   {
+    "type": "codex",
+    "id": "river"
+   },
+   {
+    "type": "narrate",
+    "text": "문과 두 사람 사이에 강이 흘렀다. 다리는 없었다. 강은 아주 깊었다. 황금빛 옷을 입은 두 사람이 다가왔다."
+   },
+   {
+    "type": "say",
+    "speaker": "shining_1",
+    "text": "이 강을 건너야 문에 이를 수 있소."
+   },
+   {
+    "type": "say",
+    "speaker": "hero",
+    "text": "다른 길은 없습니까?"
+   },
+   {
+    "type": "say",
+    "speaker": "shining_2",
+    "text": "있소. 그러나 세상이 생긴 뒤로 에녹과 엘리야 두 사람만 그 길로 갔소. 마지막 나팔이 울릴 때까지 다른 누구도 그 길로 가지 못하오."
+   },
+   {
+    "type": "say",
+    "speaker": "shining_1",
+    "text": "이 강은 그대들이 믿는 만큼 깊기도 하고 얕기도 하오."
+   },
+   {
+    "type": "fade",
+    "to": "black",
+    "ms": 500
+   },
+   {
+    "type": "music",
+    "key": "none"
+   },
+   {
+    "type": "narrate",
+    "text": "두 사람은 강물로 들어섰다. 크리스천은 곧 가라앉기 시작했다."
+   },
+   {
+    "type": "say",
+    "speaker": "hero",
+    "text": "깊은 물에 빠졌소! 물결이 머리 위로 넘어가오!"
+   },
+   {
+    "type": "say",
+    "speaker": "hopeful",
+    "text": "힘내요, 형제여. 바닥이 느껴져요. 단단해요!"
+   },
+   {
+    "type": "say",
+    "speaker": "hero",
+    "text": "죽음의 슬픔이 나를 둘렀소. 젖과 꿀이 흐르는 땅을 보지 못할 것 같소…"
+   },
+   {
+    "type": "narrate",
+    "text": "큰 어둠과 두려움이 크리스천을 덮쳤다. 지난날의 죄와 길에서 넘어졌던 일들이 떠올랐다."
+   },
+   {
+    "type": "say",
+    "speaker": "hopeful",
+    "text": "형제여, 문이 보여요. 저기 우리를 기다리는 이들이 서 있어요!"
+   },
+   {
+    "type": "say",
+    "speaker": "hopeful",
+    "text": "이 강물은 하나님이 형제를 버리셨다는 표시가 아니에요. 지금까지 받은 은혜를 기억하는지 보시려는 거예요. 예수 그리스도께서 형제를 낫게 하세요."
+   },
+   {
+    "type": "say",
+    "speaker": "hero",
+    "text": "아! 그분이 다시 보이오! 그분이 말씀하시오. '네가 물 가운데로 지날 때 내가 함께할 것이라. 강을 건널 때 물이 너를 침몰시키지 못하리라.'"
+   },
+   {
+    "type": "narrate",
+    "text": "그러자 크리스천의 발에 땅이 닿았다. 나머지 강은 얕았다. 두 사람은 강을 건넜다."
+   },
+   {
+    "type": "player_warp",
+    "to": "far_bank",
+    "dir": "right"
+   },
+   {
+    "type": "npc_warp",
+    "npc": "hopeful",
+    "to": "hopeful_far",
+    "dir": "right"
+   },
+   {
+    "type": "release",
+    "npc": "shining_1"
+   },
+   {
+    "type": "release",
+    "npc": "shining_2"
+   },
+   {
+    "type": "npc_warp",
+    "npc": "shining_1",
+    "to": "shining_far_1",
+    "dir": "left"
+   },
+   {
+    "type": "npc_warp",
+    "npc": "shining_2",
+    "to": "shining_far_2",
+    "dir": "left"
+   },
+   {
+    "type": "hold",
+    "npc": "shining_1",
+    "place": "shining_far_1"
+   },
+   {
+    "type": "hold",
+    "npc": "shining_2",
+    "place": "shining_far_2"
+   },
+   {
+    "type": "fade",
+    "to": "clear",
+    "ms": 900
+   },
+   {
+    "type": "music",
+    "key": "departure"
+   },
+   {
+    "type": "narrate",
+    "text": "강가에 빛나는 두 사람이 기다리고 있었다. 죽을 몸의 옷은 강물에 두고 왔다."
+   },
+   {
+    "type": "say",
+    "speaker": "shining_2",
+    "text": "우리는 구원받을 상속자들을 섬기라고 보냄받은 영들이오. 문까지 함께 갑시다."
+   },
+   {
+    "type": "set_stage",
+    "stage": "gate"
+   }
+  ]
+ },
+ {
+  "id": "celestial_gate",
+  "trigger": {
+   "on": "enter",
+   "place": "celestial_gate",
+   "radius": 2,
+   "stage": "gate"
+  },
+  "actions": [
+   {
+    "type": "name_card",
+    "name": "천성 문",
+    "title": "들어가는 이에게 복이 있도다",
+    "ms": 2200
+   },
+   {
+    "type": "codex",
+    "id": "celestial"
+   },
+   {
+    "type": "narrate",
+    "text": "문 위에 금 글씨로 적혀 있었다. '생명나무에 나아가며 문들을 통하여 성에 들어가려고 자기 두루마기를 빠는 자들은 복이 있으리라.'"
+   },
+   {
+    "type": "say",
+    "speaker": "shining_1",
+    "text": "문을 두드리시오."
+   },
+   {
+    "type": "narrate",
+    "text": "문 위로 에녹과 모세와 엘리야가 내다보았다. 두 사람은 처음에 받은 증서를 건넸다."
+   },
+   {
+    "type": "take_item",
+    "item": "scroll",
+    "count": 1
+   },
+   {
+    "type": "say",
+    "speaker": "voice",
+    "text": "문을 열어 신실함을 지키는 의로운 나라가 들어오게 하라."
+   },
+   {
+    "type": "fade",
+    "to": "black",
+    "ms": 900
+   },
+   {
+    "type": "player_warp",
+    "to": "gate_in",
+    "dir": "right"
+   },
+   {
+    "type": "npc_warp",
+    "npc": "hopeful",
+    "to": "city_center",
+    "dir": "left"
+   },
+   {
+    "type": "narrate",
+    "text": "두 사람이 문으로 들어서자 모습이 바뀌었다. 금처럼 빛나는 옷을 입었고, 하프와 면류관을 받았다. 성 안의 모든 종이 기쁨으로 울렸다."
+   },
+   {
+    "type": "say",
+    "speaker": "voice",
+    "text": "너희 주인의 즐거움에 들어오라."
+   },
+   {
+    "type": "fade",
+    "to": "clear",
+    "ms": 900
+   },
+   {
+    "type": "set_flag",
+    "flag": "entered_city"
+   },
+   {
+    "type": "set_stage",
+    "stage": "ending"
+   }
+  ]
+ }
+]

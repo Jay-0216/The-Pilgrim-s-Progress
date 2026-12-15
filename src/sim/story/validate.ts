@@ -1,12 +1,13 @@
 import type { GameContent } from '../content/types';
+import { DROWSE_SLEPT_FLAG } from '../systems/drowse';
 import { BODY_POSES, CAMERA_MID, CAMERA_PLAYER, CINEMATICS, FX_NAMES, HERO_SPEAKER, MUSIC_KEYS, type CutsceneAction, type CutsceneActionType, type StoryCondition } from './types';
 
 const DIRS = ['down', 'left', 'right', 'up'];
 const TRIGGERS = ['auto', 'enter', 'talk', 'meet', 'use'];
 const SKILLS = ['dash', 'counter'];
 const MAX_MS = 60_000;
-/** 이 파일 밖(시스템 코드)에서 켜는 플래그. 지금은 없다 */
-export const EXTERNAL_FLAGS: readonly string[] = [];
+/** 이 파일 밖(시스템 코드)에서 켜는 플래그: 마법의 땅에서 잠들면(src/sim/systems/drowse.ts) */
+export const EXTERNAL_FLAGS: readonly string[] = [DROWSE_SLEPT_FLAG];
 
 type FieldKind =
   | 'npc' | 'place' | 'stage' | 'flag' | 'speaker' | 'text' | 'dir' | 'ms' | 'bool' | 'cinematic' | 'fadeTo'

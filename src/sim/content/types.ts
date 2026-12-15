@@ -3,6 +3,7 @@ import type { TileMap } from '../systems/movement';
 import type { StoryCondition, StoryContent } from '../story/types';
 import type { AvatarLook } from '../core/avatarTypes';
 import type { CompanionsContent } from '../systems/companions';
+import type { DrowseContent } from '../systems/drowse';
 
 /** NPC 대사·선택지 조건. 지금은 스토리 단계·플래그 조건(stage, stageAtLeast, stageBefore, flag, noFlag, flags)만 쓴다 */
 export type Condition = StoryCondition;
@@ -185,6 +186,8 @@ export interface GameContent {
   codex?: Record<string, CodexEntry>;
   /** 엔딩 에필로그 조각(src/content/endings.json). 없으면 기본 엔딩만 */
   endings?: EndingsContent;
+  /** 졸음 게이지 규칙(src/content/drowse.json). 없으면 졸린 맵 없음 */
+  drowse?: DrowseContent;
 }
 
 /** 도감 항목. 열리면 스토리 플래그 codex_<id>가 켜진다(저장은 플래그에 실려 간다) */

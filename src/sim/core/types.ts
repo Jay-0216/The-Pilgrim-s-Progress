@@ -100,6 +100,8 @@ export interface WorldState {
   interact: InteractState;
   /** 동료 따라오기 발자취. 따라오는 동료가 없으면 키 없음 */
   party?: PartyState;
+  /** playerId → 졸음(마법의 땅, src/sim/systems/drowse.ts). 졸린 맵 밖이면 키 없음 */
+  drowse?: Record<string, number>;
 }
 
 export type Command =

@@ -1,0 +1,13 @@
+{
+  "maps": { "enchanted": { "clearFlag": "enchanted_done" } },
+  "max": 1000,
+  "idle": 4,
+  "walk": 1.2,
+  "run": 0.6,
+  "talkRelief": 700,
+  "traps": [
+    { "place": "arbor_e1", "radius": 2, "mul": 4 },
+    { "place": "arbor_e2", "radius": 2, "mul": 4 },
+    { "place": "arbor_e3", "radius": 2, "mul": 4 }
+  ]
+}

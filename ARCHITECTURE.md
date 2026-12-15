@@ -19,11 +19,11 @@
 | 경로 | 내용 |
 |---|---|
 | `src/sim/core` | `createWorld`·`step`, WorldState·Command 타입, 시드 RNG |
-| `src/sim/systems` | 이동·충돌, 대화, NPC 이동, 동료 따라오기(party·companions), 전투(combat*), 동료 전투 보조(companionAssist: 동료마다 `companions.json`의 assist로 치기·유인·치료), 가방·음식, 지닌 물건 효과(relics: 짐·갑옷이 걸음·구르기·달리기·받는 피해·공격을 바꾼다), 사물 사용(interact), 자세(bodyPose) |
+| `src/sim/systems` | 이동·충돌, 대화, NPC 이동, 동료 따라오기(party·companions), 전투(combat*), 동료 전투 보조(companionAssist: 동료마다 `companions.json`의 assist로 치기·유인·치료), 가방·음식, 지닌 물건 효과(relics: 짐·갑옷이 걸음·구르기·달리기·받는 피해·공격을 바꾼다), 사물 사용(interact), 자세(bodyPose), 마법의 땅 졸음 게이지(drowse: 수치는 `src/content/drowse.json`, 상태는 `WorldState.drowse`, 동료와 대화를 열면 줄어든다) |
 | `src/sim/story` | 스토리 엔진: 조건·컷신 액션 실행·주인공 이름·검사기. 도감 열기는 `codex` 액션 = 플래그 `codex_<id>`(저장 형식 그대로). 물건 쓰기는 `use` 트리거(가방의 '쓰기'), 되풀이할 이벤트는 `repeat`(use·talk만). 엔딩 조각(`endings.ts`)은 플래그 조건 붙은 narrate 액션 |
 | `src/sim/content` | 콘텐츠 타입, Tiled 맵 읽기, 몬스터·NPC 검사기 |
 | `src/content` | 콘텐츠 JSON과 묶음(`index.ts`의 `CONTENT`·`GAME_CONTENT`). 도감 `codex.json`, 갈림길 기록·에필로그 `endings.json`, 동료 `companions.json`. 게임 맵 `GAME_MAPS`(`maps/<지역>.json`, 생성물), 인물 `npcs/ch*.json`, 컷신 `events/ch*.json`. `CONTENT`는 임시 맵만 쓰는 기본 테스트용, `GAME_CONTENT`가 실제 게임 |
-| `src/game` | Phaser 씬(`scenes/WorldScene.ts`), 전투 화면·HUD, 컷신 표시(story), 소리 합성(audio), 대화·가방·설정·저장 메뉴(ui), 타이틀·월드 선택(title), 어두운 맵의 막(`darkness.ts`, 규칙은 `darknessRule.ts`) |
+| `src/game` | Phaser 씬(`scenes/WorldScene.ts`), 전투 화면·HUD, 컷신 표시(story), 소리 합성(audio), 대화·가방·설정·저장 메뉴(ui), 타이틀·월드 선택(title), 어두운 맵의 막(`darkness.ts`, 규칙은 `darknessRule.ts`), 졸음 막대(`ui/drowseHud.ts`) |
 | `src/save` | 저장 봉투·검증·마이그레이션·IndexedDB·월드 여러 개 |
 | `src/settings` | 설정(음량·키·흔들림·글자 크기·AI 모드)과 키 배치 |
 | `src/ai` | 로컬 AI(Ollama) 자유 대화: 프롬프트·입력 거르기·답 정리 |

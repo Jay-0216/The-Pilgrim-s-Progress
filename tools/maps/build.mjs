@@ -5,8 +5,9 @@ import { buildMap } from './lib.mjs';
 import ch1 from './regions/ch1.mjs';
 import ch2 from './regions/ch2.mjs';
 import ch3 from './regions/ch3.mjs';
+import ch4 from './regions/ch4.mjs';
 
-const specs = [...ch1, ...ch2, ...ch3];
+const specs = [...ch1, ...ch2, ...ch3, ...ch4];
 const ids = new Set();
 for (const spec of specs) {
   if (ids.has(spec.id)) throw new Error(`맵 id 중복 ${spec.id}`);

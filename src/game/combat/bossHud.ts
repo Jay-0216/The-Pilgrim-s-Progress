@@ -69,13 +69,13 @@ export class BossHud {
     const x = Math.round(w / 2 - BAR_W / 2);
     const y = 34;
     const k = m!.hp / maxHpFor(def!, m!.map);
-    this.name.setText(def!.name + (m!.phase >= 1 ? ' — 진지 모드' : '')).setPosition(w / 2, y - 3);
+    this.name.setText(def!.name).setPosition(w / 2, y - 3);
     this.bar.setAlpha(this.shown);
     this.bar.fillStyle(0x140c1e, 0.85).fillRect(x - 2, y - 2, BAR_W + 4, 12);
     this.bar.fillStyle(0x3e2a5c, 1).fillRect(x, y, BAR_W, 8);
     this.bar.fillStyle(m!.phase >= 1 ? 0xb04aa0 : 0x8a6ac8, 1).fillRect(x, y, Math.max(1, Math.round(BAR_W * k)), 8);
-    // 50% 눈금(2페이즈 경계)
-    this.bar.fillStyle(0xf0e0ff, 0.8).fillRect(x + BAR_W / 2, y - 2, 1, 12);
+    // 페이즈 경계 눈금(몬스터 정의의 hpBelow)
+    for (const ph of def!.phases) if (ph.hpBelow < 1) this.bar.fillStyle(0xf0e0ff, 0.8).fillRect(x + Math.round(BAR_W * ph.hpBelow), y - 2, 1, 12);
   }
 
   destroy(): void {

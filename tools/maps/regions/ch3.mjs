@@ -227,7 +227,10 @@ function fair() {
       cage_in: [36, 28], cage_faithful: [37, 28], letter_spot: [34, 31],
       fair_escape: [55, 26], hopeful_meet_spot: [55, 24], fair_east: [57, 17],
     },
-    warps: [[0, 17], [0, 18]].map(([x, y]) => ({ x, y, to: 'shadow_east' })),
+    warps: [
+      ...[[0, 17], [0, 18]].map(([x, y]) => ({ x, y, to: 'shadow_east' })),
+      ...[[59, 17], [59, 18]].map(([x, y]) => ({ x, y, to: 'lucre_west', need: 'verdict' })),
+    ],
   };
 }
 

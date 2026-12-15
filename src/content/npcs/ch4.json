@@ -1,0 +1,269 @@
+[
+ {
+  "id": "byends",
+  "name": "사심",
+  "persona": "말 잘하는 마을 '좋은 말'에서 온 신사. 날이 좋을 때만 신앙과 함께 걷는다.",
+  "color": "#c0a070",
+  "look": "bau",
+  "home": "byends_spot",
+  "entries": [
+   {
+    "node": "idle",
+    "priority": 0
+   }
+  ],
+  "nodes": {
+   "idle": {
+    "lines": [
+     "바람이 부는 대로 가는 게 지혜라오. 나는 신앙이 은 신발을 신고 햇빛 아래 걸을 때 함께 걷지."
+    ]
+   }
+  },
+  "tint": "#e8c898"
+ },
+ {
+  "id": "demas",
+  "name": "데마",
+  "persona": "이득의 언덕 은광 앞에 서서 지나가는 순례자를 부르는 사람.",
+  "color": "#d0d0e0",
+  "look": "ondol",
+  "home": "demas_spot",
+  "entries": [
+   {
+    "node": "after",
+    "priority": 1,
+    "when": {
+     "stageAtLeast": "stile"
+    }
+   },
+   {
+    "node": "idle",
+    "priority": 0
+   }
+  ],
+  "nodes": {
+   "idle": {
+    "lines": [
+     "이리 와 보시오! 조금만 파도 은이 나오오."
+    ]
+   },
+   "after": {
+    "lines": [
+     "(손짓만 한다) 다음에 오는 이는 들어오겠지…"
+    ]
+   }
+  },
+  "tint": "#f0f0ff"
+ },
+ {
+  "id": "despair",
+  "name": "거인 절망",
+  "persona": "의심의 성의 주인. 샛길로 들어선 순례자를 붙잡아 가둔다. 햇빛이 비치면 발작을 일으킨다.",
+  "color": "#606878",
+  "look": "ondol",
+  "home": "despair_home",
+  "entries": [
+   {
+    "node": "idle",
+    "priority": 0
+   }
+  ],
+  "nodes": {
+   "idle": {
+    "lines": [
+     "(코를 골며 잔다)"
+    ]
+   }
+  },
+  "tint": "#5a6070"
+ },
+ {
+  "id": "diffidence",
+  "name": "소심",
+  "persona": "거인 절망의 아내. 남편에게 포로들을 더 모질게 다루라고 부추긴다.",
+  "color": "#706070",
+  "look": "molly",
+  "home": "diffidence_home",
+  "entries": [
+   {
+    "node": "idle",
+    "priority": 0
+   }
+  ],
+  "nodes": {
+   "idle": {
+    "lines": [
+     "(남편 곁에서 잔다)"
+    ]
+   }
+  },
+  "tint": "#6a5a70"
+ },
+ {
+  "id": "knowledge",
+  "name": "지식",
+  "persona": "기쁨의 산 목자. 순례자에게 산의 이름과 길을 일러 준다.",
+  "color": "#80b0d0",
+  "look": "fin",
+  "home": "shep_1",
+  "entries": [
+   {
+    "node": "glass",
+    "priority": 1,
+    "when": {
+     "stage": "delectable",
+     "noFlag": "gate_seen"
+    }
+   },
+   {
+    "node": "idle",
+    "priority": 0
+   }
+  ],
+  "nodes": {
+   "idle": {
+    "lines": [
+     "이 산은 임마누엘의 땅이오. 여기서 천성이 보이지."
+    ]
+   },
+   "glass": {
+    "lines": [
+     "맑음이라는 언덕 꼭대기(남동쪽)에서 망원경을 써 보시오."
+    ]
+   }
+  },
+  "tint": "#b0d8f8"
+ },
+ {
+  "id": "experience",
+  "name": "경험",
+  "persona": "기쁨의 산 목자. 오류의 언덕과 조심의 산을 보여 준다.",
+  "color": "#a0c080",
+  "look": "dubu",
+  "home": "shep_2",
+  "entries": [
+   {
+    "node": "idle",
+    "priority": 0
+   }
+  ],
+  "nodes": {
+   "idle": {
+    "lines": [
+     "북쪽 오류의 언덕 끝은 낭떠러지요. 내려다보면 아래에 부서진 이들이 있소."
+    ]
+   }
+  },
+  "tint": "#c8e8a8"
+ },
+ {
+  "id": "shep_watchful",
+  "name": "경계",
+  "persona": "기쁨의 산 목자. 산비탈 옆길 문을 보여 주며 경고한다.",
+  "color": "#d0b070",
+  "look": "bau",
+  "home": "shep_3",
+  "entries": [
+   {
+    "node": "idle",
+    "priority": 0
+   }
+  ],
+  "nodes": {
+   "idle": {
+    "lines": [
+     "동쪽 산비탈 문은 위선자들이 들어가는 옆길이오. 가까이 가지 마시오."
+    ]
+   }
+  },
+  "tint": "#f0d898"
+ },
+ {
+  "id": "sincere",
+  "name": "성실",
+  "persona": "기쁨의 산 목자. 길 안내 쪽지를 써 준다.",
+  "color": "#c090b0",
+  "look": "molly",
+  "home": "shep_4",
+  "entries": [
+   {
+    "node": "idle",
+    "priority": 0
+   }
+  ],
+  "nodes": {
+   "idle": {
+    "lines": [
+     "아첨꾼을 조심하고, 마법의 땅에서는 잠들지 마시오."
+    ]
+   }
+  },
+  "tint": "#e8b8d8"
+ },
+ {
+  "id": "ignorance",
+  "name": "무지",
+  "persona": "자만의 나라에서 작은 굽은 길로 들어온 젊은이. 자기 마음이 좋으니 천성 문이 열릴 거라 여긴다.",
+  "color": "#c0b090",
+  "look": "fin",
+  "home": "ignorance_home",
+  "entries": [
+   {
+    "node": "idle",
+    "priority": 0
+   }
+  ],
+  "nodes": {
+   "idle": {
+    "lines": [
+     "나는 내 마음을 아오. 내 마음은 좋소. 걱정 마시오."
+    ]
+   }
+  },
+  "tint": "#e0d0a8"
+ },
+ {
+  "id": "flatterer",
+  "name": "아첨꾼",
+  "persona": "흰 옷을 걸친 검은 사람. 같은 곳으로 간다며 순례자를 엉뚱한 길로 이끈다.",
+  "color": "#e8e8e8",
+  "look": "ondol",
+  "home": "flatterer_home",
+  "entries": [
+   {
+    "node": "idle",
+    "priority": 0
+   }
+  ],
+  "nodes": {
+   "idle": {
+    "lines": [
+     "(흰 옷깃을 여민다)"
+    ]
+   }
+  },
+  "tint": "#303030"
+ },
+ {
+  "id": "atheist",
+  "name": "무신론자",
+  "persona": "천성 반대쪽에서 걸어오는 사람. 이십 년을 찾았지만 그런 곳은 없었다고 비웃는다.",
+  "color": "#a09080",
+  "look": "dubu",
+  "home": "atheist_home",
+  "entries": [
+   {
+    "node": "idle",
+    "priority": 0
+   }
+  ],
+  "nodes": {
+   "idle": {
+    "lines": [
+     "하하! 천성이라니."
+    ]
+   }
+  },
+  "tint": "#c0b0a0"
+ }
+]

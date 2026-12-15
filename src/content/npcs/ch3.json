@@ -369,6 +369,48 @@
   "home": "hopeful_home",
   "entries": [
    {
+    "node": "cell",
+    "priority": 2,
+    "when": {
+     "stage": "castle"
+    }
+   },
+   {
+    "node": "castle_escape",
+    "priority": 2,
+    "when": {
+     "stage": "castle_escape"
+    }
+   },
+   {
+    "node": "delectable",
+    "priority": 1,
+    "when": {
+     "stage": "delectable"
+    }
+   },
+   {
+    "node": "conceit",
+    "priority": 1,
+    "when": {
+     "stage": "conceit"
+    }
+   },
+   {
+    "node": "enchanted",
+    "priority": 1,
+    "when": {
+     "stage": "enchanted"
+    }
+   },
+   {
+    "node": "beulah",
+    "priority": 1,
+    "when": {
+     "stageAtLeast": "beulah"
+    }
+   },
+   {
     "node": "idle",
     "priority": 0
    }
@@ -377,6 +419,40 @@
    "idle": {
     "lines": [
      "함께 가요, 형제여."
+    ]
+   },
+   "cell": {
+    "lines": [
+     "형제여, 아볼루온도 이기셨잖아요. 사망의 골짜기도 지나왔고요. 조금만 더 견뎌요.",
+     "우리 기도해요. 밤새 기도해요."
+    ]
+   },
+   "castle_escape": {
+    "lines": [
+     "열쇠예요! 문마다 대 봐요. 거인이 깨기 전에요."
+    ]
+   },
+   "delectable": {
+    "lines": [
+     "목자들이 그러는데, 맑음 언덕에서 천성 문이 보인대요!"
+    ]
+   },
+   "conceit": {
+    "lines": [
+     "목자들이 준 쪽지 있죠? 아첨꾼을 조심하라고 했어요."
+    ]
+   },
+   "enchanted": {
+    "lines": [
+     "(하품) 형제여, 제가 어떻게 이 길에 들어섰는지 얘기해 드릴까요? 시장에서 산 것들이 다 헛것이라는 걸 그때 알았어요.",
+     "처음엔 죄를 생각하는 것도 싫었어요. 그런데 신실이 죽는 걸 보고 마음이 바뀌었어요.",
+     "기도하고 또 기도했어요. 그러다 어느 날 마음에 빛이 비쳤어요.",
+     "잠이 깨네요! 이렇게 얘기하며 가요."
+    ]
+   },
+   "beulah": {
+    "lines": [
+     "새소리 들려요? 여기는 해가 지지 않는대요."
     ]
    }
   },
