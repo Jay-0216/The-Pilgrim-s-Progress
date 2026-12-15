@@ -1,73 +1,74 @@
 {
-  "order": [
-    "faithful",
-    "hopeful"
-  ],
-  "meet": {},
-  "assist": {
-    "faithful": {
-      "strike": {
-        "damage": 9,
-        "cooldown": 34,
-        "reach": 1.4,
-        "finish": true
-      },
-      "taunt": {
-        "cooldown": 240,
-        "lure": 40,
-        "range": 6,
-        "firstDelay": 60
-      },
-      "lines": {
-        "join": [
-          "크리스천, 내가 곁에 있네!",
-          "혼자 싸우게 두지 않겠네."
-        ],
-        "strike": [
-          "물러가라!",
-          "이 길은 막지 못한다!",
-          "하앗!"
-        ],
-        "flee": [
-          "조심하게, 크게 휘두른다!",
-          "한 걸음 물러서세!"
-        ],
-        "taunt": [
-          "이쪽이다! 나를 상대해라!",
-          "크리스천, 지금이야!"
-        ]
-      }
-    },
-    "hopeful": {
-      "strike": {
-        "damage": 6,
-        "cooldown": 40,
-        "reach": 1.3,
-        "finish": true
-      },
-      "heal": {
-        "cooldown": 500,
-        "hpBelow": 0.35,
-        "heal": 30
-      },
-      "lines": {
-        "join": [
-          "형제여, 함께 가요!",
-          "제가 도울게요!"
-        ],
-        "strike": [
-          "에잇!",
-          "물러가라!"
-        ],
-        "flee": [
-          "피해요, 크게 옵니다!",
-          "뒤로요!"
-        ],
-        "heal": [
-          "힘내요, 이 잎을 받아요!",
-          "아직 끝나지 않았어요. 받아요!"
-        ]
-      }
-    }
+ "order": [
+  "pliable",
+  "faithful",
+  "hopeful"
+ ],
+ "meet": {},
+ "assist": {
+  "faithful": {
+   "strike": {
+    "damage": 9,
+    "cooldown": 34,
+    "reach": 1.4,
+    "finish": true
+   },
+   "taunt": {
+    "cooldown": 240,
+    "lure": 40,
+    "range": 6,
+    "firstDelay": 60
+   },
+   "lines": {
+    "join": [
+     "크리스천, 내가 곁에 있네!",
+     "혼자 싸우게 두지 않겠네."
+    ],
+    "strike": [
+     "물러가라!",
+     "이 길은 막지 못한다!",
+     "하앗!"
+    ],
+    "flee": [
+     "조심하게, 크게 휘두른다!",
+     "한 걸음 물러서세!"
+    ],
+    "taunt": [
+     "이쪽이다! 나를 상대해라!",
+     "크리스천, 지금이야!"
+    ]
+   }
+  },
+  "hopeful": {
+   "strike": {
+    "damage": 6,
+    "cooldown": 40,
+    "reach": 1.3,
+    "finish": true
+   },
+   "heal": {
+    "cooldown": 500,
+    "hpBelow": 0.35,
+    "heal": 30
+   },
+   "lines": {
+    "join": [
+     "형제여, 함께 가요!",
+     "제가 도울게요!"
+    ],
+    "strike": [
+     "에잇!",
+     "물러가라!"
+    ],
+    "flee": [
+     "피해요, 크게 옵니다!",
+     "뒤로요!"
+    ],
+    "heal": [
+     "힘내요, 이 잎을 받아요!",
+     "아직 끝나지 않았어요. 받아요!"
+    ]
+   }
   }
+ }
 }

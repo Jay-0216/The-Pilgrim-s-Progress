@@ -1,564 +1,1232 @@
 [
-  {
-    "id": "shadow_blob",
-    "name": "그림자 방울",
-    "maxHp": 30,
-    "radius": 0.4,
-    "speed": 1.3,
-    "aggroRange": 5,
-    "leashRange": 9,
-    "movement": "walk",
-    "hurtTicks": 8,
-    "weight": 0,
-    "phases": [
-      {
-        "hpBelow": 1,
-        "patterns": [
-          {
-            "id": "tackle",
-            "minRange": 0,
-            "maxRange": 2.2,
-            "cooldown": 30,
-            "steps": [
-              {
-                "kind": "telegraph",
-                "ticks": 14,
-                "reaim": true,
-                "area": {
-                  "shape": "line",
-                  "length": 2.3,
-                  "width": 0.9
-                }
-              },
-              {
-                "kind": "attack",
-                "ticks": 6,
-                "move": 7,
-                "hitbox": {
-                  "shape": "circle",
-                  "forward": 0,
-                  "radius": 0.45
-                },
-                "damage": 12,
-                "knockback": 0.8
-              },
-              {
-                "kind": "recover",
-                "ticks": 24
-              }
-            ]
-          }
-        ]
-      }
+ {
+  "id": "shadow_blob",
+  "name": "그림자 방울",
+  "maxHp": 30,
+  "radius": 0.4,
+  "speed": 1.3,
+  "aggroRange": 5,
+  "leashRange": 9,
+  "movement": "walk",
+  "hurtTicks": 8,
+  "weight": 0,
+  "phases": [
+   {
+    "hpBelow": 1,
+    "patterns": [
+     {
+      "id": "tackle",
+      "minRange": 0,
+      "maxRange": 2.2,
+      "cooldown": 30,
+      "steps": [
+       {
+        "kind": "telegraph",
+        "ticks": 14,
+        "reaim": true,
+        "area": {
+         "shape": "line",
+         "length": 2.3,
+         "width": 0.9
+        }
+       },
+       {
+        "kind": "attack",
+        "ticks": 6,
+        "move": 7,
+        "hitbox": {
+         "shape": "circle",
+         "forward": 0,
+         "radius": 0.45
+        },
+        "damage": 12,
+        "knockback": 0.8
+       },
+       {
+        "kind": "recover",
+        "ticks": 24
+       }
+      ]
+     }
     ]
-  },
-  {
-    "id": "shadow_bat",
-    "name": "그림자 박쥐",
-    "maxHp": 18,
-    "radius": 0.35,
-    "speed": 3,
-    "aggroRange": 6,
-    "leashRange": 10,
-    "movement": "orbit",
-    "orbitRadius": 2.8,
-    "flying": true,
-    "hurtTicks": 6,
-    "weight": 0,
-    "phases": [
-      {
-        "hpBelow": 1,
-        "patterns": [
-          {
-            "id": "dive",
-            "minRange": 1.5,
-            "maxRange": 4.5,
-            "cooldown": 50,
-            "steps": [
-              {
-                "kind": "telegraph",
-                "ticks": 12,
-                "reaim": true,
-                "area": {
-                  "shape": "line",
-                  "length": 4.6,
-                  "width": 0.8
-                }
-              },
-              {
-                "kind": "attack",
-                "ticks": 9,
-                "move": 10,
-                "hitbox": {
-                  "shape": "circle",
-                  "forward": 0,
-                  "radius": 0.4
-                },
-                "damage": 10,
-                "knockback": 0.6
-              },
-              {
-                "kind": "recover",
-                "ticks": 18
-              }
-            ]
-          }
-        ]
-      }
+   }
+  ]
+ },
+ {
+  "id": "shadow_bat",
+  "name": "그림자 박쥐",
+  "maxHp": 18,
+  "radius": 0.35,
+  "speed": 3,
+  "aggroRange": 6,
+  "leashRange": 10,
+  "movement": "orbit",
+  "orbitRadius": 2.8,
+  "flying": true,
+  "hurtTicks": 6,
+  "weight": 0,
+  "phases": [
+   {
+    "hpBelow": 1,
+    "patterns": [
+     {
+      "id": "dive",
+      "minRange": 1.5,
+      "maxRange": 4.5,
+      "cooldown": 50,
+      "steps": [
+       {
+        "kind": "telegraph",
+        "ticks": 12,
+        "reaim": true,
+        "area": {
+         "shape": "line",
+         "length": 4.6,
+         "width": 0.8
+        }
+       },
+       {
+        "kind": "attack",
+        "ticks": 9,
+        "move": 10,
+        "hitbox": {
+         "shape": "circle",
+         "forward": 0,
+         "radius": 0.4
+        },
+        "damage": 10,
+        "knockback": 0.6
+       },
+       {
+        "kind": "recover",
+        "ticks": 18
+       }
+      ]
+     }
     ]
-  },
-  {
-    "id": "shadow_wolf",
-    "name": "그림자 늑대",
-    "maxHp": 70,
-    "radius": 0.45,
-    "speed": 2.6,
-    "aggroRange": 6,
-    "leashRange": 12,
-    "movement": "walk",
-    "hurtTicks": 4,
-    "weight": 0.5,
-    "phases": [
-      {
-        "hpBelow": 1,
-        "patterns": [
-          {
-            "id": "bite3",
-            "minRange": 0,
-            "maxRange": 1.6,
-            "cooldown": 40,
-            "weight": 2,
-            "steps": [
-              {
-                "kind": "telegraph",
-                "ticks": 9,
-                "reaim": true,
-                "area": {
-                  "shape": "cone",
-                  "radius": 1.5,
-                  "angle": 90
-                }
-              },
-              {
-                "kind": "attack",
-                "ticks": 3,
-                "move": 3,
-                "hitbox": {
-                  "shape": "cone",
-                  "radius": 1.4,
-                  "angle": 90
-                },
-                "damage": 8,
-                "knockback": 0.3
-              },
-              {
-                "kind": "telegraph",
-                "ticks": 6,
-                "reaim": true,
-                "area": {
-                  "shape": "cone",
-                  "radius": 1.5,
-                  "angle": 90
-                }
-              },
-              {
-                "kind": "attack",
-                "ticks": 3,
-                "move": 3,
-                "hitbox": {
-                  "shape": "cone",
-                  "radius": 1.4,
-                  "angle": 90
-                },
-                "damage": 8,
-                "knockback": 0.3
-              },
-              {
-                "kind": "telegraph",
-                "ticks": 12,
-                "reaim": true,
-                "area": {
-                  "shape": "cone",
-                  "radius": 1.8,
-                  "angle": 110
-                }
-              },
-              {
-                "kind": "attack",
-                "ticks": 4,
-                "move": 5,
-                "hitbox": {
-                  "shape": "cone",
-                  "radius": 1.7,
-                  "angle": 110
-                },
-                "damage": 18,
-                "knockback": 1
-              },
-              {
-                "kind": "recover",
-                "ticks": 26
-              }
-            ]
-          },
-          {
-            "id": "charge",
-            "minRange": 3.2,
-            "maxRange": 7,
-            "cooldown": 60,
-            "steps": [
-              {
-                "kind": "telegraph",
-                "ticks": 14,
-                "reaim": true,
-                "area": {
-                  "shape": "line",
-                  "length": 5.2,
-                  "width": 1
-                }
-              },
-              {
-                "kind": "attack",
-                "ticks": 9,
-                "move": 11,
-                "hitbox": {
-                  "shape": "circle",
-                  "forward": 0,
-                  "radius": 0.5
-                },
-                "damage": 14,
-                "knockback": 1
-              },
-              {
-                "kind": "recover",
-                "ticks": 20
-              }
-            ]
-          }
-        ]
-      }
+   }
+  ]
+ },
+ {
+  "id": "shadow_wolf",
+  "name": "그림자 늑대",
+  "maxHp": 70,
+  "radius": 0.45,
+  "speed": 2.6,
+  "aggroRange": 6,
+  "leashRange": 12,
+  "movement": "walk",
+  "hurtTicks": 4,
+  "weight": 0.5,
+  "phases": [
+   {
+    "hpBelow": 1,
+    "patterns": [
+     {
+      "id": "bite3",
+      "minRange": 0,
+      "maxRange": 1.6,
+      "cooldown": 40,
+      "weight": 2,
+      "steps": [
+       {
+        "kind": "telegraph",
+        "ticks": 9,
+        "reaim": true,
+        "area": {
+         "shape": "cone",
+         "radius": 1.5,
+         "angle": 90
+        }
+       },
+       {
+        "kind": "attack",
+        "ticks": 3,
+        "move": 3,
+        "hitbox": {
+         "shape": "cone",
+         "radius": 1.4,
+         "angle": 90
+        },
+        "damage": 8,
+        "knockback": 0.3
+       },
+       {
+        "kind": "telegraph",
+        "ticks": 6,
+        "reaim": true,
+        "area": {
+         "shape": "cone",
+         "radius": 1.5,
+         "angle": 90
+        }
+       },
+       {
+        "kind": "attack",
+        "ticks": 3,
+        "move": 3,
+        "hitbox": {
+         "shape": "cone",
+         "radius": 1.4,
+         "angle": 90
+        },
+        "damage": 8,
+        "knockback": 0.3
+       },
+       {
+        "kind": "telegraph",
+        "ticks": 12,
+        "reaim": true,
+        "area": {
+         "shape": "cone",
+         "radius": 1.8,
+         "angle": 110
+        }
+       },
+       {
+        "kind": "attack",
+        "ticks": 4,
+        "move": 5,
+        "hitbox": {
+         "shape": "cone",
+         "radius": 1.7,
+         "angle": 110
+        },
+        "damage": 18,
+        "knockback": 1
+       },
+       {
+        "kind": "recover",
+        "ticks": 26
+       }
+      ]
+     },
+     {
+      "id": "charge",
+      "minRange": 3.2,
+      "maxRange": 7,
+      "cooldown": 60,
+      "steps": [
+       {
+        "kind": "telegraph",
+        "ticks": 14,
+        "reaim": true,
+        "area": {
+         "shape": "line",
+         "length": 5.2,
+         "width": 1
+        }
+       },
+       {
+        "kind": "attack",
+        "ticks": 9,
+        "move": 11,
+        "hitbox": {
+         "shape": "circle",
+         "forward": 0,
+         "radius": 0.5
+        },
+        "damage": 14,
+        "knockback": 1
+       },
+       {
+        "kind": "recover",
+        "ticks": 20
+       }
+      ]
+     }
     ]
-  },
-  {
-    "id": "slime_green",
-    "name": "초록 슬라임",
-    "maxHp": 30,
-    "radius": 0.4,
-    "speed": 1.3,
-    "aggroRange": 5,
-    "leashRange": 9,
-    "movement": "walk",
-    "hurtTicks": 8,
-    "weight": 0,
-    "phases": [
-      {
-        "hpBelow": 1,
-        "patterns": [
-          {
-            "id": "tackle",
-            "minRange": 0,
-            "maxRange": 2.2,
-            "cooldown": 30,
-            "steps": [
-              {
-                "kind": "telegraph",
-                "ticks": 14,
-                "reaim": true,
-                "area": {
-                  "shape": "line",
-                  "length": 2.3,
-                  "width": 0.9
-                }
-              },
-              {
-                "kind": "attack",
-                "ticks": 6,
-                "move": 7,
-                "hitbox": {
-                  "shape": "circle",
-                  "forward": 0,
-                  "radius": 0.45
-                },
-                "damage": 12,
-                "knockback": 0.8
-              },
-              {
-                "kind": "recover",
-                "ticks": 24
-              }
-            ]
-          }
-        ]
-      }
+   }
+  ]
+ },
+ {
+  "id": "slime_green",
+  "name": "초록 슬라임",
+  "maxHp": 30,
+  "radius": 0.4,
+  "speed": 1.3,
+  "aggroRange": 5,
+  "leashRange": 9,
+  "movement": "walk",
+  "hurtTicks": 8,
+  "weight": 0,
+  "phases": [
+   {
+    "hpBelow": 1,
+    "patterns": [
+     {
+      "id": "tackle",
+      "minRange": 0,
+      "maxRange": 2.2,
+      "cooldown": 30,
+      "steps": [
+       {
+        "kind": "telegraph",
+        "ticks": 14,
+        "reaim": true,
+        "area": {
+         "shape": "line",
+         "length": 2.3,
+         "width": 0.9
+        }
+       },
+       {
+        "kind": "attack",
+        "ticks": 6,
+        "move": 7,
+        "hitbox": {
+         "shape": "circle",
+         "forward": 0,
+         "radius": 0.45
+        },
+        "damage": 12,
+        "knockback": 0.8
+       },
+       {
+        "kind": "recover",
+        "ticks": 24
+       }
+      ]
+     }
     ]
-  },
-  {
-    "id": "slime_blue",
-    "name": "파랑 슬라임",
-    "maxHp": 18,
-    "radius": 0.35,
-    "speed": 2.6,
-    "aggroRange": 6,
-    "leashRange": 10,
-    "movement": "orbit",
-    "orbitRadius": 2.8,
-    "hurtTicks": 6,
-    "weight": 0,
-    "phases": [
-      {
-        "hpBelow": 1,
-        "patterns": [
-          {
-            "id": "dive",
-            "minRange": 1.5,
-            "maxRange": 4.5,
-            "cooldown": 50,
-            "steps": [
-              {
-                "kind": "telegraph",
-                "ticks": 12,
-                "reaim": true,
-                "area": {
-                  "shape": "line",
-                  "length": 4.6,
-                  "width": 0.8
-                }
-              },
-              {
-                "kind": "attack",
-                "ticks": 9,
-                "move": 10,
-                "hitbox": {
-                  "shape": "circle",
-                  "forward": 0,
-                  "radius": 0.4
-                },
-                "damage": 10,
-                "knockback": 0.6
-              },
-              {
-                "kind": "recover",
-                "ticks": 18
-              }
-            ]
-          }
-        ]
-      }
+   }
+  ]
+ },
+ {
+  "id": "slime_blue",
+  "name": "파랑 슬라임",
+  "maxHp": 18,
+  "radius": 0.35,
+  "speed": 2.6,
+  "aggroRange": 6,
+  "leashRange": 10,
+  "movement": "orbit",
+  "orbitRadius": 2.8,
+  "hurtTicks": 6,
+  "weight": 0,
+  "phases": [
+   {
+    "hpBelow": 1,
+    "patterns": [
+     {
+      "id": "dive",
+      "minRange": 1.5,
+      "maxRange": 4.5,
+      "cooldown": 50,
+      "steps": [
+       {
+        "kind": "telegraph",
+        "ticks": 12,
+        "reaim": true,
+        "area": {
+         "shape": "line",
+         "length": 4.6,
+         "width": 0.8
+        }
+       },
+       {
+        "kind": "attack",
+        "ticks": 9,
+        "move": 10,
+        "hitbox": {
+         "shape": "circle",
+         "forward": 0,
+         "radius": 0.4
+        },
+        "damage": 10,
+        "knockback": 0.6
+       },
+       {
+        "kind": "recover",
+        "ticks": 18
+       }
+      ]
+     }
     ]
-  },
-  {
-    "id": "slime_big",
-    "name": "큰 슬라임",
-    "maxHp": 70,
-    "radius": 0.45,
-    "speed": 2.6,
-    "aggroRange": 6,
-    "leashRange": 12,
-    "movement": "walk",
-    "hurtTicks": 4,
-    "weight": 0.5,
-    "phases": [
-      {
-        "hpBelow": 1,
-        "patterns": [
-          {
-            "id": "bite3",
-            "minRange": 0,
-            "maxRange": 1.6,
-            "cooldown": 40,
-            "weight": 2,
-            "steps": [
-              {
-                "kind": "telegraph",
-                "ticks": 9,
-                "reaim": true,
-                "area": {
-                  "shape": "cone",
-                  "radius": 1.5,
-                  "angle": 90
-                }
-              },
-              {
-                "kind": "attack",
-                "ticks": 3,
-                "move": 3,
-                "hitbox": {
-                  "shape": "cone",
-                  "radius": 1.4,
-                  "angle": 90
-                },
-                "damage": 8,
-                "knockback": 0.3
-              },
-              {
-                "kind": "telegraph",
-                "ticks": 6,
-                "reaim": true,
-                "area": {
-                  "shape": "cone",
-                  "radius": 1.5,
-                  "angle": 90
-                }
-              },
-              {
-                "kind": "attack",
-                "ticks": 3,
-                "move": 3,
-                "hitbox": {
-                  "shape": "cone",
-                  "radius": 1.4,
-                  "angle": 90
-                },
-                "damage": 8,
-                "knockback": 0.3
-              },
-              {
-                "kind": "telegraph",
-                "ticks": 12,
-                "reaim": true,
-                "area": {
-                  "shape": "cone",
-                  "radius": 1.8,
-                  "angle": 110
-                }
-              },
-              {
-                "kind": "attack",
-                "ticks": 4,
-                "move": 5,
-                "hitbox": {
-                  "shape": "cone",
-                  "radius": 1.7,
-                  "angle": 110
-                },
-                "damage": 18,
-                "knockback": 1
-              },
-              {
-                "kind": "recover",
-                "ticks": 26
-              }
-            ]
-          },
-          {
-            "id": "charge",
-            "minRange": 3.2,
-            "maxRange": 7,
-            "cooldown": 60,
-            "steps": [
-              {
-                "kind": "telegraph",
-                "ticks": 14,
-                "reaim": true,
-                "area": {
-                  "shape": "line",
-                  "length": 5.2,
-                  "width": 1
-                }
-              },
-              {
-                "kind": "attack",
-                "ticks": 9,
-                "move": 11,
-                "hitbox": {
-                  "shape": "circle",
-                  "forward": 0,
-                  "radius": 0.5
-                },
-                "damage": 14,
-                "knockback": 1
-              },
-              {
-                "kind": "recover",
-                "ticks": 20
-              }
-            ]
-          }
-        ]
-      }
+   }
+  ]
+ },
+ {
+  "id": "slime_big",
+  "name": "큰 슬라임",
+  "maxHp": 70,
+  "radius": 0.45,
+  "speed": 2.6,
+  "aggroRange": 6,
+  "leashRange": 12,
+  "movement": "walk",
+  "hurtTicks": 4,
+  "weight": 0.5,
+  "phases": [
+   {
+    "hpBelow": 1,
+    "patterns": [
+     {
+      "id": "bite3",
+      "minRange": 0,
+      "maxRange": 1.6,
+      "cooldown": 40,
+      "weight": 2,
+      "steps": [
+       {
+        "kind": "telegraph",
+        "ticks": 9,
+        "reaim": true,
+        "area": {
+         "shape": "cone",
+         "radius": 1.5,
+         "angle": 90
+        }
+       },
+       {
+        "kind": "attack",
+        "ticks": 3,
+        "move": 3,
+        "hitbox": {
+         "shape": "cone",
+         "radius": 1.4,
+         "angle": 90
+        },
+        "damage": 8,
+        "knockback": 0.3
+       },
+       {
+        "kind": "telegraph",
+        "ticks": 6,
+        "reaim": true,
+        "area": {
+         "shape": "cone",
+         "radius": 1.5,
+         "angle": 90
+        }
+       },
+       {
+        "kind": "attack",
+        "ticks": 3,
+        "move": 3,
+        "hitbox": {
+         "shape": "cone",
+         "radius": 1.4,
+         "angle": 90
+        },
+        "damage": 8,
+        "knockback": 0.3
+       },
+       {
+        "kind": "telegraph",
+        "ticks": 12,
+        "reaim": true,
+        "area": {
+         "shape": "cone",
+         "radius": 1.8,
+         "angle": 110
+        }
+       },
+       {
+        "kind": "attack",
+        "ticks": 4,
+        "move": 5,
+        "hitbox": {
+         "shape": "cone",
+         "radius": 1.7,
+         "angle": 110
+        },
+        "damage": 18,
+        "knockback": 1
+       },
+       {
+        "kind": "recover",
+        "ticks": 26
+       }
+      ]
+     },
+     {
+      "id": "charge",
+      "minRange": 3.2,
+      "maxRange": 7,
+      "cooldown": 60,
+      "steps": [
+       {
+        "kind": "telegraph",
+        "ticks": 14,
+        "reaim": true,
+        "area": {
+         "shape": "line",
+         "length": 5.2,
+         "width": 1
+        }
+       },
+       {
+        "kind": "attack",
+        "ticks": 9,
+        "move": 11,
+        "hitbox": {
+         "shape": "circle",
+         "forward": 0,
+         "radius": 0.5
+        },
+        "damage": 14,
+        "knockback": 1
+       },
+       {
+        "kind": "recover",
+        "ticks": 20
+       }
+      ]
+     }
     ]
-  },
-  {
-    "id": "scarecrow",
-    "name": "허수아비",
-    "maxHp": 999,
-    "radius": 0.4,
-    "speed": 0,
-    "aggroRange": 0,
-    "leashRange": 99,
-    "movement": "walk",
-    "hurtTicks": 6,
-    "weight": 1,
-    "phases": [
-      {
-        "hpBelow": 1,
-        "patterns": [
-          {
-            "id": "stand",
-            "minRange": 99,
-            "maxRange": 99,
-            "cooldown": 0,
-            "steps": [
-              {
-                "kind": "recover",
-                "ticks": 1
-              }
-            ]
-          }
-        ]
-      }
+   }
+  ]
+ },
+ {
+  "id": "scarecrow",
+  "name": "허수아비",
+  "maxHp": 999,
+  "radius": 0.4,
+  "speed": 0,
+  "aggroRange": 0,
+  "leashRange": 99,
+  "movement": "walk",
+  "hurtTicks": 6,
+  "weight": 1,
+  "phases": [
+   {
+    "hpBelow": 1,
+    "patterns": [
+     {
+      "id": "stand",
+      "minRange": 99,
+      "maxRange": 99,
+      "cooldown": 0,
+      "steps": [
+       {
+        "kind": "recover",
+        "ticks": 1
+       }
+      ]
+     }
     ]
-  },
-  {
-    "id": "scarecrow_swing",
-    "name": "휘두르는 허수아비",
-    "maxHp": 999,
-    "radius": 0.4,
-    "speed": 0,
-    "aggroRange": 2.6,
-    "leashRange": 99,
-    "movement": "walk",
-    "hurtTicks": 6,
-    "weight": 1,
-    "phases": [
-      {
-        "hpBelow": 1,
-        "patterns": [
-          {
-            "id": "swat",
-            "minRange": 0,
-            "maxRange": 2.4,
-            "cooldown": 30,
-            "steps": [
-              {
-                "kind": "telegraph",
-                "ticks": 22,
-                "reaim": true,
-                "area": {
-                  "shape": "cone",
-                  "radius": 2,
-                  "angle": 120
-                }
-              },
-              {
-                "kind": "attack",
-                "ticks": 4,
-                "hitbox": {
-                  "shape": "cone",
-                  "radius": 1.9,
-                  "angle": 120
-                },
-                "damage": 3,
-                "knockback": 0.3
-              },
-              {
-                "kind": "recover",
-                "ticks": 26
-              }
-            ]
-          }
-        ]
-      }
+   }
+  ]
+ },
+ {
+  "id": "scarecrow_swing",
+  "name": "휘두르는 허수아비",
+  "maxHp": 999,
+  "radius": 0.4,
+  "speed": 0,
+  "aggroRange": 2.6,
+  "leashRange": 99,
+  "movement": "walk",
+  "hurtTicks": 6,
+  "weight": 1,
+  "phases": [
+   {
+    "hpBelow": 1,
+    "patterns": [
+     {
+      "id": "swat",
+      "minRange": 0,
+      "maxRange": 2.4,
+      "cooldown": 30,
+      "steps": [
+       {
+        "kind": "telegraph",
+        "ticks": 22,
+        "reaim": true,
+        "area": {
+         "shape": "cone",
+         "radius": 2,
+         "angle": 120
+        }
+       },
+       {
+        "kind": "attack",
+        "ticks": 4,
+        "hitbox": {
+         "shape": "cone",
+         "radius": 1.9,
+         "angle": 120
+        },
+        "damage": 3,
+        "knockback": 0.3
+       },
+       {
+        "kind": "recover",
+        "ticks": 26
+       }
+      ]
+     }
     ]
+   }
+  ]
+ },
+ {
+  "id": "gloom",
+  "name": "근심 그림자",
+  "maxHp": 30,
+  "radius": 0.4,
+  "speed": 1.3,
+  "aggroRange": 5.5,
+  "leashRange": 9,
+  "movement": "walk",
+  "hurtTicks": 8,
+  "weight": 0,
+  "phases": [
+   {
+    "hpBelow": 1,
+    "patterns": [
+     {
+      "id": "tackle",
+      "minRange": 0,
+      "maxRange": 2.2,
+      "cooldown": 30,
+      "steps": [
+       {
+        "kind": "telegraph",
+        "ticks": 14,
+        "reaim": true,
+        "area": {
+         "shape": "line",
+         "length": 2.3,
+         "width": 0.9
+        }
+       },
+       {
+        "kind": "attack",
+        "ticks": 6,
+        "move": 7,
+        "hitbox": {
+         "shape": "circle",
+         "forward": 0,
+         "radius": 0.45
+        },
+        "damage": 12,
+        "knockback": 0.8
+       },
+       {
+        "kind": "recover",
+        "ticks": 24
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "forced": true,
+  "look": {
+   "sheet": "shadow_blob",
+   "tint": 9079464
   }
+ },
+ {
+  "id": "mud_blob",
+  "name": "늪 진흙",
+  "maxHp": 26,
+  "radius": 0.4,
+  "speed": 1.1,
+  "aggroRange": 4.5,
+  "leashRange": 9,
+  "movement": "walk",
+  "hurtTicks": 8,
+  "weight": 0,
+  "phases": [
+   {
+    "hpBelow": 1,
+    "patterns": [
+     {
+      "id": "tackle",
+      "minRange": 0,
+      "maxRange": 2.2,
+      "cooldown": 30,
+      "steps": [
+       {
+        "kind": "telegraph",
+        "ticks": 14,
+        "reaim": true,
+        "area": {
+         "shape": "line",
+         "length": 2.3,
+         "width": 0.9
+        }
+       },
+       {
+        "kind": "attack",
+        "ticks": 6,
+        "move": 7,
+        "hitbox": {
+         "shape": "circle",
+         "forward": 0,
+         "radius": 0.45
+        },
+        "damage": 12,
+        "knockback": 0.8
+       },
+       {
+        "kind": "recover",
+        "ticks": 24
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "forced": true,
+  "look": {
+   "sheet": "slime_green",
+   "tint": 10123848
+  }
+ },
+ {
+  "id": "mud_big",
+  "name": "늪의 큰 진흙",
+  "maxHp": 90,
+  "radius": 0.45,
+  "speed": 2.0,
+  "aggroRange": 6,
+  "leashRange": 14,
+  "movement": "walk",
+  "hurtTicks": 4,
+  "weight": 0.5,
+  "phases": [
+   {
+    "hpBelow": 1,
+    "patterns": [
+     {
+      "id": "bite3",
+      "minRange": 0,
+      "maxRange": 1.6,
+      "cooldown": 40,
+      "weight": 2,
+      "steps": [
+       {
+        "kind": "telegraph",
+        "ticks": 9,
+        "reaim": true,
+        "area": {
+         "shape": "cone",
+         "radius": 1.5,
+         "angle": 90
+        }
+       },
+       {
+        "kind": "attack",
+        "ticks": 3,
+        "move": 3,
+        "hitbox": {
+         "shape": "cone",
+         "radius": 1.4,
+         "angle": 90
+        },
+        "damage": 8,
+        "knockback": 0.3
+       },
+       {
+        "kind": "telegraph",
+        "ticks": 6,
+        "reaim": true,
+        "area": {
+         "shape": "cone",
+         "radius": 1.5,
+         "angle": 90
+        }
+       },
+       {
+        "kind": "attack",
+        "ticks": 3,
+        "move": 3,
+        "hitbox": {
+         "shape": "cone",
+         "radius": 1.4,
+         "angle": 90
+        },
+        "damage": 8,
+        "knockback": 0.3
+       },
+       {
+        "kind": "telegraph",
+        "ticks": 12,
+        "reaim": true,
+        "area": {
+         "shape": "cone",
+         "radius": 1.8,
+         "angle": 110
+        }
+       },
+       {
+        "kind": "attack",
+        "ticks": 4,
+        "move": 5,
+        "hitbox": {
+         "shape": "cone",
+         "radius": 1.7,
+         "angle": 110
+        },
+        "damage": 18,
+        "knockback": 1
+       },
+       {
+        "kind": "recover",
+        "ticks": 26
+       }
+      ]
+     },
+     {
+      "id": "charge",
+      "minRange": 3.2,
+      "maxRange": 7,
+      "cooldown": 60,
+      "steps": [
+       {
+        "kind": "telegraph",
+        "ticks": 14,
+        "reaim": true,
+        "area": {
+         "shape": "line",
+         "length": 5.2,
+         "width": 1
+        }
+       },
+       {
+        "kind": "attack",
+        "ticks": 9,
+        "move": 11,
+        "hitbox": {
+         "shape": "circle",
+         "forward": 0,
+         "radius": 0.5
+        },
+        "damage": 14,
+        "knockback": 1
+       },
+       {
+        "kind": "recover",
+        "ticks": 20
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "forced": true,
+  "look": {
+   "sheet": "slime_big",
+   "tint": 8018482,
+   "scale": 1.25
+  }
+ },
+ {
+  "id": "sinai_flame",
+  "name": "시내산의 불",
+  "forced": true,
+  "look": {
+   "sheet": "shadow_bat",
+   "tint": 16747066,
+   "scale": 0.85
+  },
+  "maxHp": 999,
+  "radius": 0.35,
+  "speed": 0,
+  "aggroRange": 13,
+  "leashRange": 99,
+  "movement": "walk",
+  "flying": true,
+  "hurtTicks": 0,
+  "weight": 1,
+  "phases": [
+   {
+    "hpBelow": 1,
+    "patterns": [
+     {
+      "id": "fall",
+      "minRange": 0,
+      "maxRange": 13,
+      "cooldown": 36,
+      "steps": [
+       {
+        "kind": "recover",
+        "ticks": 4,
+        "vanish": true
+       },
+       {
+        "kind": "telegraph",
+        "ticks": 24,
+        "vanish": true,
+        "warp": "target",
+        "area": {
+         "shape": "circle",
+         "forward": 0,
+         "radius": 1.1
+        }
+       },
+       {
+        "kind": "attack",
+        "ticks": 5,
+        "hitbox": {
+         "shape": "circle",
+         "forward": 0,
+         "radius": 1.1
+        },
+        "damage": 9,
+        "knockback": 0.6
+       },
+       {
+        "kind": "recover",
+        "ticks": 26,
+        "vanish": true
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "archer",
+  "name": "바알세불의 화살",
+  "forced": true,
+  "look": {
+   "sheet": "shadow_bat",
+   "tint": 10498096
+  },
+  "maxHp": 999,
+  "radius": 0.35,
+  "speed": 0,
+  "aggroRange": 18,
+  "leashRange": 99,
+  "movement": "walk",
+  "flying": true,
+  "hurtTicks": 0,
+  "weight": 1,
+  "phases": [
+   {
+    "hpBelow": 1,
+    "patterns": [
+     {
+      "id": "volley",
+      "minRange": 0,
+      "maxRange": 18,
+      "cooldown": 34,
+      "steps": [
+       {
+        "kind": "telegraph",
+        "ticks": 22,
+        "reaim": true,
+        "area": {
+         "shape": "line",
+         "length": 18,
+         "width": 0.7
+        }
+       },
+       {
+        "kind": "attack",
+        "ticks": 4,
+        "hitbox": {
+         "shape": "line",
+         "length": 18,
+         "width": 0.7
+        },
+        "damage": 8,
+        "knockback": 0.4
+       },
+       {
+        "kind": "recover",
+        "ticks": 20
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "despond",
+  "name": "낙심 덩어리",
+  "maxHp": 130,
+  "radius": 0.6,
+  "speed": 1.8,
+  "aggroRange": 8,
+  "leashRange": 14,
+  "movement": "walk",
+  "hurtTicks": 3,
+  "weight": 0.8,
+  "phases": [
+   {
+    "hpBelow": 1,
+    "patterns": [
+     {
+      "id": "bite3",
+      "minRange": 0,
+      "maxRange": 1.6,
+      "cooldown": 40,
+      "weight": 2,
+      "steps": [
+       {
+        "kind": "telegraph",
+        "ticks": 9,
+        "reaim": true,
+        "area": {
+         "shape": "cone",
+         "radius": 1.5,
+         "angle": 90
+        }
+       },
+       {
+        "kind": "attack",
+        "ticks": 3,
+        "move": 3,
+        "hitbox": {
+         "shape": "cone",
+         "radius": 1.4,
+         "angle": 90
+        },
+        "damage": 8,
+        "knockback": 0.3
+       },
+       {
+        "kind": "telegraph",
+        "ticks": 6,
+        "reaim": true,
+        "area": {
+         "shape": "cone",
+         "radius": 1.5,
+         "angle": 90
+        }
+       },
+       {
+        "kind": "attack",
+        "ticks": 3,
+        "move": 3,
+        "hitbox": {
+         "shape": "cone",
+         "radius": 1.4,
+         "angle": 90
+        },
+        "damage": 8,
+        "knockback": 0.3
+       },
+       {
+        "kind": "telegraph",
+        "ticks": 12,
+        "reaim": true,
+        "area": {
+         "shape": "cone",
+         "radius": 1.8,
+         "angle": 110
+        }
+       },
+       {
+        "kind": "attack",
+        "ticks": 4,
+        "move": 5,
+        "hitbox": {
+         "shape": "cone",
+         "radius": 1.7,
+         "angle": 110
+        },
+        "damage": 18,
+        "knockback": 1
+       },
+       {
+        "kind": "recover",
+        "ticks": 26
+       }
+      ]
+     },
+     {
+      "id": "charge",
+      "minRange": 3.2,
+      "maxRange": 7,
+      "cooldown": 60,
+      "steps": [
+       {
+        "kind": "telegraph",
+        "ticks": 14,
+        "reaim": true,
+        "area": {
+         "shape": "line",
+         "length": 5.2,
+         "width": 1
+        }
+       },
+       {
+        "kind": "attack",
+        "ticks": 9,
+        "move": 11,
+        "hitbox": {
+         "shape": "circle",
+         "forward": 0,
+         "radius": 0.5
+        },
+        "damage": 14,
+        "knockback": 1
+       },
+       {
+        "kind": "recover",
+        "ticks": 20
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "hpBelow": 0.5,
+    "speedMul": 1.15,
+    "patterns": [
+     {
+      "id": "bite3",
+      "minRange": 0,
+      "maxRange": 1.6,
+      "cooldown": 40,
+      "weight": 2,
+      "steps": [
+       {
+        "kind": "telegraph",
+        "ticks": 9,
+        "reaim": true,
+        "area": {
+         "shape": "cone",
+         "radius": 1.5,
+         "angle": 90
+        }
+       },
+       {
+        "kind": "attack",
+        "ticks": 3,
+        "move": 3,
+        "hitbox": {
+         "shape": "cone",
+         "radius": 1.4,
+         "angle": 90
+        },
+        "damage": 8,
+        "knockback": 0.3
+       },
+       {
+        "kind": "telegraph",
+        "ticks": 6,
+        "reaim": true,
+        "area": {
+         "shape": "cone",
+         "radius": 1.5,
+         "angle": 90
+        }
+       },
+       {
+        "kind": "attack",
+        "ticks": 3,
+        "move": 3,
+        "hitbox": {
+         "shape": "cone",
+         "radius": 1.4,
+         "angle": 90
+        },
+        "damage": 8,
+        "knockback": 0.3
+       },
+       {
+        "kind": "telegraph",
+        "ticks": 12,
+        "reaim": true,
+        "area": {
+         "shape": "cone",
+         "radius": 1.8,
+         "angle": 110
+        }
+       },
+       {
+        "kind": "attack",
+        "ticks": 4,
+        "move": 5,
+        "hitbox": {
+         "shape": "cone",
+         "radius": 1.7,
+         "angle": 110
+        },
+        "damage": 18,
+        "knockback": 1
+       },
+       {
+        "kind": "recover",
+        "ticks": 26
+       }
+      ]
+     },
+     {
+      "id": "charge",
+      "minRange": 3.2,
+      "maxRange": 7,
+      "cooldown": 60,
+      "steps": [
+       {
+        "kind": "telegraph",
+        "ticks": 14,
+        "reaim": true,
+        "area": {
+         "shape": "line",
+         "length": 5.2,
+         "width": 1
+        }
+       },
+       {
+        "kind": "attack",
+        "ticks": 9,
+        "move": 11,
+        "hitbox": {
+         "shape": "circle",
+         "forward": 0,
+         "radius": 0.5
+        },
+        "damage": 14,
+        "knockback": 1
+       },
+       {
+        "kind": "recover",
+        "ticks": 20
+       }
+      ]
+     },
+     {
+      "id": "splash",
+      "minRange": 0,
+      "maxRange": 3,
+      "cooldown": 90,
+      "steps": [
+       {
+        "kind": "telegraph",
+        "ticks": 20,
+        "area": {
+         "shape": "circle",
+         "forward": 0,
+         "radius": 2.4
+        }
+       },
+       {
+        "kind": "attack",
+        "ticks": 4,
+        "hitbox": {
+         "shape": "circle",
+         "forward": 0,
+         "radius": 2.4
+        },
+        "damage": 14,
+        "knockback": 1.2
+       },
+       {
+        "kind": "recover",
+        "ticks": 30
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "boss": true,
+  "forced": true,
+  "look": {
+   "sheet": "slime_big",
+   "tint": 5917242,
+   "scale": 1.6
+  }
+ }
 ]

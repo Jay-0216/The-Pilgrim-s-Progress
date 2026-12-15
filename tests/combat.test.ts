@@ -49,8 +49,8 @@ const DUMMY: MonsterDef = {
 };
 
 describe('몬스터 데이터', () => {
-  it('콘텐츠의 몬스터(그림자 짐승 3종·슬라임 3종·연습 허수아비 2종)는 검증을 통과하고, 모든 공격 앞에 예고가 있다', () => {
-    expect(Object.keys(CONTENT.monsters!).sort()).toEqual(['scarecrow', 'scarecrow_swing', 'shadow_bat', 'shadow_blob', 'shadow_wolf', 'slime_big', 'slime_blue', 'slime_green']);
+  it('콘텐츠의 몬스터(기본 8종 + 천로역정 지역 몬스터)는 검증을 통과하고, 모든 공격 앞에 예고가 있다', () => {
+    expect(Object.keys(CONTENT.monsters!)).toEqual(expect.arrayContaining(['scarecrow', 'scarecrow_swing', 'shadow_bat', 'shadow_blob', 'shadow_wolf', 'slime_big', 'slime_blue', 'slime_green', 'mud_blob', 'despond', 'archer']));
     for (const def of Object.values(CONTENT.monsters!)) expect(validateMonsterDef(def), def.id).toEqual([]);
   });
   it('예고 없는 공격·잘못된 페이즈는 거부한다', () => {

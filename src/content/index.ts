@@ -1,5 +1,6 @@
-// 게임 콘텐츠(JSON) → 시뮬 콘텐츠. 천로역정 1단계: 빈 임시 맵 하나와 최소 아이템·몬스터·외모만 있다.
-// 지역 맵·NPC·스토리 이벤트는 2단계 이후 여기에 더한다.
+// 게임 콘텐츠(JSON) → 시뮬 콘텐츠.
+// CONTENT = 임시 풀밭 한 장(시스템 테스트용, 스토리·NPC 없음). GAME_CONTENT = 지역 맵·인물·이야기(실제 게임).
+// 지역 맵은 tools/maps(npm run maps)가 만든다.
 import type { AvatarCatalog, GameContent, InteractTexts, ItemDef, MapDef, NpcDef, Place } from '../sim/content/types';
 import type { StoryContent, StoryEventDef } from '../sim/story/types';
 import type { MonsterDef } from '../sim/systems/combatTypes';
@@ -7,6 +8,14 @@ import type { CompanionsContent } from '../sim/systems/companions';
 import { tiledDens, tiledObjects, tiledPlaces, tiledSpawns, tiledToTileMap, tiledWarps, type TiledMap } from '../sim/content/tiled';
 import interactions from './interactions.json';
 import placeholder from './maps/placeholder.json';
+import cityMap from './maps/city.json';
+import plainMap from './maps/plain.json';
+import sloughMap from './maps/slough.json';
+import crossroadsMap from './maps/crossroads.json';
+import sinaiMap from './maps/sinai.json';
+import gateMap from './maps/gate.json';
+import npcsCh1 from './npcs/ch1.json';
+import eventsCh1 from './events/ch1.json';
 import monsterDefs from './monsters.json';
 import items from './items.json';
 import avatar from './avatar.json';
@@ -23,10 +32,23 @@ const monsters = monsterDefs as unknown as MonsterDef[];
 /** 형태는 tests/inventory.test.ts(validateItems)가 검증한다 */
 const itemDefs = items as unknown as ItemDef[];
 
-/** 맵 id → Tiled 맵. 렌더링은 WorldScene이 같은 JSON을 읽는다. 임시 맵 생성기 tools/placeholder-map.mjs */
+/** 시스템 테스트용 임시 맵(tools/placeholder-map.mjs) */
 export const TILED_MAPS: Record<string, TiledMap> = {
   placeholder: placeholder as unknown as TiledMap,
 };
+
+/** 게임 지역 맵 id → Tiled 맵. 렌더링은 WorldScene이 같은 JSON을 읽는다 */
+export const GAME_MAPS: Record<string, TiledMap> = {
+  city: cityMap as unknown as TiledMap,
+  plain: plainMap as unknown as TiledMap,
+  slough: sloughMap as unknown as TiledMap,
+  crossroads: crossroadsMap as unknown as TiledMap,
+  sinai: sinaiMap as unknown as TiledMap,
+  gate: gateMap as unknown as TiledMap,
+};
+
+/** 지역 인물. 형태·참조는 tests/pilgrim.ch1.test.ts가 검증한다 */
+const gameNpcs = [...npcsCh1] as unknown as NpcDef[];
 
 /** 여러 Tiled 맵 → 시뮬 콘텐츠. 장소 이름은 전체에서 유일, 문 도착지는 장소 이름으로 찾는다 */
 export function buildContent(tiled: Record<string, TiledMap>, npcDefs: NpcDef[], monsterList: MonsterDef[] = [], itemList: ItemDef[] = [], texts?: InteractTexts): GameContent {
@@ -70,18 +92,20 @@ export const CONTENT: GameContent = {
   avatar: avatar as unknown as AvatarCatalog,
 };
 
-/** 스토리 이벤트. 아직 없다(2단계부터). 형태·참조는 tests/story.test.ts의 validateStory가 검증한다 */
-const events: StoryEventDef[] = [];
+/** 스토리 이벤트(지역별 파일). 형태·참조는 validateStory가 검증한다(tests/pilgrim.ch1.test.ts) */
+const events = [...eventsCh1] as unknown as StoryEventDef[];
 export const STORY: StoryContent = {
   stages: story.stages,
   events: Object.fromEntries(events.map((e) => [e.id, e])),
   speakers: story.speakers,
-  goals: (story as { goals?: Record<string, string> }).goals ?? {},
+  goals: story.goals,
+  hero: story.hero,
 };
 
-/** 게임이 실제로 쓰는 콘텐츠(월드 + 스토리 + 동료) */
+/** 게임이 실제로 쓰는 콘텐츠(지역 맵 + 인물 + 스토리 + 동료 + 도감·엔딩) */
 export const GAME_CONTENT: GameContent = {
-  ...CONTENT,
+  ...buildContent(GAME_MAPS, gameNpcs, monsters, itemDefs, interactions as InteractTexts),
+  avatar: avatar as unknown as AvatarCatalog,
   story: STORY,
   companions: companionsData as unknown as CompanionsContent,
   // 형태는 tests/progress.test.ts(validateCodex·validateEndings)가 검증한다

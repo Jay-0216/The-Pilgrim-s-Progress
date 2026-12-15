@@ -13,6 +13,7 @@ import { companionAssistStep } from '../systems/companionAssist';
 import { following, partyStep } from '../systems/party';
 import { applyInventoryCommand, createInventory } from '../systems/inventory';
 import { relicsOf } from '../systems/relics';
+import { markCleared } from '../systems/encounter';
 import { applyInteractCommand, controlPlayers, emptyInteract, reactInteractions, standForCombat } from '../systems/interact';
 
 /** 플레이어 시작 장소(places). 없으면 START_MAP (2.5, 2.5) */
@@ -112,5 +113,5 @@ export function step(prev: WorldState, commands: readonly Command[], content: Ga
   const npcMoved = { ...fought, tick: talked.tick + 1, players, npcs: updateNpcs(fought.npcs, content, npcHolds(fought, content), (n) => !party.has(n.id)) };
   // 동료 전투 보조: NPC 이동 뒤에 자리를 덮어쓴다(src/sim/systems/companionAssist.ts)
   const moved = companionAssistStep(partyStep(npcMoved, content), content);
-  return reactInteractions(ctl.state, moved, content);
+  return reactInteractions(ctl.state, markCleared(ctl.state, moved), content);
 }

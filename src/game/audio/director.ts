@@ -3,7 +3,16 @@ import type { GameContent } from '../../sim/content/types';
 import type { WorldState } from '../../sim/core/types';
 
 /** 바깥 맵(나머지는 실내). 지역 맵이 생기면 여기에 더한다 */
-export const OUTDOOR_MAPS: ReadonlySet<string> = new Set(['placeholder']);
+export const OUTDOOR_MAPS: ReadonlySet<string> = new Set(['placeholder', 'city', 'plain', 'slough', 'crossroads', 'sinai', 'gate']);
+/** 🔶 지역 맵 → 곡(우리의 마을 곡을 분위기대로 나눠 쓴다. 천로역정 곡은 나중에) */
+export const MAP_MUSIC: Readonly<Record<string, string>> = {
+  city: 'village_day',
+  plain: 'forest_edge',
+  slough: 'village_night',
+  crossroads: 'forest_edge',
+  sinai: 'raid',
+  gate: 'departure',
+};
 /** 시간 흐름이 없어 늘 낮 정오로 본다(밤 장면은 컷신 음악으로) */
 export const FIXED_HOUR = 12;
 /** 전투 계열 곡: 들어갈 때는 빨리, 나올 때는 천천히 바꾼다 */
@@ -40,7 +49,8 @@ export function pickMusic(c: MusicContext): string | null {
   if (c.intro) return null;
   if (c.engaged) return c.boss ? 'boss' : 'battle';
   const night = isNight(c.hour);
-  // 지역별 곡은 2단계 이후. 지금은 우리의 마을 곡을 바깥·실내로만 나눠 쓴다
+  const region = MAP_MUSIC[c.map];
+  if (region) return region;
   if (OUTDOOR_MAPS.has(c.map)) return night ? 'village_night' : 'village_day';
   return c.hour >= 21 || c.hour < 6 ? 'village_night' : 'interior';
 }

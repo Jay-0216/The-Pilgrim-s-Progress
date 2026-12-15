@@ -9,13 +9,13 @@
 - AI(LLM) 출력은 제안일 뿐. 스키마·상태 검증 통과한 행동만 반영. 보상 수치는 코드 표가 결정.
 - 개발자 AI API 비용 0 원칙. 키는 코드·로그·커밋에 넣지 않는다.
 - 그림은 우리의 마을에서 가져온 생성물 PNG(생성 스크립트는 blackout 저장소에 있고 여기엔 없음). PNG를 바꾸면 `npm run assets`로 해시 표(`src/content/assetVersion.json`)를 다시 쓰고 함께 커밋. 새 그림은 `docs/ASSET_SPEC.md` 규격.
-- 맵은 Tiled JSON(`src/content/maps/`). 임시 맵은 `tools/placeholder-map.mjs`로 만들고 손으로 고치지 않는다.
+- 맵은 Tiled JSON(`src/content/maps/`). 임시 맵은 `tools/placeholder-map.mjs`, 지역 맵은 `tools/maps/`로 만들고 손으로 고치지 않는다.
 
 ## 환경 주의 (Windows)
 - 이 PC는 앱 제어 정책이 서명 안 된 네이티브 `.node`를 차단한다. 그래서 **Vite 7 + Vitest 3**을 쓰고 rollup은 `@rollup/wasm-node`로 override(`package.json`). rolldown 기반 Vite 8 / Vitest 5로 올리지 말 것. 정책 우회 시도 금지.
 
 ## 명령
-- `npm run dev` 개발 서버(5173) · `npm test` · `npm run typecheck` · `npm run build` · `npm run assets` · `npm run map:placeholder`
+- `npm run dev` 개발 서버(5173) · `npm test` · `npm run typecheck` · `npm run build` · `npm run assets` · `npm run map:placeholder` · `npm run maps`(지역 맵)
 
 ## 진행 방식
 - 단계별로 진행한다(DECISIONS P7, TASKS.md). **사용자가 시작하라고 하기 전에는 다음 단계 코드 작업을 시작하지 않는다.**

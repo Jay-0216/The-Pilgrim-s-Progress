@@ -100,7 +100,10 @@ function resetMap(ctx: CombatCtx, map: string, story: StoryState): void {
 function wake(state: WorldState, ctx: CombatCtx, playerId: string): WorldState {
   const pc = ctx.combat.players[playerId]!;
   const p = ctx.players[playerId]!;
-  const place = ctx.content.places[RESPAWN_PLACE] ? placeCenter(ctx.content, RESPAWN_PLACE) : { map: p.map, x: p.x, y: p.y };
+  // 그 맵의 깨어나는 자리(respawn_<맵>)가 먼저, 없으면 공통 respawn, 그것도 없으면 그 자리
+  const local = `${RESPAWN_PLACE}_${p.map}`;
+  const at = ctx.content.places[local] ? local : ctx.content.places[RESPAWN_PLACE] ? RESPAWN_PLACE : null;
+  const place = at ? placeCenter(ctx.content, at) : { map: p.map, x: p.x, y: p.y };
   const inv = ctx.inventories[playerId];
   const { inv: kept, lost } = inv ? loseFoodOnFaint(inv, FAINT_LOSS_RATIO, ctx.content) : { inv, lost: [] };
   if (kept) ctx.inventories[playerId] = kept;

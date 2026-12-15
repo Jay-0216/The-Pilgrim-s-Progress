@@ -18,6 +18,8 @@ import { validateWorldState } from '../src/save/validate';
 import { battleOn, withSpawns } from './helpers';
 import items from '../src/content/items.json';
 
+/** 임시 맵 + 도감·엔딩·동료(지역 맵 없이 시스템만 본다) */
+const SYS: GameContent = { ...CONTENT, companions: GAME_CONTENT.companions, codex: GAME_CONTENT.codex, endings: GAME_CONTENT.endings };
 const give = (s: WorldState, id: string, c: GameContent = CONTENT): WorldState => ({ ...s, inventories: { ...s.inventories, p1: gainItems(s.inventories.p1!, id, 1, c) } });
 const run = (s: WorldState, cmds: Command[], ticks: number, c: GameContent = CONTENT) => {
   for (let i = 0; i < ticks; i++) s = step(s, cmds, c);
@@ -133,7 +135,7 @@ describe('쓰는 물건(use 트리거)', () => {
 describe('도감', () => {
   it('codex 액션이 플래그를 켜고, 도감 탭이 이름을 보여 준다', () => {
     const ev: StoryEventDef = { id: 'meet', trigger: { on: 'auto' }, actions: [{ type: 'codex', id: 'evangelist' }] };
-    const c: GameContent = { ...GAME_CONTENT, story: { stages: ['start'], events: { meet: ev } } };
+    const c: GameContent = { ...SYS, story: { stages: ['start'], events: { meet: ev } } };
     expect(validateStory(c)).toEqual([]);
     const s = run(createWorld(1, c), [], 2, c);
     expect(s.story.flags[codexFlag('evangelist')]).toBe(true);
@@ -145,39 +147,39 @@ describe('도감', () => {
     expect(validateWorldState(s)).toEqual([]);
   });
   it('숨은 항목은 열기 전엔 목록에 없고, 다 채우기에는 세지 않는다', () => {
-    const s = createWorld(1, GAME_CONTENT);
-    const all = codexView(s, GAME_CONTENT).groups.flatMap((g) => g.items.map((i) => i.id));
+    const s = createWorld(1, SYS);
+    const all = codexView(s, SYS).groups.flatMap((g) => g.items.map((i) => i.id));
     expect(all).not.toContain('hidden_bell');
-    const flags = Object.fromEntries(Object.values(GAME_CONTENT.codex!).filter((e) => !e.hidden).map((e) => [codexFlag(e.id), true]));
+    const flags = Object.fromEntries(Object.values(SYS.codex!).filter((e) => !e.hidden).map((e) => [codexFlag(e.id), true]));
     const full = { ...s.story, flags };
-    expect(codexComplete(full, GAME_CONTENT)).toBe(true);
-    expect(codexProgress(full, GAME_CONTENT).open).toBe(codexProgress(full, GAME_CONTENT).total);
+    expect(codexComplete(full, SYS)).toBe(true);
+    expect(codexProgress(full, SYS).open).toBe(codexProgress(full, SYS).total);
   });
   it('없는 도감 항목을 여는 액션은 검사기가 잡는다', () => {
-    const c: GameContent = { ...GAME_CONTENT, story: { stages: ['start'], events: { x: { id: 'x', trigger: { on: 'auto' }, actions: [{ type: 'codex', id: 'nope' }] } } } };
+    const c: GameContent = { ...SYS, story: { stages: ['start'], events: { x: { id: 'x', trigger: { on: 'auto' }, actions: [{ type: 'codex', id: 'nope' }] } } } };
     expect(validateStory(c).join()).toMatch(/없는 도감 항목/);
   });
   it('codex.json은 검사를 통과한다', () => {
-    expect(validateCodex(GAME_CONTENT)).toEqual([]);
-    expect(Object.keys(GAME_CONTENT.codex!).length).toBeGreaterThan(40);
+    expect(validateCodex(SYS)).toEqual([]);
+    expect(Object.keys(SYS.codex!).length).toBeGreaterThan(40);
   });
 });
 
 describe('갈림길 기록·엔딩 조각', () => {
   it('고른 갈림길이 순례 기록에 남고, 맞는 에필로그 조각만 고른다', () => {
-    const s = createWorld(1, GAME_CONTENT);
+    const s = createWorld(1, SYS);
     const story = { ...s.story, flags: { chose_sinai: true, bypath: true } };
-    expect(choiceRecord(story, GAME_CONTENT)).toEqual(['세속현자의 말을 듣고 시내산 쪽으로 갔다', '샛길 초원으로 담을 넘었다']);
-    expect(epiloguePieces(story, GAME_CONTENT)).toEqual(['canon', 'sinai', 'bypath']);
-    expect(statusView({ ...s, story }, GAME_CONTENT, 'p1').record).toHaveLength(2);
+    expect(choiceRecord(story, SYS)).toEqual(['세속현자의 말을 듣고 시내산 쪽으로 갔다', '샛길 초원으로 담을 넘었다']);
+    expect(epiloguePieces(story, SYS)).toEqual(['canon', 'sinai', 'bypath']);
+    expect(statusView({ ...s, story }, SYS, 'p1').record).toHaveLength(2);
   });
   it('에필로그 액션은 조건 붙은 narrate라 실행 때 다시 걸러진다', () => {
-    const actions = epilogueActions(GAME_CONTENT);
+    const actions = epilogueActions(SYS);
     expect(actions.every((a) => a.type === 'narrate')).toBe(true);
     const ev: StoryEventDef = { id: 'end', trigger: { on: 'auto' }, actions: [{ type: 'set_flag', flag: 'chose_sinai' }, ...actions] };
-    const c: GameContent = { ...GAME_CONTENT, story: { stages: ['start'], events: { end: ev, flags: { id: 'flags', trigger: { on: 'enter', place: 'start' }, actions: [{ type: 'set_flag', flag: 'helped_pliable' }, { type: 'set_flag', flag: 'slept_arbor' }, { type: 'set_flag', flag: 'vanity_bought' }, { type: 'set_flag', flag: 'vanity_bold' }, { type: 'set_flag', flag: 'vanity_silent' }, { type: 'set_flag', flag: 'silver_mine' }, { type: 'set_flag', flag: 'bypath' }, { type: 'set_flag', flag: 'flatterer_caught' }, { type: 'set_flag', flag: 'warned_ignorance' }] } } } };
+    const c: GameContent = { ...SYS, story: { stages: ['start'], events: { end: ev, flags: { id: 'flags', trigger: { on: 'enter', place: 'start' }, actions: [{ type: 'set_flag', flag: 'helped_pliable' }, { type: 'set_flag', flag: 'slept_arbor' }, { type: 'set_flag', flag: 'vanity_bought' }, { type: 'set_flag', flag: 'vanity_bold' }, { type: 'set_flag', flag: 'vanity_silent' }, { type: 'set_flag', flag: 'silver_mine' }, { type: 'set_flag', flag: 'bypath' }, { type: 'set_flag', flag: 'flatterer_caught' }, { type: 'set_flag', flag: 'warned_ignorance' }] } } } };
     expect(validateStory(c)).toEqual([]);
-    expect(validateEndings(GAME_CONTENT)).toEqual([]);
+    expect(validateEndings(SYS)).toEqual([]);
   });
 });
 
@@ -186,7 +188,7 @@ describe('동료가 함께 싸운다', () => {
     id: 'faithful', name: '신실', persona: '순례자', color: '#4a8fe0', home: 'respawn', look: 'dubu',
     entries: [{ node: 'hi', priority: 0 }], nodes: { hi: { lines: ['함께 가세.'] } },
   };
-  const base = withSpawns([{ x: 23, y: 15, monster: 'shadow_blob' }], GAME_CONTENT);
+  const base = withSpawns([{ x: 23, y: 15, monster: 'shadow_blob' }], SYS);
   const c: GameContent = { ...base, story: { stages: ['start'], events: {} }, npcs: { faithful: FAITHFUL } };
   const joinedWorld = () => {
     const s = battleOn(createWorld(3, c));

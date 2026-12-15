@@ -67,6 +67,8 @@ export function validateStory(content: GameContent): string[] {
     for (const a of e.actions) {
       if (a?.type === 'set_flag') setFlags.add(a.flag);
       if (a?.type === 'codex') setFlags.add(`codex_${a.id}`);
+      // 무리를 다 쓰러뜨리면 cleared_<tag>(src/sim/systems/encounter.ts)
+      if (a?.type === 'spawn') setFlags.add(`cleared_${a.tag}`);
       // 대답 고르기가 켜는 플래그
       if (a?.type === 'choice' && Array.isArray(a.options)) for (const o of a.options) if (typeof o?.flag === 'string') setFlags.add(o.flag);
     }

@@ -23,7 +23,7 @@ const MEET_RADIUS = 3;
 const TICK_MS = 1000 / TICKS_PER_SECOND;
 
 export function createStoryState(content: GameContent): StoryState {
-  return { stage: content.story?.stages[0] ?? 'start', flags: {}, done: [], heroName: null, cutscene: null, holds: {} };
+  return { stage: content.story?.stages[0] ?? 'start', flags: {}, done: [], heroName: content.story?.hero ?? null, cutscene: null, holds: {} };
 }
 
 const msToTicks = (ms: number) => Math.max(0, Math.round(ms / TICK_MS));

@@ -1,0 +1,377 @@
+[
+ {
+  "id": "wife",
+  "name": "크리스천의 아내",
+  "persona": "크리스천의 아내. 남편이 갑자기 짐과 멸망 이야기를 하자 병이 들었다고 걱정한다. 다정하지만 도시를 떠날 생각은 없다.",
+  "color": "#d98a8a",
+  "look": "molly",
+  "home": "wife_home",
+  "entries": [
+   {
+    "node": "worry",
+    "priority": 1,
+    "when": {
+     "stage": "city"
+    }
+   },
+   {
+    "node": "gone",
+    "priority": 2,
+    "when": {
+     "stageAtLeast": "fields"
+    }
+   },
+   {
+    "node": "idle",
+    "priority": 0
+   }
+  ],
+  "nodes": {
+   "worry": {
+    "lines": [
+     "여보, 하룻밤 푹 자면 괜찮아질 거예요. 그 책은 좀 덮어 두세요.",
+     "아이들이 당신 걱정을 해요. 멸망이니 짐이니… 무서운 소리 그만해요."
+    ],
+    "choices": [
+     {
+      "id": "come",
+      "text": "우리 다 같이 이 도시를 떠납시다.",
+      "next": "refuse"
+     },
+     {
+      "id": "bye",
+      "text": "…조금 걷고 올게요.",
+      "leave": true
+     }
+    ]
+   },
+   "refuse": {
+    "lines": [
+     "떠나요? 여기 집도 있고 이웃도 있는데요.",
+     "당신 정말 아픈 거예요. 의원을 불러야겠어요."
+    ]
+   },
+   "gone": {
+    "lines": [
+     "(아내는 문간에서 한참 당신 쪽을 바라본다.)",
+     "…가려거든 가요. 그래도 꼭 돌아와요."
+    ]
+   },
+   "idle": {
+    "lines": [
+     "…"
+    ]
+   }
+  }
+ },
+ {
+  "id": "son",
+  "name": "크리스천의 아들",
+  "persona": "크리스천의 맏아들. 아버지가 우는 까닭을 모른다.",
+  "color": "#e0b070",
+  "look": "dandan",
+  "home": "child_spot",
+  "entries": [
+   {
+    "node": "ask",
+    "priority": 1
+   }
+  ],
+  "nodes": {
+   "ask": {
+    "lines": [
+     "아빠, 등에 그거 뭐야? 맨날 무거워 보여.",
+     "엄마가 아빠 아프대. 정말이야?"
+    ]
+   }
+  },
+  "tint": "#f0d0a0"
+ },
+ {
+  "id": "obstinate",
+  "name": "고집쟁이",
+  "persona": "멸망의 도시 사람. 눈에 보이는 것만 믿고, 크리스천을 억지로라도 데려오려 한다. 말투가 거칠다.",
+  "color": "#b05a4a",
+  "look": "bau",
+  "home": "obstinate_home",
+  "entries": [
+   {
+    "node": "mock",
+    "priority": 1,
+    "when": {
+     "stageBefore": "fields"
+    }
+   },
+   {
+    "node": "back",
+    "priority": 2,
+    "when": {
+     "stageAtLeast": "fields"
+    }
+   },
+   {
+    "node": "idle",
+    "priority": 0
+   }
+  ],
+  "nodes": {
+   "mock": {
+    "lines": [
+     "또 그 책 타령이야? 도시가 불타긴 뭐가 불타.",
+     "멀쩡한 집 놔두고 어딜 간다는 거야. 정신 차려!"
+    ]
+   },
+   "back": {
+    "lines": [
+     "흥, 그 미치광이를 따라간 변덕쟁이만 바보지.",
+     "난 여기서 내 장사나 할 거야."
+    ]
+   },
+   "idle": {
+    "lines": [
+     "…"
+    ]
+   }
+  },
+  "tint": "#d09080"
+ },
+ {
+  "id": "pliable",
+  "name": "변덕쟁이",
+  "persona": "멸망의 도시 사람. 크리스천이 말하는 좋은 나라 이야기에 금방 들뜨지만, 어려움이 오면 쉽게 돌아선다.",
+  "color": "#6a8ad0",
+  "look": "dandan",
+  "home": "pliable_home",
+  "entries": [
+   {
+    "node": "curious",
+    "priority": 1,
+    "when": {
+     "stageBefore": "fields"
+    }
+   },
+   {
+    "node": "walk",
+    "priority": 2,
+    "when": {
+     "flag": "companion_pliable"
+    }
+   },
+   {
+    "node": "home",
+    "priority": 3,
+    "when": {
+     "stageAtLeast": "slough",
+     "noFlag": "companion_pliable"
+    }
+   },
+   {
+    "node": "idle",
+    "priority": 0
+   }
+  ],
+  "nodes": {
+   "curious": {
+    "lines": [
+     "네가 간다는 그 나라, 정말 그렇게 좋아?",
+     "…아니, 그냥 궁금해서."
+    ]
+   },
+   "walk": {
+    "lines": [
+     "그 나라에선 다시는 울 일이 없다며? 금 면류관도 받고?",
+     "어서 가자! 근데 넌 왜 그렇게 느려? 그 짐 좀 내려놔 봐."
+    ]
+   },
+   "home": {
+    "lines": [
+     "난 그 늪에서 죽는 줄 알았어. 좋은 나라는 너 혼자 가.",
+     "…그래도, 다들 나를 비웃네."
+    ]
+   },
+   "idle": {
+    "lines": [
+     "…"
+    ]
+   }
+  },
+  "tint": "#a8c8ff"
+ },
+ {
+  "id": "neighbor_a",
+  "name": "이웃 아주머니",
+  "persona": "멸망의 도시의 수다스러운 이웃. 크리스천이 미쳤다고 소문을 낸다.",
+  "color": "#c09050",
+  "look": "ondol",
+  "home": "neighbor_a_spot",
+  "entries": [
+   {
+    "node": "gossip",
+    "priority": 1
+   }
+  ],
+  "nodes": {
+   "gossip": {
+    "lines": [
+     "어머, 크리스천 아냐? 밤마다 운다던데, 무슨 일이야?",
+     "하늘에서 불이 떨어진다나 뭐라나. 쯧쯧, 사람이 저렇게 되는구나."
+    ]
+   }
+  },
+  "tint": "#e0c090"
+ },
+ {
+  "id": "neighbor_b",
+  "name": "장터 노인",
+  "persona": "멸망의 도시 광장의 노인. 평생 이 도시에서 장사했다. 옛날에 순례자 이야기를 들은 적이 있다.",
+  "color": "#909090",
+  "look": "dubu",
+  "home": "neighbor_b_spot",
+  "entries": [
+   {
+    "node": "old",
+    "priority": 1
+   }
+  ],
+  "nodes": {
+   "old": {
+    "lines": [
+     "젊은이, 짐 진 얼굴을 하고 있구먼.",
+     "옛날에도 너 같은 사람이 있었지. 동쪽 들판으로 나가더니 다시는 돌아오지 않았어.",
+     "…어디로 갔는지는 몰라. 거긴 빛이 보인다고 하더구먼."
+    ]
+   }
+  },
+  "tint": "#c0c0c0"
+ },
+ {
+  "id": "evangelist",
+  "name": "전도자",
+  "persona": "길을 잃은 이에게 좁은 문을 가리키는 사람. 엄하지만 깊이 사랑한다. 성경 말씀으로 말한다.",
+  "color": "#e8c860",
+  "look": "fin",
+  "home": "evangelist_spot",
+  "entries": [
+   {
+    "node": "point",
+    "priority": 1,
+    "when": {
+     "stageAtLeast": "fields"
+    }
+   },
+   {
+    "node": "idle",
+    "priority": 0
+   }
+  ],
+  "nodes": {
+   "point": {
+    "lines": [
+     "빛을 똑바로 바라보고 가시오. 그러면 문이 보일 것이오.",
+     "두드리면 할 일을 듣게 될 것이오. 뒤돌아보지 마시오."
+    ]
+   },
+   "idle": {
+    "lines": [
+     "곧 문이 보일 것이오."
+    ]
+   }
+  },
+  "tint": "#fff0c8"
+ },
+ {
+  "id": "help",
+  "name": "도움",
+  "persona": "낙심의 늪 건너편에서 빠진 순례자를 끌어올려 주는 사람. 차분하게 늪의 뜻을 설명한다.",
+  "color": "#6aa060",
+  "look": "ondol",
+  "home": "help_spot",
+  "entries": [
+   {
+    "node": "explain",
+    "priority": 1
+   }
+  ],
+  "nodes": {
+   "explain": {
+    "lines": [
+     "이 늪은 고칠 수가 없소. 죄를 깨달은 이의 두려움과 의심이 흘러내려 여기 고이니까.",
+     "왕의 일꾼들이 오랫동안 메웠지만 늪은 그대로요. 그래도 한가운데에는 단단한 디딤돌이 놓여 있소.",
+     "다음에 이런 곳을 만나거든, 겁에 질려 아무 데나 밟지 말고 디딤돌을 찾으시오."
+    ]
+   }
+  },
+  "tint": "#a8d8a0"
+ },
+ {
+  "id": "wiseman",
+  "name": "세속현자",
+  "persona": "육신의 지략 마을에서 온 점잖은 신사. 쉽고 편한 길을 권하며 전도자를 깎아내린다. 말이 매끄럽다.",
+  "color": "#9a70c0",
+  "look": "bau",
+  "home": "wiseman_spot",
+  "entries": [
+   {
+    "node": "again",
+    "priority": 1,
+    "when": {
+     "stageAtLeast": "crossroads"
+    }
+   },
+   {
+    "node": "idle",
+    "priority": 0
+   }
+  ],
+  "nodes": {
+   "again": {
+    "lines": [
+     "아직도 그 무거운 짐을 지고 있소? 딱하구려.",
+     "도덕 마을의 율법 씨라면 금방 벗겨 줄 텐데."
+    ]
+   },
+   "idle": {
+    "lines": [
+     "편한 길도 있는 법이오."
+    ]
+   }
+  },
+  "tint": "#c8a8e8"
+ },
+ {
+  "id": "goodwill",
+  "name": "선의",
+  "persona": "좁은 문을 지키는 사람. 두드리는 이를 기쁘게 맞고, 바른 길을 일러 준다.",
+  "color": "#e0b050",
+  "look": "dubu",
+  "home": "goodwill_spot",
+  "entries": [
+   {
+    "node": "way",
+    "priority": 1,
+    "when": {
+     "stageAtLeast": "interpreter"
+    }
+   },
+   {
+    "node": "idle",
+    "priority": 0
+   }
+  ],
+  "nodes": {
+   "way": {
+    "lines": [
+     "이 길은 곧고 좁소. 옛 조상들과 선지자들이 닦은 길이오.",
+     "갈림길이 나오거든 굽고 넓은 길이 아니라 곧고 좁은 길을 고르시오.",
+     "해석자의 집에 들르시오. 좋은 것을 많이 보여 줄 것이오."
+    ]
+   },
+   "idle": {
+    "lines": [
+     "어서 오시오."
+    ]
+   }
+  },
+  "tint": "#ffe0a0"
+ }
+]

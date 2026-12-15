@@ -1,7 +1,7 @@
 import Phaser from 'phaser';
 import { createWorld, step } from '../../sim/core/step';
 import type { Command, Direction, WorldState } from '../../sim/core/types';
-import { GAME_CONTENT as CONTENT, TILED_MAPS } from '../../content';
+import { GAME_CONTENT as CONTENT, GAME_MAPS as TILED_MAPS } from '../../content';
 import { newlyOpened } from '../ui/codexView';
 import { BossHud } from '../combat/bossHud';
 import { runFixedSteps, TICK_MS } from '../loop';

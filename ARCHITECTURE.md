@@ -22,14 +22,14 @@
 | `src/sim/systems` | 이동·충돌, 대화, NPC 이동, 동료 따라오기(party·companions), 전투(combat*), 동료 전투 보조(companionAssist: 동료마다 `companions.json`의 assist로 치기·유인·치료), 가방·음식, 지닌 물건 효과(relics: 짐·갑옷이 걸음·구르기·달리기·받는 피해·공격을 바꾼다), 사물 사용(interact), 자세(bodyPose) |
 | `src/sim/story` | 스토리 엔진: 조건·컷신 액션 실행·주인공 이름·검사기. 도감 열기는 `codex` 액션 = 플래그 `codex_<id>`(저장 형식 그대로). 물건 쓰기는 `use` 트리거(가방의 '쓰기'). 엔딩 조각(`endings.ts`)은 플래그 조건 붙은 narrate 액션 |
 | `src/sim/content` | 콘텐츠 타입, Tiled 맵 읽기, 몬스터·NPC 검사기 |
-| `src/content` | 콘텐츠 JSON과 묶음(`index.ts`의 `CONTENT`·`GAME_CONTENT`). 도감 `codex.json`, 갈림길 기록·에필로그 `endings.json`, 동료 `companions.json`. 맵은 `maps/placeholder.json` 하나 |
+| `src/content` | 콘텐츠 JSON과 묶음(`index.ts`의 `CONTENT`·`GAME_CONTENT`). 도감 `codex.json`, 갈림길 기록·에필로그 `endings.json`, 동료 `companions.json`. 게임 맵 `GAME_MAPS`(`maps/<지역>.json`, 생성물), 인물 `npcs/ch*.json`, 컷신 `events/ch*.json`. `CONTENT`는 임시 맵만 쓰는 기본 테스트용, `GAME_CONTENT`가 실제 게임 |
 | `src/game` | Phaser 씬(`scenes/WorldScene.ts`), 전투 화면·HUD, 컷신 표시(story), 소리 합성(audio), 대화·가방·설정·저장 메뉴(ui), 타이틀·월드 선택(title) |
 | `src/save` | 저장 봉투·검증·마이그레이션·IndexedDB·월드 여러 개 |
 | `src/settings` | 설정(음량·키·흔들림·글자 크기·AI 모드)과 키 배치 |
 | `src/ai` | 로컬 AI(Ollama) 자유 대화: 프롬프트·입력 거르기·답 정리 |
 | `src/cinematic` | 컷신 부품(길게 눌러 건너뛰기, 화질 조절). 옛 오프닝 연출은 걷어냈고, 핵심 장면 컷신(2단계 이후)에서 다시 쓴다 |
 | `electron/` | 데스크탑 창·보안·로컬 AI 설치 도우미 |
-| `tools/` | `item-icons.mjs`(원작 물건 16px 아이콘), `assetManifest.mjs`(그림 해시 → `src/content/assetVersion.json`), `placeholder-map.mjs`(임시 맵) |
+| `tools/` | `item-icons.mjs`(원작 물건 16px 아이콘), `assetManifest.mjs`(그림 해시 → `src/content/assetVersion.json`), `placeholder-map.mjs`(임시 맵), `maps/`(지역 맵 생성기: `lib.mjs` 글자 범례·자동 타일, `regions/ch*.mjs` 지역별 글자 그림, `build.mjs`) |
 
 ## 3. 흐름
 1. `src/game/main.ts` → 타이틀(`title/titleScreen.ts`): 이어하기 / 새로 시작 / 월드 선택 / 설정.

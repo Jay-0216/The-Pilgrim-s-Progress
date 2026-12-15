@@ -31,3 +31,29 @@ export function despawn(state: WorldState, tag: string): WorldState {
   const monsters = Object.fromEntries(Object.entries(state.combat.monsters).filter(([id]) => dynTag(id) !== tag));
   return { ...state, combat: { ...state.combat, monsters } };
 }
+
+/** 무리를 다 쓰러뜨렸을 때 켜지는 스토리 플래그(컷신의 spawn tag와 짝). 컷신 조건이 읽는다 */
+export const clearedFlag = (tag: string) => `cleared_${tag}`;
+
+/** 살아 있는 dyn 무리 tag들 */
+function aliveTags(monsters: WorldState['combat']['monsters']): Set<string> {
+  const out = new Set<string>();
+  for (const [id, m] of Object.entries(monsters)) {
+    const tag = dynTag(id);
+    if (tag !== null && m.mode !== 'dead') out.add(tag);
+  }
+  return out;
+}
+
+/**
+ * before에 살아 있던 무리가 after에 하나도 안 남으면 cleared_<tag>를 켠다.
+ * despawn(컷신이 치움)은 스토리 단계에서 일어나 before에 이미 없으므로 켜지 않는다
+ */
+export function markCleared(before: WorldState, after: WorldState): WorldState {
+  const was = aliveTags(before.combat.monsters);
+  if (was.size === 0) return after;
+  const now = aliveTags(after.combat.monsters);
+  const flags: Record<string, boolean> = {};
+  for (const t of was) if (!now.has(t) && after.story.flags[clearedFlag(t)] !== true) flags[clearedFlag(t)] = true;
+  return Object.keys(flags).length === 0 ? after : { ...after, story: { ...after.story, flags: { ...after.story.flags, ...flags } } };
+}

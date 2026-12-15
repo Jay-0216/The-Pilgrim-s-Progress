@@ -1,0 +1,978 @@
+[
+ {
+  "id": "opening",
+  "trigger": {
+   "on": "auto",
+   "stage": "start"
+  },
+  "actions": [
+   {
+    "type": "fade",
+    "to": "black",
+    "ms": 0
+   },
+   {
+    "type": "narrate",
+    "text": "이 세상 광야를 걷다가, 굴 하나를 만나 그 안에 누워 잠이 들었다."
+   },
+   {
+    "type": "narrate",
+    "text": "잠결에 꿈을 꾸었다. 누더기를 입은 한 사람이 자기 집을 등지고 서 있었다. 손에는 책 한 권, 등에는 큰 짐이 있었다."
+   },
+   {
+    "type": "give_item",
+    "item": "burden",
+    "count": 1
+   },
+   {
+    "type": "codex",
+    "id": "christian"
+   },
+   {
+    "type": "codex",
+    "id": "city_destruction"
+   },
+   {
+    "type": "codex",
+    "id": "burden"
+   },
+   {
+    "type": "fade",
+    "to": "clear",
+    "ms": 900
+   },
+   {
+    "type": "name_card",
+    "name": "크리스천",
+    "title": "멸망의 도시의 한 사람",
+    "ms": 1800
+   },
+   {
+    "type": "say",
+    "speaker": "hero",
+    "text": "(책장을 넘기다 떨며) 이 도시가 하늘의 불로 타 버린다니… 나도, 아내도, 아이들도."
+   },
+   {
+    "type": "say",
+    "speaker": "hero",
+    "text": "등의 이 짐은 날마다 더 무거워진다. 내가 어떻게 해야 구원을 받을 수 있을까?"
+   },
+   {
+    "type": "say",
+    "speaker": "wife",
+    "text": "여보, 또 그 책이에요? 요즘 당신 정말 이상해요."
+   },
+   {
+    "type": "choice",
+    "question": "아내에게 뭐라고 할까?",
+    "options": [
+     {
+      "text": "우리가 사는 이 도시가 멸망한대요. 함께 떠나야 해요.",
+      "reply": [
+       {
+        "speaker": "wife",
+        "text": "멸망이라니요… 당신 열이 있나 봐요. 들어가서 쉬어요."
+       }
+      ]
+     },
+     {
+      "text": "…아무것도 아니에요. 조금 걷고 올게요.",
+      "reply": [
+       {
+        "speaker": "wife",
+        "text": "멀리 가지 말아요. 저녁 지어 놓을게요."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "set_stage",
+    "stage": "city"
+   },
+   {
+    "type": "narrate",
+    "text": "가족도 이웃도 크리스천의 말을 믿지 않았다. 그는 날마다 들판을 거닐며 책을 읽고 울었다."
+   }
+  ]
+ },
+ {
+  "id": "evangelist_meet",
+  "trigger": {
+   "on": "enter",
+   "place": "evangelist_meet",
+   "radius": 3,
+   "stage": "city"
+  },
+  "actions": [
+   {
+    "type": "npc_face",
+    "npc": "evangelist",
+    "dir": "left"
+   },
+   {
+    "type": "player_face",
+    "dir": "right"
+   },
+   {
+    "type": "name_card",
+    "name": "전도자",
+    "title": "길을 가리키는 사람",
+    "ms": 1800
+   },
+   {
+    "type": "codex",
+    "id": "evangelist"
+   },
+   {
+    "type": "say",
+    "speaker": "evangelist",
+    "text": "왜 그렇게 울고 있소?"
+   },
+   {
+    "type": "say",
+    "speaker": "hero",
+    "text": "이 책을 보니, 저는 죽어야 하고 그 뒤에는 심판을 받는다고 합니다. 저는 죽기도 싫고 심판도 감당할 수 없습니다."
+   },
+   {
+    "type": "say",
+    "speaker": "evangelist",
+    "text": "그렇게 두렵다면 왜 가만히 서 있소?"
+   },
+   {
+    "type": "say",
+    "speaker": "hero",
+    "text": "어디로 가야 할지 모르기 때문입니다."
+   },
+   {
+    "type": "narrate",
+    "text": "전도자가 양피지 두루마리 하나를 건넸다. 거기에는 \"다가올 진노를 피하라\"고 적혀 있었다."
+   },
+   {
+    "type": "choice",
+    "question": "전도자: 저 들판 너머의 좁은 문이 보이오?",
+    "options": [
+     {
+      "text": "아니요, 보이지 않습니다.",
+      "reply": [
+       {
+        "speaker": "evangelist",
+        "text": "그럼 저 빛은 보이오?"
+       },
+       {
+        "speaker": "hero",
+        "text": "…보이는 것 같습니다."
+       }
+      ]
+     },
+     {
+      "text": "어디 말입니까? 잘 모르겠습니다.",
+      "reply": [
+       {
+        "speaker": "evangelist",
+        "text": "괜찮소. 저기 저 빛은 보이오?"
+       },
+       {
+        "speaker": "hero",
+        "text": "네, 희미하게나마."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "say",
+    "speaker": "evangelist",
+    "text": "그 빛을 똑바로 바라보며 가시오. 그러면 문이 보일 것이오. 문을 두드리면 할 일을 듣게 될 것이오."
+   },
+   {
+    "type": "set_stage",
+    "stage": "fields"
+   },
+   {
+    "type": "narrate",
+    "text": "크리스천이 달리기 시작하자, 뒤에서 그를 부르는 소리가 났다."
+   },
+   {
+    "type": "npc_warp",
+    "npc": "obstinate",
+    "to": "chase_start",
+    "dir": "right"
+   },
+   {
+    "type": "npc_warp",
+    "npc": "pliable",
+    "to": "chase_start",
+    "dir": "right"
+   },
+   {
+    "type": "npc_move",
+    "npc": "obstinate",
+    "to": "obstinate_stop",
+    "wait": false
+   },
+   {
+    "type": "npc_move",
+    "npc": "pliable",
+    "to": "pliable_stop",
+    "wait": true
+   },
+   {
+    "type": "player_face",
+    "dir": "left"
+   },
+   {
+    "type": "codex",
+    "id": "obstinate"
+   },
+   {
+    "type": "codex",
+    "id": "pliable"
+   },
+   {
+    "type": "say",
+    "speaker": "obstinate",
+    "text": "크리스천! 거기 서! 미쳤어? 처자식 다 버리고 어딜 가는 거야!"
+   },
+   {
+    "type": "say",
+    "speaker": "hero",
+    "text": "당신들이 사는 도시는 멸망의 도시요. 거기 머물면 무덤보다 더 깊이 떨어질 거요. 같이 갑시다."
+   },
+   {
+    "type": "say",
+    "speaker": "obstinate",
+    "text": "뭐? 친구도 편한 것도 다 버리고? 책 한 권 믿고?"
+   },
+   {
+    "type": "say",
+    "speaker": "hero",
+    "text": "내가 찾는 것은 썩지 않고 더럽혀지지 않는 기업이오. 이 책에 적혀 있소."
+   },
+   {
+    "type": "say",
+    "speaker": "obstinate",
+    "text": "흥, 그 책 같은 건 집어치워! 변덕쟁이, 돌아가자. 이런 미치광이랑은 말이 안 통해."
+   },
+   {
+    "type": "say",
+    "speaker": "pliable",
+    "text": "…잠깐. 크리스천 말이 맞다면? 거기가 그렇게 좋은 곳이라면 나도 가 볼래."
+   },
+   {
+    "type": "say",
+    "speaker": "obstinate",
+    "text": "둘 다 바보로구나! 난 간다!"
+   },
+   {
+    "type": "npc_move",
+    "npc": "obstinate",
+    "to": "plain_west",
+    "wait": false
+   },
+   {
+    "type": "say",
+    "speaker": "pliable",
+    "text": "그 나라엔 뭐가 있어? 자세히 말해 줘!"
+   },
+   {
+    "type": "say",
+    "speaker": "hero",
+    "text": "끝없는 나라와 영원한 생명이 있소. 다시는 눈물이 없고, 빛나는 옷을 입게 될 것이오."
+   },
+   {
+    "type": "say",
+    "speaker": "pliable",
+    "text": "좋아, 서두르자! …근데 넌 왜 그렇게 느려?"
+   },
+   {
+    "type": "say",
+    "speaker": "hero",
+    "text": "등의 이 짐 때문에 빨리 걸을 수가 없소."
+   },
+   {
+    "type": "set_flag",
+    "flag": "companion_pliable"
+   }
+  ]
+ },
+ {
+  "id": "slough_fall",
+  "trigger": {
+   "on": "enter",
+   "place": "slough_edge",
+   "radius": 1.5,
+   "stage": "fields"
+  },
+  "actions": [
+   {
+    "type": "fx",
+    "name": "shake",
+    "ms": 500
+   },
+   {
+    "type": "narrate",
+    "text": "이야기에 정신이 팔린 두 사람은 들판 끝의 늪에 그대로 빠지고 말았다."
+   },
+   {
+    "type": "name_card",
+    "name": "낙심의 늪",
+    "title": "두려움과 의심이 고이는 곳",
+    "ms": 1800
+   },
+   {
+    "type": "codex",
+    "id": "slough"
+   },
+   {
+    "type": "say",
+    "speaker": "pliable",
+    "text": "크리스천! 이게 뭐야? 이게 네가 말한 행복이야?"
+   },
+   {
+    "type": "say",
+    "speaker": "hero",
+    "text": "…모르겠소. 짐 때문에 자꾸 가라앉는구려."
+   },
+   {
+    "type": "say",
+    "speaker": "pliable",
+    "text": "처음부터 이 꼴이면 끝까지 가면 어떻게 되겠어!"
+   },
+   {
+    "type": "choice",
+    "question": "변덕쟁이가 허우적거린다.",
+    "options": [
+     {
+      "text": "손을 내밀어 끌어당긴다",
+      "reply": [
+       {
+        "speaker": "hero",
+        "text": "내 손을 잡으시오!"
+       },
+       {
+        "speaker": "pliable",
+        "text": "…놔! 됐어. 나는 내가 나갈 거야."
+       }
+      ],
+      "flag": "helped_pliable"
+     },
+     {
+      "text": "앞만 보며 진흙을 헤친다",
+      "reply": [
+       {
+        "speaker": "hero",
+        "text": "(이를 악물고 한 걸음씩 앞으로 나아간다.)"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "set_flag",
+    "flag": "companion_pliable",
+    "value": false
+   },
+   {
+    "type": "say",
+    "speaker": "pliable",
+    "text": "좋은 나라는 너 혼자 가! 나는 집으로 갈 거야."
+   },
+   {
+    "type": "npc_move",
+    "npc": "pliable",
+    "to": "pliable_out",
+    "wait": true
+   },
+   {
+    "type": "set_stage",
+    "stage": "slough"
+   },
+   {
+    "type": "narrate",
+    "text": "변덕쟁이는 도시 쪽 물가로 기어 나가 사라졌다. 크리스천은 홀로 늪 건너편을 향했다."
+   }
+  ]
+ },
+ {
+  "id": "hidden_well",
+  "trigger": {
+   "on": "enter",
+   "place": "hidden_well_spot",
+   "radius": 1.2,
+   "stageAtLeast": "slough"
+  },
+  "actions": [
+   {
+    "type": "narrate",
+    "text": "진흙 길 끝에 맑은 물이 솟는 작은 샘이 숨어 있었다. 한 모금 마시니 몸이 조금 가벼워진다."
+   },
+   {
+    "type": "heal"
+   },
+   {
+    "type": "codex",
+    "id": "hidden_well"
+   }
+  ]
+ },
+ {
+  "id": "slough_boss",
+  "trigger": {
+   "on": "enter",
+   "place": "help_approach",
+   "radius": 2.5,
+   "stage": "slough"
+  },
+  "actions": [
+   {
+    "type": "fx",
+    "name": "shake",
+    "ms": 600
+   },
+   {
+    "type": "narrate",
+    "text": "섬 가운데 진흙이 크게 부풀어 오른다. 쌓이고 쌓인 낙심이 한 덩어리가 되어 앞을 막았다!"
+   },
+   {
+    "type": "spawn",
+    "monster": "despond",
+    "place": "slough_boss_spot",
+    "tag": "slough_boss"
+   },
+   {
+    "type": "name_card",
+    "name": "낙심 덩어리",
+    "title": "낙심의 늪",
+    "ms": 1600
+   }
+  ]
+ },
+ {
+  "id": "help_rescue",
+  "trigger": {
+   "on": "auto",
+   "stage": "slough",
+   "flag": "cleared_slough_boss"
+  },
+  "actions": [
+   {
+    "type": "npc_move",
+    "npc": "help",
+    "to": "help_reach",
+    "wait": true
+   },
+   {
+    "type": "name_card",
+    "name": "도움",
+    "title": "늪가의 사람",
+    "ms": 1600
+   },
+   {
+    "type": "codex",
+    "id": "help"
+   },
+   {
+    "type": "say",
+    "speaker": "help",
+    "text": "거기서 뭘 하고 있소? 디딤돌이 있는데 왜 디딤돌을 밟지 않았소?"
+   },
+   {
+    "type": "say",
+    "speaker": "hero",
+    "text": "두려움이 저를 쫓아와 아무 데로나 도망치다가 빠졌습니다."
+   },
+   {
+    "type": "say",
+    "speaker": "help",
+    "text": "손을 주시오."
+   },
+   {
+    "type": "fade",
+    "to": "black",
+    "ms": 400
+   },
+   {
+    "type": "player_warp",
+    "to": "slough_shore",
+    "dir": "right"
+   },
+   {
+    "type": "heal"
+   },
+   {
+    "type": "fade",
+    "to": "clear",
+    "ms": 500
+   },
+   {
+    "type": "say",
+    "speaker": "help",
+    "text": "이 늪은 고칠 수가 없소. 죄를 깨달은 사람의 두려움과 의심이 흘러내려 모이는 곳이니까."
+   },
+   {
+    "type": "say",
+    "speaker": "help",
+    "text": "그래도 한가운데에는 단단한 디딤돌이 있소. 겁에 질리면 그게 안 보일 뿐이오."
+   },
+   {
+    "type": "say",
+    "speaker": "hero",
+    "text": "고맙습니다. 그 말을 잊지 않겠습니다."
+   },
+   {
+    "type": "npc_move",
+    "npc": "help",
+    "to": "help_spot",
+    "wait": false
+   },
+   {
+    "type": "set_stage",
+    "stage": "crossroads"
+   }
+  ]
+ },
+ {
+  "id": "wiseman_meet",
+  "trigger": {
+   "on": "enter",
+   "place": "wiseman_meet",
+   "radius": 3,
+   "stage": "crossroads"
+  },
+  "actions": [
+   {
+    "type": "npc_face",
+    "npc": "wiseman",
+    "dir": "left"
+   },
+   {
+    "type": "player_face",
+    "dir": "right"
+   },
+   {
+    "type": "name_card",
+    "name": "세속현자",
+    "title": "육신의 지략 마을의 신사",
+    "ms": 1800
+   },
+   {
+    "type": "codex",
+    "id": "wiseman"
+   },
+   {
+    "type": "say",
+    "speaker": "wiseman",
+    "text": "이보시오, 그 무거운 짐을 지고 어디를 가시오?"
+   },
+   {
+    "type": "say",
+    "speaker": "hero",
+    "text": "저 앞의 좁은 문으로 갑니다. 거기 가면 이 짐을 벗을 길을 알려 준다고 했습니다."
+   },
+   {
+    "type": "say",
+    "speaker": "wiseman",
+    "text": "누가 그런 길을 일러 줍디까?"
+   },
+   {
+    "type": "say",
+    "speaker": "hero",
+    "text": "전도자라는 분입니다."
+   },
+   {
+    "type": "say",
+    "speaker": "wiseman",
+    "text": "저런! 그 사람 말만큼 위험한 길도 없소. 피곤, 고통, 굶주림, 칼, 사자, 용, 어둠, 그리고 죽음이 기다리지."
+   },
+   {
+    "type": "say",
+    "speaker": "wiseman",
+    "text": "그런 고생 없이 짐을 벗을 방법이 있소. 저 산 너머 도덕 마을에 율법이라는 분이 사는데, 짐 벗기는 데 아주 솜씨가 좋다오."
+   },
+   {
+    "type": "say",
+    "speaker": "wiseman",
+    "text": "거기 아예 가족을 불러 살아도 되오. 집값도 싸고 이웃도 점잖지."
+   },
+   {
+    "type": "choice",
+    "question": "세속현자: 어떻게 하겠소?",
+    "options": [
+     {
+      "text": "도덕 마을로 가서 짐을 벗겠습니다.",
+      "reply": [
+       {
+        "speaker": "wiseman",
+        "text": "현명하오! 저 높은 산을 끼고 가면 첫 집이오."
+       }
+      ],
+      "flag": "chose_sinai"
+     },
+     {
+      "text": "전도자가 가리킨 좁은 문으로 가겠습니다.",
+      "reply": [
+       {
+        "speaker": "wiseman",
+        "text": "허, 고집이 대단하구려. 그 짐 지고 잘해 보시오."
+       }
+      ],
+      "flag": "refused_sinai"
+     }
+    ]
+   },
+   {
+    "type": "fade",
+    "to": "black",
+    "ms": 500,
+    "when": {
+     "flag": "chose_sinai"
+    }
+   },
+   {
+    "type": "player_warp",
+    "to": "sinai_foot",
+    "dir": "up",
+    "when": {
+     "flag": "chose_sinai"
+    }
+   },
+   {
+    "type": "set_stage",
+    "stage": "sinai",
+    "when": {
+     "flag": "chose_sinai"
+    }
+   },
+   {
+    "type": "fade",
+    "to": "clear",
+    "ms": 700,
+    "when": {
+     "flag": "chose_sinai"
+    }
+   },
+   {
+    "type": "narrate",
+    "text": "산은 가까이 갈수록 머리 위로 기울어, 금방이라도 무너져 내릴 것 같았다.",
+    "when": {
+     "flag": "chose_sinai"
+    }
+   },
+   {
+    "type": "set_stage",
+    "stage": "gate",
+    "when": {
+     "flag": "refused_sinai"
+    }
+   },
+   {
+    "type": "narrate",
+    "text": "크리스천은 세속현자를 지나쳐 동쪽 길로 걸음을 옮겼다.",
+    "when": {
+     "flag": "refused_sinai"
+    }
+   }
+  ]
+ },
+ {
+  "id": "sinai_top",
+  "trigger": {
+   "on": "enter",
+   "place": "sinai_top",
+   "radius": 2.5,
+   "stage": "sinai"
+  },
+  "actions": [
+   {
+    "type": "fx",
+    "name": "shake",
+    "ms": 900
+   },
+   {
+    "type": "narrate",
+    "text": "산에서 불꽃이 쏟아지고 땅이 울린다. 짐은 산 아래로 올수록 오히려 더 무거워졌다."
+   },
+   {
+    "type": "name_card",
+    "name": "시내산",
+    "title": "율법의 산",
+    "ms": 1800
+   },
+   {
+    "type": "codex",
+    "id": "sinai"
+   },
+   {
+    "type": "say",
+    "speaker": "hero",
+    "text": "이 산이 내 머리 위로 무너질 것 같다… 세속현자의 말을 듣는 게 아니었어."
+   },
+   {
+    "type": "npc_warp",
+    "npc": "evangelist",
+    "to": "sinai_evangelist_in",
+    "dir": "up"
+   },
+   {
+    "type": "npc_move",
+    "npc": "evangelist",
+    "to": "sinai_evangelist",
+    "wait": true
+   },
+   {
+    "type": "player_face",
+    "dir": "down"
+   },
+   {
+    "type": "say",
+    "speaker": "evangelist",
+    "text": "크리스천, 여기서 무엇을 하고 있소?"
+   },
+   {
+    "type": "say",
+    "speaker": "hero",
+    "text": "…"
+   },
+   {
+    "type": "say",
+    "speaker": "evangelist",
+    "text": "당신은 멸망의 도시 밖에서 울던 사람이 아니오? 내가 좁은 문을 가리켜 주지 않았소?"
+   },
+   {
+    "type": "say",
+    "speaker": "hero",
+    "text": "그렇습니다. 그런데 한 신사가 이 마을에 가면 짐을 쉽게 벗는다고 해서…"
+   },
+   {
+    "type": "say",
+    "speaker": "evangelist",
+    "text": "그 사람은 세속현자요. 이 세상의 가르침만 좋아하고 십자가는 싫어하지."
+   },
+   {
+    "type": "say",
+    "speaker": "evangelist",
+    "text": "율법은 아무의 짐도 벗겨 줄 수 없소. 그 산이 그것을 보여 주고 있지 않소?"
+   },
+   {
+    "type": "say",
+    "speaker": "voice",
+    "text": "율법의 행위로는 아무도 의롭다 함을 얻지 못하리라."
+   },
+   {
+    "type": "say",
+    "speaker": "hero",
+    "text": "(땅에 엎드려) 제가 어리석었습니다. 돌아갈 수 있겠습니까?"
+   },
+   {
+    "type": "say",
+    "speaker": "evangelist",
+    "text": "문을 지키는 이는 선의를 가진 사람이오. 돌아서는 이를 내쫓지 않소. 다시는 옆으로 빠지지 마시오."
+   },
+   {
+    "type": "codex",
+    "id": "word_door"
+   },
+   {
+    "type": "fade",
+    "to": "black",
+    "ms": 600
+   },
+   {
+    "type": "player_warp",
+    "to": "crossroads_back",
+    "dir": "down"
+   },
+   {
+    "type": "npc_warp",
+    "npc": "evangelist",
+    "to": "evangelist_spot",
+    "dir": "down"
+   },
+   {
+    "type": "heal"
+   },
+   {
+    "type": "set_stage",
+    "stage": "gate"
+   },
+   {
+    "type": "fade",
+    "to": "clear",
+    "ms": 800
+   },
+   {
+    "type": "narrate",
+    "text": "크리스천은 갈림길로 돌아왔다. 이번에는 동쪽 길이다."
+   }
+  ]
+ },
+ {
+  "id": "gate_archers",
+  "trigger": {
+   "on": "enter",
+   "place": "gate_field_entry",
+   "radius": 2.5,
+   "stage": "gate"
+  },
+  "actions": [
+   {
+    "type": "camera",
+    "to": "archer_2",
+    "ms": 900
+   },
+   {
+    "type": "narrate",
+    "text": "북쪽 성벽 위에서 활시위 당기는 소리가 들린다."
+   },
+   {
+    "type": "spawn",
+    "monster": "archer",
+    "place": "archer_1",
+    "tag": "archers"
+   },
+   {
+    "type": "spawn",
+    "monster": "archer",
+    "place": "archer_2",
+    "tag": "archers"
+   },
+   {
+    "type": "spawn",
+    "monster": "archer",
+    "place": "archer_3",
+    "tag": "archers"
+   },
+   {
+    "type": "name_card",
+    "name": "바알세불의 성",
+    "title": "문 앞에 이른 이를 쏜다",
+    "ms": 1600
+   },
+   {
+    "type": "camera",
+    "to": "@player",
+    "ms": 600
+   },
+   {
+    "type": "say",
+    "speaker": "hero",
+    "text": "짐 때문에 구를 수도 없다… 바닥의 붉은 줄을 보고 비켜 가야 해."
+   }
+  ]
+ },
+ {
+  "id": "gate_knock",
+  "trigger": {
+   "on": "enter",
+   "place": "gate_door",
+   "radius": 1.3,
+   "stage": "gate"
+  },
+  "actions": [
+   {
+    "type": "narrate",
+    "text": "문 위에 글이 적혀 있었다. \"두드리라, 그리하면 너희에게 열릴 것이니.\""
+   },
+   {
+    "type": "codex",
+    "id": "word_door"
+   },
+   {
+    "type": "say",
+    "speaker": "hero",
+    "text": "(문을 두드리며) 여기 들어가도 되겠습니까? 이 가엾은 죄인을 위해 문을 열어 주시겠습니까?"
+   },
+   {
+    "type": "say",
+    "speaker": "goodwill",
+    "text": "누구시오? 어디서 왔고 무엇을 원하오?"
+   },
+   {
+    "type": "say",
+    "speaker": "hero",
+    "text": "멸망의 도시에서 온 가엾은 짐꾼입니다. 다가올 진노를 피해 시온 산으로 가려 합니다."
+   },
+   {
+    "type": "say",
+    "speaker": "goodwill",
+    "text": "기꺼이 열어 드리리다. 어서!"
+   },
+   {
+    "type": "fx",
+    "name": "shake",
+    "ms": 300
+   },
+   {
+    "type": "despawn",
+    "tag": "archers"
+   },
+   {
+    "type": "fade",
+    "to": "black",
+    "ms": 300
+   },
+   {
+    "type": "player_warp",
+    "to": "gate_inside",
+    "dir": "right"
+   },
+   {
+    "type": "heal"
+   },
+   {
+    "type": "fade",
+    "to": "clear",
+    "ms": 500
+   },
+   {
+    "type": "name_card",
+    "name": "선의",
+    "title": "좁은 문의 문지기",
+    "ms": 1600
+   },
+   {
+    "type": "codex",
+    "id": "goodwill"
+   },
+   {
+    "type": "codex",
+    "id": "wicket_gate"
+   },
+   {
+    "type": "say",
+    "speaker": "goodwill",
+    "text": "들어서자마자 끌어당겨서 놀랐겠구려. 저 성은 바알세불의 것이오. 문 가까이 온 이를 들어오기 전에 쏘아 죽이려 하지."
+   },
+   {
+    "type": "say",
+    "speaker": "hero",
+    "text": "기쁘면서도 떨립니다."
+   },
+   {
+    "type": "say",
+    "speaker": "goodwill",
+    "text": "저 앞을 보시오. 곧고 좁은 길이오. 옛 선지자들과 사도들이 닦은 길이니 이 길로만 가시오."
+   },
+   {
+    "type": "say",
+    "speaker": "hero",
+    "text": "이 짐은 여기서 벗을 수 없습니까?"
+   },
+   {
+    "type": "say",
+    "speaker": "goodwill",
+    "text": "구원의 자리에 이를 때까지는 참고 지고 가시오. 그곳에 가면 저절로 떨어질 것이오."
+   },
+   {
+    "type": "say",
+    "speaker": "goodwill",
+    "text": "가는 길에 해석자의 집이 있소. 문을 두드리면 좋은 것들을 보여 줄 것이오."
+   },
+   {
+    "type": "set_stage",
+    "stage": "interpreter"
+   }
+  ]
+ }
+]

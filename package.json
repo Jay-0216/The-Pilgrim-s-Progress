@@ -15,7 +15,8 @@
     "desktop:preview": "npm run build && electron .",
     "desktop:build": "npm run build && electron-builder --win",
     "assets": "node tools/assetManifest.mjs",
-    "map:placeholder": "node tools/placeholder-map.mjs"
+    "map:placeholder": "node tools/placeholder-map.mjs",
+    "maps": "node tools/maps/build.mjs"
   },
   "dependencies": {
     "phaser": "^4.2.1"

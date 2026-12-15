@@ -179,6 +179,8 @@ export interface StoryContent {
   events: Record<string, StoryEventDef>;
   /** NPC가 아닌 화자 id → 이름·색 */
   speakers?: Record<string, SpeakerDef>;
+  /** 주인공 이름(천로역정은 크리스천으로 정해져 있다). 없으면 ask_name으로 묻는다 */
+  hero?: string;
   /** 단계 → 지금 목표 한 줄(가방 상태 탭). 없는 단계는 앞 단계의 목표를 이어 쓴다 */
   goals?: Record<string, string>;
 }

@@ -1,6 +1,29 @@
 {
-  "stages": [
-    "start"
-  ],
-  "speakers": {}
+ "stages": [
+  "start",
+  "city",
+  "fields",
+  "slough",
+  "crossroads",
+  "sinai",
+  "gate",
+  "interpreter"
+ ],
+ "speakers": {
+  "voice": {
+   "name": "산에서 들리는 소리",
+   "color": "#e86a3a"
+  }
+ },
+ "hero": "크리스천",
+ "goals": {
+  "start": "꿈속의 사람을 따라가 보자",
+  "city": "가족도 이웃도 믿어 주지 않는다. 동쪽 문 밖 들판으로 나가 보자",
+  "fields": "빛을 바라보며 동쪽으로. 그 너머에 좁은 문이 있다",
+  "slough": "늪 건너편 땅으로. 물 없는 진흙 길을 찾자",
+  "crossroads": "동쪽 길을 따라 좁은 문으로 가자",
+  "sinai": "산이 무섭다. 위로 더 가야 할까…",
+  "gate": "좁은 문을 두드리자. 성벽의 화살을 조심",
+  "interpreter": "선의가 말한 해석자의 집을 찾아가자"
+ }
 }
